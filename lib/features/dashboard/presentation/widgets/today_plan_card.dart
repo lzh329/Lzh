@@ -292,26 +292,36 @@ class _TodayPlanCardState extends State<TodayPlanCard> {
           const SizedBox(height: 9),
           // 没有计划也要能记录；训练一项给自由练的出口
           Row(
-            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _MiniChip(
-                label: widget.todayWeightJin != null
-                    ? '体重 ${widget.todayWeightJin!.toStringAsFixed(1)}'
-                    : '记体重',
-                done: widget.todayWeightJin != null,
-                onTap: widget.onWeight,
+              Expanded(
+                child: _MiniChip(
+                  label: widget.todayWeightJin != null
+                      ? '体重 ${widget.todayWeightJin!.toStringAsFixed(1)}'
+                      : '记体重',
+                  done: widget.todayWeightJin != null,
+                  icon: Icons.monitor_weight_outlined,
+                  onTap: widget.onWeight,
+                ),
               ),
-              const SizedBox(width: 7),
-              _MiniChip(
-                label: widget.photoDone ? '照片已记' : '拍照',
-                done: widget.photoDone,
-                onTap: widget.onPhoto,
+              const SizedBox(width: 8),
+              Expanded(
+                child: _MiniChip(
+                  label: widget.photoDone ? '照片已记' : '拍照',
+                  done: widget.photoDone,
+                  icon: Icons.photo_camera_outlined,
+                  onTap: widget.onPhoto,
+                ),
               ),
-              const SizedBox(width: 7),
-              _MiniChip(
-                label: widget.workoutCount > 0 ? '已练 ${widget.workoutCount} 次' : '自由练',
-                done: widget.workoutCount > 0,
-                onTap: widget.onStart,
+              const SizedBox(width: 8),
+              Expanded(
+                child: _MiniChip(
+                  label: widget.workoutCount > 0
+                      ? '已练 ${widget.workoutCount} 次'
+                      : '自由练',
+                  done: widget.workoutCount > 0,
+                  icon: Icons.fitness_center,
+                  onTap: widget.onStart,
+                ),
               ),
             ],
           ),
@@ -526,12 +536,14 @@ class _StatusFooter extends StatelessWidget {
             _MiniChip(
               label: weightLabel,
               done: weightDone,
+              icon: Icons.monitor_weight_outlined,
               onTap: onWeight,
             ),
             const SizedBox(width: 6),
             _MiniChip(
               label: photoDone ? '照片已记' : '拍照',
               done: photoDone,
+              icon: Icons.photo_camera_outlined,
               onTap: onPhoto,
             ),
             if (workoutCount > 0) ...[
@@ -539,6 +551,7 @@ class _StatusFooter extends StatelessWidget {
               _MiniChip(
                 label: '已练 $workoutCount 次',
                 done: true,
+                icon: Icons.fitness_center,
                 onTap: null,
               ),
             ],
@@ -551,38 +564,53 @@ class _StatusFooter extends StatelessWidget {
   }
 }
 
+/// 首页那一排「记体重 / 拍照 / 自由练」
+///
+/// 之前是 9.5px 文字 + 和卡片几乎同色的底，看起来不像能点。现在给足
+/// 灰底 + 描边 + 图标：它虽然是次要入口，但必须一眼看出"这是个按钮"。
 class _MiniChip extends StatelessWidget {
   final String label;
   final bool done;
+  final IconData icon;
+
+  /// 为 null 时只展示、不可点（例如"已练 3 次"）
   final VoidCallback? onTap;
 
   const _MiniChip({
     required this.label,
     required this.done,
+    required this.icon,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
+    final fg = done ? AppColors.success : AppColors.textSecondary;
     final content = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: done ? AppColors.success.withAlpha(22) : AppColors.surfaceAlt,
-        borderRadius: BorderRadius.circular(7),
+        color: done ? AppColors.success.withAlpha(26) : AppColors.surfaceAlt,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: done ? AppColors.success.withAlpha(70) : AppColors.border,
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (done) ...[
-            const Icon(Icons.check, size: 9, color: AppColors.success),
-            const SizedBox(width: 3),
-          ],
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 9.5,
-              color: done ? AppColors.success : AppColors.textSecondary,
-              fontWeight: done ? FontWeight.w600 : FontWeight.normal,
+          Icon(done ? Icons.check_circle_outline : icon, size: 13, color: fg),
+          const SizedBox(width: 5),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 11,
+                height: 1.1,
+                color: fg,
+                fontWeight: done ? FontWeight.w600 : FontWeight.w500,
+              ),
             ),
           ),
         ],
@@ -592,7 +620,7 @@ class _MiniChip extends StatelessWidget {
     if (onTap == null) return content;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(7),
+      borderRadius: BorderRadius.circular(10),
       child: content,
     );
   }
