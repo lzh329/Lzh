@@ -257,7 +257,7 @@ class AiChatMessages extends Table {
 class WorkoutTemplates extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name => text().withLength(min: 1, max: 100)();
-  TextColumn get difficulty => text()(); // 入门 / 中阶 / 高阶
+  TextColumn get difficulty => text()(); // 入门 / 进阶 / 中阶 / 高阶
   TextColumn get focus => text()(); // 全身 / 放松 / 碎片
 
   /// 模板类型：strength（力量）/ cardio（有氧）

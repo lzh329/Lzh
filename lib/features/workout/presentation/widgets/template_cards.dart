@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/workout/domain/entities/workout_template_entity.dart';
 
-/// 模板卡的配色 —— 由「类型（力量/有氧）× 难度（入门/中阶/高阶）」决定。
+/// 模板卡的配色 —— 由「类型（力量/有氧）× 难度（入门/进阶/中阶/高阶）」决定。
 ///
 /// 为什么不再用模板自带的 `accentKey`：accentKey 是种子随机派的（green/orange/
 /// red…），和难度、类型毫无关系，用户看不出"这张卡是入门还是有氧"。
@@ -13,38 +13,74 @@ import 'package:fittrack/features/workout/domain/entities/workout_template_entit
 /// 按钮复用同一个主色（accent），做到"背景和按钮同色"。
 
 /// 类型 × 难度 → 主色（用于「开始训练」按钮、类型角标等）
-Color templateAccent(WorkoutTemplateEntity t) =>
-    templatePalette(t).$1;
+Color templateAccent(WorkoutTemplateEntity t) => templatePalette(t).$1;
 
 /// 类型 × 难度 → 封面渐变双色（深色收尾，保证白字可读）
-List<Color> templateGradient(WorkoutTemplateEntity t) =>
-    templatePalette(t).$2;
+List<Color> templateGradient(WorkoutTemplateEntity t) => templatePalette(t).$2;
 
 /// 返回 (主色, 渐变)
 (Color, List<Color>) templatePalette(WorkoutTemplateEntity t) {
   if (t.isCardio) {
     switch (t.difficulty) {
       case '入门':
-        return (const Color(0xFF00897B),
-            const [Color(0xFF4DD0E1), Color(0xFF00838F)]);
+        return (
+          const Color(0xFF00897B),
+          const [Color(0xFF4DD0E1), Color(0xFF00838F)]
+        );
+      case '进阶':
+        return (
+          const Color(0xFF00796B),
+          const [Color(0xFF26C6DA), Color(0xFF00695C)]
+        );
       case '中阶':
-        return (const Color(0xFF0277BD),
-            const [Color(0xFF29B6F6), Color(0xFF01579B)]);
+        return (
+          const Color(0xFF0277BD),
+          const [Color(0xFF29B6F6), Color(0xFF01579B)]
+        );
       default:
-        return (const Color(0xFF5E35B1),
-            const [Color(0xFF7E57C2), Color(0xFF311B92)]);
+        return (
+          const Color(0xFF5E35B1),
+          const [Color(0xFF7E57C2), Color(0xFF311B92)]
+        );
     }
   }
   switch (t.difficulty) {
     case '入门':
-      return (const Color(0xFFEF6C00),
-          const [Color(0xFFFFB74D), Color(0xFFE65100)]);
+      return (
+        const Color(0xFFF57C00),
+        const [Color(0xFFFFB74D), Color(0xFFEF6C00)]
+      );
+    case '进阶':
+      return (
+        const Color(0xFFEF6C00),
+        const [Color(0xFFFF8A65), Color(0xFFE65100)]
+      );
     case '中阶':
-      return (const Color(0xFFE64A19),
-          const [Color(0xFFFF7043), Color(0xFFBF360C)]);
+      return (
+        const Color(0xFFE64A19),
+        const [Color(0xFFFF7043), Color(0xFFBF360C)]
+      );
     default:
-      return (const Color(0xFFD32F2F),
-          const [Color(0xFFEF5350), Color(0xFFB71C1C)]);
+      return (
+        const Color(0xFFD32F2F),
+        const [Color(0xFFEF5350), Color(0xFFB71C1C)]
+      );
+  }
+}
+
+/// 难度标签色：越难越红，和类型无关（只用来给分组标题点个色）
+Color difficultyColor(String difficulty) {
+  switch (difficulty) {
+    case '入门':
+      return const Color(0xFF16A34A);
+    case '进阶':
+      return const Color(0xFFF59E0B);
+    case '中阶':
+      return const Color(0xFFEA580C);
+    case '高阶':
+      return const Color(0xFFDC2626);
+    default:
+      return AppColors.textTertiary;
   }
 }
 

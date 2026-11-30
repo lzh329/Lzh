@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/workout/domain/entities/workout_template_entity.dart';
+import 'package:fittrack/features/workout/domain/template_filter.dart';
 import 'template_cards.dart';
 
 /// 「我的模板」区：默认展开，超过 2 个可收起。
@@ -34,7 +35,7 @@ class MyTemplatesSectionState extends State<MyTemplatesSection> {
     final list = widget.templates;
     // 收起 = **全部收掉**（用户语义预期）。原来收起显示前 2 个，
     // 用户看到"收起后还剩两张"，以为没收干净。
-    final visible = _expanded ? list : const [];
+    final visible = _expanded ? list : const <WorkoutTemplateEntity>[];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,16 +84,85 @@ class MyTemplatesSectionState extends State<MyTemplatesSection> {
         if (list.isEmpty)
           EmptyMineCard(onCreate: widget.onCreate)
         else
-          ...visible.map(
-            (t) => TemplateCard(
-              template: t,
-              starting: widget.starting,
-              coverHeight: 92,
-              onStart: () => widget.onStart(t),
-              onEdit: () => widget.onEdit(t),
+          // 按难度分档摆放：模板一多，平铺 list 看起来就是一堆一样的卡片，
+          // 找"上周那个入门热身"全靠翻。分档后每档一个小标题，空档不出现。
+          ..._buildGroups(visible),
+      ],
+    );
+  }
+
+  /// 按固定四档顺序分组渲染；不在四档里的历史值统一落到「其他」
+  List<Widget> _buildGroups(List<WorkoutTemplateEntity> list) {
+    final groups = <String, List<WorkoutTemplateEntity>>{
+      for (final d in kDifficultyOrder) d: <WorkoutTemplateEntity>[],
+    };
+    final others = <WorkoutTemplateEntity>[];
+    for (final t in list) {
+      final bucket = groups[t.difficulty];
+      if (bucket == null) {
+        others.add(t);
+      } else {
+        bucket.add(t);
+      }
+    }
+
+    final out = <Widget>[];
+    for (final entry in groups.entries) {
+      if (entry.value.isEmpty) continue;
+      out.add(_GroupHeader(difficulty: entry.key, count: entry.value.length));
+      out.addAll(entry.value.map(_card));
+    }
+    if (others.isNotEmpty) {
+      out.add(_GroupHeader(difficulty: '其他', count: others.length));
+      out.addAll(others.map(_card));
+    }
+    return out;
+  }
+
+  Widget _card(WorkoutTemplateEntity t) => TemplateCard(
+        template: t,
+        starting: widget.starting,
+        coverHeight: 92,
+        onStart: () => widget.onStart(t),
+        onEdit: () => widget.onEdit(t),
+      );
+}
+
+/// 一个难度档的小标题：色点 + 档位名 + 数量
+class _GroupHeader extends StatelessWidget {
+  final String difficulty;
+  final int count;
+
+  const _GroupHeader({required this.difficulty, required this.count});
+
+  @override
+  Widget build(BuildContext context) {
+    final color = difficultyColor(difficulty);
+    return Padding(
+      padding: const EdgeInsets.only(top: 4, bottom: 8),
+      child: Row(
+        children: [
+          Container(
+            width: 6,
+            height: 6,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            difficulty,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: color,
             ),
           ),
-      ],
+          const SizedBox(width: 6),
+          Text(
+            '$count 个',
+            style: const TextStyle(fontSize: 11, color: AppColors.textTertiary),
+          ),
+        ],
+      ),
     );
   }
 }

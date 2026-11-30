@@ -1,7 +1,10 @@
 import 'package:fittrack/features/workout/domain/entities/workout_template_entity.dart';
 
-/// 难度三档（固定枚举，永远全部显示；空档由 UI 置灰）
-const List<String> kDifficultyOrder = <String>['入门', '中阶', '高阶'];
+/// 难度四档（固定枚举，永远全部显示；空档由 UI 置灰）
+///
+/// 「进阶」是 2026-11 补的一档：原来只有入门/中阶/高阶，练了半年的人
+/// 找不到"比入门难一点、又不到中阶"的位置，只能全塞进入门。
+const List<String> kDifficultyOrder = <String>['入门', '进阶', '中阶', '高阶'];
 
 /// 「全部」占位值
 const String kAllFilter = '全部';
@@ -33,7 +36,7 @@ List<WorkoutTemplateEntity> filterTemplates(
   }).toList();
 }
 
-/// 固定三档在**当前类型筛选结果**下各有多少个模板（用于把空档置灰）
+/// 固定四档在**当前类型筛选结果**下各有多少个模板（用于把空档置灰）
 ///
 /// 注意只按 type 统计、不按当前难度统计 —— 否则选中"入门"后另外两档
 /// 会全部变成 0 而被置灰，用户就没法切回去了。
