@@ -15,7 +15,7 @@ import 'package:fittrack/core/database/database.dart';
 ///   ③ 重复打开（幂等）：不崩、版本不回退。
 void main() {
   test('kSchemaVersion 已推进到 28（v28 = 照片角度分类）', () {
-    expect(kSchemaVersion, 30);
+    expect(kSchemaVersion, 31);
   });
 
   test('v27 → v28：category 列加上、老照片不丢、不新建表', () async {

@@ -12,7 +12,7 @@ import 'package:fittrack/core/database/database.dart';
 /// 用原生 sqlite3 造 v22 老库（drift 一打开就 onCreate，造不出旧库）。
 void main() {
   test('kSchemaVersion 已推进到 30（v23 只是历史块，之后的版本都叠在它后面）', () {
-    expect(kSchemaVersion, 30);
+    expect(kSchemaVersion, 31);
   });
 
   test('老库 v22 → v23：动作只剩三类、含 cardio 的模板变 cardio、纯力量仍 strength、行数不变', () async {

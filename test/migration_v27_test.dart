@@ -15,7 +15,7 @@ import 'package:fittrack/core/database/database.dart';
 ///   ③ 重复打开（幂等）：不崩、版本不回退。
 void main() {
   test('kSchemaVersion 已推进到 27（v27 = 云端音色 tts_config）', () {
-    expect(kSchemaVersion, 30);
+    expect(kSchemaVersion, 31);
   });
 
   test('v26 → v27：tts_config 列加上、老设置一条不丢、不新建表', () async {

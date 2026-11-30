@@ -66,7 +66,7 @@ void main() {
   // 1. 清空后内置字典是否真的还在（重开库 = 模拟重启）
   // ───────────────────────────────────────────────────────────────
   group('清空数据后内置字典仍在（关库重开后再验）', () {
-    test('重开库后：内置食物 29 / 内置模板 5 + 明细 19 / 动作 43 都在，用户数据全为 0',
+    test('重开库后：内置食物 29 / 内置模板 5 + 明细 19 / 动作 1297 都在（43 内置 + 1254 目录导入），用户数据全为 0',
         () async {
       var db = await openFileDb();
 
@@ -77,7 +77,8 @@ void main() {
       final exercises = await countWhere(db, 'exercises');
       expect(builtInFood, 29);
       expect(builtInTpl, 5);
-      expect(exercises, 43, reason: 'v30 起动作库补齐到 43 条标准动作');
+      expect(exercises, 1297,
+          reason: '43 条人工整理的内置动作 + 1254 条 ExerciseDB 目录动作');
 
       // 用户数据：自建食物 / 自建模板（带明细）/ 训练 / 体重 / 照片
       final customFood = await db.into(db.foodLibrary).insert(

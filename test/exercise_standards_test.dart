@@ -14,14 +14,17 @@ void main() {
   tearDown(() => db.close());
 
   test('内置动作 100% 有标准内容（新增种子动作必须同时补标准）', () async {
-    final rows = await db.select(db.exercises).get();
-    expect(rows, isNotEmpty);
-
+    // 只要求内置那 43 条：从 ExerciseDB 全量导入的 1200 多条没有人工要点，
+    // 它们的示范靠"导入时记下的 id"，不靠标准表
     final missing = [
-      for (final e in rows)
-        if (standardOf(e.name) == null) e.name,
+      for (final row in kSeedExerciseRows)
+        if (standardOf(row.$1) == null) row.$1,
     ];
     expect(missing, isEmpty, reason: '这些动作还没有标准要点：$missing');
+
+    // 库里确实已经有这些内置动作
+    final names = (await db.select(db.exercises).get()).map((e) => e.name);
+    expect(names, containsAll(kSeedExerciseRows.map((r) => r.$1)));
   });
 
   test('同样的名字只登记一次（key 就是动作名，不能有别名分裂）', () {

@@ -5,6 +5,7 @@ import 'package:path/path.dart' as p;
 import 'dart:io';
 
 import 'migration_failure_marker.dart';
+import 'exercise_library_data.dart';
 import 'migration_helpers.dart';
 
 part 'database.g.dart';
@@ -459,7 +460,7 @@ class CoachMemories extends Table {
 /// 单独提成常量是为了让启动期健探测（`database_health.dart` 读文件头
 /// `user_version` 判断 marker 是否僵尸）与真实版本**不可能不同步** ——
 /// 硬编码两份版本号迟早会漂，而漂了的后果是把健康库误判成失败库。
-const int kSchemaVersion = 30;
+const int kSchemaVersion = 31;
 
 /// v21 新增的 9 条索引（迁移侧定义）。
 ///
@@ -566,6 +567,7 @@ class AppDatabase extends _$AppDatabase {
         onCreate: (m) async {
           await m.createAll();
           await _seedExercises(this);
+          await _importCatalogLibrary(this);
           await _seedFoodLibrary(this);
           await seedBuiltInTemplates(this);
         },
@@ -854,6 +856,17 @@ class AppDatabase extends _$AppDatabase {
               }
             }
 
+            // v31：导入 ExerciseDB 全量动作库（1255 条，去掉与内置重复的）
+            //
+            // 只插不改：老动作 id 被计划/记录引用，改名删行会让历史挂空。
+            // 用批量插入，逐条 await 在低端机上要好几秒（白屏在启动期）。
+            if (from < 31) {
+              if (await _tableExists(this, 'exercises')) {
+                step = 'importCatalog:v31';
+                await _importCatalogLibrary(this);
+              }
+            }
+
             // v30：动作库补齐标准动作（新增的 11 条都能看示范）
             //
             // 只插不改：老动作的 id 被 plan_days / workout_sets 引用，
@@ -991,6 +1004,39 @@ Future<void> _seedExercises(AppDatabase db) async {
     'UPDATE exercises SET default_duration_sec = 30 '
     "WHERE name = '平板支撑' AND default_duration_sec IS NULL",
   );
+}
+
+/// 把随包的全量动作目录灌进 `exercises`（按名字查重，可重复执行）
+///
+/// 内置那 43 条人工整理过（有中文要点、分类更细），所以已经在库里的名字跳过；
+/// 目录里跟内置重复的动作在建表时就已经被剔除（见生成脚本），不会出现两个"深蹲"。
+Future<void> _importCatalogLibrary(AppDatabase db) async {
+  final rows = catalogLibraryRows();
+  if (rows.isEmpty) return;
+
+  final existing = (await db.customSelect('SELECT name FROM exercises').get())
+      .map((r) => r.data['name'] as String)
+      .toSet();
+
+  final fresh = [
+    for (final r in rows)
+      if (!existing.contains(r.name)) r,
+  ];
+  if (fresh.isEmpty) return;
+
+  await db.batch((b) {
+    for (final r in fresh) {
+      b.insert(
+        db.exercises,
+        ExercisesCompanion.insert(
+          name: r.name,
+          category: r.category,
+          muscleGroup: Value(r.muscleGroup),
+          isCustom: const Value(false),
+        ),
+      );
+    }
+  });
 }
 
 /// 内置食物库种子数据（每100g热量kcal）
