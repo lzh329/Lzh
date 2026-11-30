@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -103,13 +102,11 @@ void main() {
       expect(await r.resolveId('侧提膝'), isNull);
     });
 
-    test('自动匹配结果也会落盘，避免每次重算', () async {
+    test('自动匹配不落盘：算法改进后旧结果不会残留', () async {
       await resolver().resolveId('深蹲');
       final file = File('${dir.path}/matches.json');
-      expect(await file.exists(), isTrue);
-      final raw = jsonDecode(await file.readAsString()) as Map;
-      expect((raw['auto'] as Map)['深蹲'], 'squat');
-      expect(raw['v'], 2);
+      // 没手动指定过 → 连缓存文件都不该生成
+      expect(await file.exists(), isFalse);
     });
   });
 

@@ -18,7 +18,7 @@ import 'package:fittrack/features/exercise/data/exercise_catalog.dart';
 /// 3. **落盘缓存**：同一个名字只查一次；查不到也记下来，避免每次打开都发请求。
 class ExerciseDemoResolver {
   /// 缓存文件版本：词典或算法大改时 +1，旧结果自动作废
-  static const _cacheVersion = 2;
+  static const _cacheVersion = 3;
 
   /// 随包发布的 1500 条目录（懒加载，第一次匹配时才读资产）
   ExerciseCatalog? _catalog;
@@ -58,15 +58,10 @@ class ExerciseDemoResolver {
     final store = await _ensureStore();
     if (store.manual.containsKey(key)) return store.manual[key];
     if (_memo.containsKey(key)) return _memo[key];
-    if (store.auto.containsKey(key)) {
-      return _memo[key] = store.auto[key];
-    }
 
-    final id = await _autoMatch(key);
-    _memo[key] = id;
-    store.auto[key] = id;
-    await _save(store);
-    return id;
+    // 自动匹配**不落盘**：纯本地算，1500 条扫一遍是微秒级；
+    // 落盘反而会让"改进了拆词算法之后，旧的空结果还在缓存里"变成坑
+    return _memo[key] = await _autoMatch(key);
   }
 
   /// 手动指定（用户从目录里挑了一个）；传 null 表示"这个动作确实没有"
@@ -259,29 +254,25 @@ class ExerciseDemoResolver {
   }
 }
 
-/// matches.json 的结构：手动指定和自动匹配分开存
+/// matches.json 的结构：只存用户手动指定过的
 ///
-/// 分开是为了让"以后再点一次自动匹配"不会覆盖用户亲手选的那个。
+/// 自动匹配不进来 —— 它便宜、且要能随算法升级立刻生效。
 class _MatchStore {
   final Map<String, String?> manual;
-  final Map<String, String?> auto;
 
-  _MatchStore({Map<String, String?>? manual, Map<String, String?>? auto})
-      : manual = manual ?? {},
-        auto = auto ?? {};
+  _MatchStore({Map<String, String?>? manual}) : manual = manual ?? {};
 
   factory _MatchStore.decode(Map raw) {
-    Map<String, String?> read(Object? m) => {
-          if (m is Map)
-            for (final e in m.entries)
-              e.key.toString(): e.value is String ? e.value as String : null,
-        };
-    return _MatchStore(manual: read(raw['manual']), auto: read(raw['auto']));
+    final m = raw['manual'];
+    return _MatchStore(manual: {
+      if (m is Map)
+        for (final e in m.entries)
+          e.key.toString(): e.value is String ? e.value as String : null,
+    });
   }
 
   Map<String, dynamic> encode() => {
         'v': ExerciseDemoResolver._cacheVersion,
         'manual': manual,
-        'auto': auto,
       };
 }
