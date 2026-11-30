@@ -25,13 +25,9 @@ class PlanDetailPage extends ConsumerWidget {
         title: const Text('计划详情'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.edit),
-            onPressed: () async {
-              final plan = await repo.getById(planId);
-              if (plan != null && context.mounted) {
-                context.push('/plan/create', extra: plan);
-              }
-            },
+            icon: const Icon(Icons.auto_awesome),
+            tooltip: '让嘎教练改',
+            onPressed: () => context.push('/ai/coach'),
           ),
           TextButton.icon(
             onPressed: () => context.push('/plan/$planId/execute'),

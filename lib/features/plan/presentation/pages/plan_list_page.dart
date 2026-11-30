@@ -81,12 +81,11 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
               onPressed: _toggleSelectMode,
               tooltip: '批量管理',
             ),
+            // 手动建计划页已下线：排计划统一交给嘎教练（按周排期一步到位）
             IconButton(
-              icon: const Icon(Icons.add),
-              onPressed: () async {
-                await context.push('/plan/create');
-                _refresh();
-              },
+              icon: const Icon(Icons.auto_awesome),
+              tooltip: '让嘎教练排',
+              onPressed: () => context.push('/ai/coach'),
             ),
           ],
         ],
@@ -126,12 +125,9 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
                           backgroundColor: _green,
                           foregroundColor: AppColors.onPrimary,
                         ),
-                        onPressed: () async {
-                          await context.push('/plan/create');
-                          _refresh();
-                        },
-                        icon: const Icon(Icons.add, size: 18),
-                        label: const Text('创建计划',
+                        onPressed: () => context.push('/ai/coach'),
+                        icon: const Icon(Icons.auto_awesome, size: 18),
+                        label: const Text('让嘎教练排一个',
                             style: TextStyle(fontWeight: FontWeight.w600)),
                       ),
                     ],
@@ -221,8 +217,7 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
                           : PopupMenuButton<String>(
                               onSelected: (action) async {
                                 if (action == 'edit') {
-                                  await context.push('/plan/create',
-                                      extra: plan);
+                                  await context.push('/ai/coach');
                                   _refresh();
                                 } else if (action == 'start') {
                                   if (!mounted) return;
@@ -240,7 +235,7 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
                                 const PopupMenuItem(
                                     value: 'start', child: Text('开始训练')),
                                 const PopupMenuItem(
-                                    value: 'edit', child: Text('编辑')),
+                                    value: 'edit', child: Text('让教练改')),
                                 const PopupMenuItem(
                                   value: 'toggle',
                                   child: Text('启用/停用'),

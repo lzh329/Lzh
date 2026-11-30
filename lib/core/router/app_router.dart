@@ -15,7 +15,6 @@ import 'package:fittrack/features/settings/presentation/pages/settings_page.dart
 import 'package:fittrack/features/exercise/presentation/pages/exercise_manage_page.dart';
 import 'package:fittrack/features/workout/presentation/pages/workout_stats_page.dart';
 import 'package:fittrack/features/plan/presentation/pages/plan_list_page.dart';
-import 'package:fittrack/features/plan/presentation/pages/plan_create_page.dart';
 import 'package:fittrack/features/plan/presentation/pages/plan_detail_page.dart';
 
 import 'package:fittrack/features/settings/presentation/pages/profile_page.dart';
@@ -176,11 +175,6 @@ final appRouter = GoRouter(
         }
         return _subPageTransition(WorkoutDetailPage(workoutId: id), state);
       },
-    ),
-    GoRoute(
-      path: '/plan/create',
-      pageBuilder: (context, state) =>
-          _subPageTransition(const PlanCreatePage(), state),
     ),
     GoRoute(
       path: '/plan/:id',
