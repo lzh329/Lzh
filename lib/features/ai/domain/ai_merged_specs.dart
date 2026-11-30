@@ -238,7 +238,7 @@ const List<Map<String, dynamic>> mergedWriteDefs = [
           },
           'id': {
             'type': 'integer',
-            'description': '计划 id（update / delete / activate 必填，先用 query 拿到）',
+            'description': '计划 id（update / delete / activate 必填，先用 query_plans 拿到）',
           },
           'name': {'type': 'string', 'description': '计划名（create 必填，30 字以内）'},
           'note': {'type': 'string', 'description': '计划说明（可选）'},
@@ -267,6 +267,15 @@ const List<Map<String, dynamic>> mergedWriteDefs = [
                       },
                       'weight_kg': {'type': 'number', 'description': '目标重量（公斤）'},
                       'rest_sec': {'type': 'integer', 'description': '组间休息（秒），默认 90'},
+                      'category': {
+                        'type': 'string',
+                        'enum': ['strength', 'cardio', 'stretch'],
+                        'description': '仅当该动作库里没有、需要新建时用：分类',
+                      },
+                      'muscle_group': {
+                        'type': 'string',
+                        'description': '仅当该动作需要新建时用：目标肌群，如"腿部"',
+                      },
                     },
                     'required': ['exercise_name'],
                   },

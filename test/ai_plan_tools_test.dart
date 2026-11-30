@@ -229,6 +229,30 @@ void main() {
       expect(await PlanRepositoryImpl(db).getAll(), isEmpty);
     });
 
+    test('create_missing_exercises 补建的动作带上给的分类（不是一律力量）', () async {
+      await exec('create', {
+        'name': '拉伸日',
+        'create_missing_exercises': true,
+        'days': [
+          {
+            'day_of_week': 2,
+            'items': [
+              {
+                'exercise_name': '猫式伸展',
+                'category': 'stretch',
+                'muscle_group': '背部',
+              },
+            ],
+          },
+        ],
+      });
+
+      final row = (await db.select(db.exercises).get())
+          .firstWhere((e) => e.name == '猫式伸展');
+      expect(row.category, 'stretch');
+      expect(row.muscleGroup, '背部');
+    });
+
     test('update 只改一天：其余天的排期必须保留（saveDays 是全量替换）', () async {
       await exec('create', {
         'name': '一周三练',

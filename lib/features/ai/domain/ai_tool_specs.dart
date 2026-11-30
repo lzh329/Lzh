@@ -197,6 +197,15 @@ class AiToolSpecs {
               },
               'weight_kg': {'type': 'number', 'description': '目标重量（公斤）'},
               'rest_sec': {'type': 'integer', 'description': '组间休息（秒），默认 90'},
+              'category': {
+                'type': 'string',
+                'enum': ['strength', 'cardio', 'stretch'],
+                'description': '仅当这个动作库里没有、需要新建时用：分类（徒手 / 器械 / 有氧 / 拉伸）',
+              },
+              'muscle_group': {
+                'type': 'string',
+                'description': '仅当这个动作需要新建时用：目标肌群，如"腿部"，10 字以内',
+              },
             },
             'required': ['exercise_name'],
           },
