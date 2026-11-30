@@ -1,0 +1,428 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'package:fittrack/core/theme/app_colors.dart';
+import 'package:fittrack/features/exercise/domain/exercise_standards.dart';
+import 'package:fittrack/features/exercise/presentation/exercise_providers.dart';
+
+/// 打开「看示范」弹层
+Future<void> showExerciseGuide(
+  BuildContext context, {
+  required String exerciseName,
+}) {
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: AppColors.surface,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    ),
+    builder: (_) => ExerciseGuideSheet(exerciseName: exerciseName),
+  );
+}
+
+/// 动作示范弹层：动图 + 标准名 + 要点 + 常见错误
+///
+/// 动作库和训练页共用同一个弹层 —— 训练中被"这个动作到底怎么做"打断时，
+/// 看到的必须和在动作库里翻到的完全一样。
+class ExerciseGuideSheet extends ConsumerWidget {
+  final String exerciseName;
+
+  const ExerciseGuideSheet({super.key, required this.exerciseName});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final standard = standardOf(exerciseName);
+    final mediaHeight = MediaQuery.of(context).size.height * 0.86;
+
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: mediaHeight),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 8),
+            Container(
+              width: 36,
+              height: 4,
+              decoration: BoxDecoration(
+                color: AppColors.border,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            Flexible(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
+                child: standard == null
+                    ? _MissingGuide(name: exerciseName)
+                    : _GuideBody(standard: standard, name: exerciseName),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _GuideBody extends ConsumerWidget {
+  final ExerciseStandard standard;
+  final String name;
+
+  const _GuideBody({required this.standard, required this.name});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          name,
+          style: const TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w700,
+            color: AppColors.textPrimary,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Wrap(
+          spacing: 6,
+          runSpacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(
+              standard.nameEn,
+              style: const TextStyle(
+                fontSize: 12,
+                color: AppColors.textTertiary,
+              ),
+            ),
+            _Tag(text: standard.equipment),
+            if (standard.standardCn != null)
+              _Tag(text: '标准叫法：${standard.standardCn}', highlight: true),
+          ],
+        ),
+        const SizedBox(height: 14),
+        _DemoBox(standard: standard, name: name),
+        const SizedBox(height: 16),
+        const _SectionTitle(text: '动作要点', icon: Icons.format_list_numbered),
+        const SizedBox(height: 6),
+        for (var i = 0; i < standard.cues.length; i++)
+          _CueLine(index: i + 1, text: standard.cues[i]),
+        if (standard.mistakes.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          const _SectionTitle(text: '常见错误', icon: Icons.error_outline),
+          const SizedBox(height: 6),
+          for (final m in standard.mistakes) _MistakeLine(text: m),
+        ],
+        if (standard.note != null) ...[
+          const SizedBox(height: 14),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: AppColors.surfaceAlt,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(Icons.info_outline,
+                    size: 14, color: AppColors.textTertiary),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    standard.note!,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      height: 1.5,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// 动图区：加载中 / 成功 / 失败可重试 / 本来就没有
+class _DemoBox extends ConsumerWidget {
+  final ExerciseStandard standard;
+  final String name;
+
+  const _DemoBox({required this.standard, required this.name});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    const size = 200.0;
+    return Center(
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: AppColors.surfaceAlt,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: !standard.hasDemo
+            ? const _DemoPlaceholder(text: '这个动作没有动图示范\n按下面的要点做')
+            : ref.watch(exerciseDemoProvider(name)).when(
+                  loading: () => const Center(
+                    child: SizedBox(
+                      width: 22,
+                      height: 22,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  ),
+                  error: (_, __) => _DemoFailed(onRetry: () {
+                    ref.invalidate(exerciseDemoProvider(name));
+                  }),
+                  data: (file) => file == null
+                      ? _DemoFailed(onRetry: () {
+                          ref.invalidate(exerciseDemoProvider(name));
+                        })
+                      : Image.file(
+                          file,
+                          width: size,
+                          height: size,
+                          fit: BoxFit.contain,
+                          gaplessPlayback: true,
+                          errorBuilder: (_, __, ___) => _DemoFailed(onRetry: () {
+                            ref.invalidate(exerciseDemoProvider(name));
+                          }),
+                        ),
+                ),
+      ),
+    );
+  }
+}
+
+class _DemoPlaceholder extends StatelessWidget {
+  final String text;
+
+  const _DemoPlaceholder({required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.image_not_supported_outlined,
+              size: 28, color: AppColors.textTertiary),
+          const SizedBox(height: 8),
+          Text(
+            text,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontSize: 12,
+              height: 1.5,
+              color: AppColors.textTertiary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DemoFailed extends StatelessWidget {
+  final VoidCallback onRetry;
+
+  const _DemoFailed({required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.wifi_off_rounded,
+              size: 24, color: AppColors.textTertiary),
+          const SizedBox(height: 6),
+          const Text(
+            '示范加载失败',
+            style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
+          ),
+          TextButton(
+            onPressed: onRetry,
+            style: TextButton.styleFrom(
+              minimumSize: const Size(0, 30),
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              textStyle: const TextStyle(fontSize: 12),
+            ),
+            child: const Text('重试'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 自定义动作：库里没有它的标准内容
+class _MissingGuide extends StatelessWidget {
+  final String name;
+
+  const _MissingGuide({required this.name});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          name,
+          style: const TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w700,
+            color: AppColors.textPrimary,
+          ),
+        ),
+        const SizedBox(height: 12),
+        const Text(
+          '这个动作是你自己加的，还没有标准要点。\n'
+          '想让我补上，跟嘎教练说一句「讲讲 <动作名> 怎么做」就行。',
+          style: TextStyle(
+            fontSize: 13,
+            height: 1.6,
+            color: AppColors.textSecondary,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  final String text;
+  final IconData icon;
+
+  const _SectionTitle({required this.text, required this.icon});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Icon(icon, size: 14, color: AppColors.primaryText),
+        const SizedBox(width: 5),
+        Text(
+          text,
+          style: const TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+            color: AppColors.primaryText,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _CueLine extends StatelessWidget {
+  final int index;
+  final String text;
+
+  const _CueLine({required this.index, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 18,
+            height: 18,
+            margin: const EdgeInsets.only(top: 1),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withAlpha(32),
+              borderRadius: BorderRadius.circular(9),
+            ),
+            alignment: Alignment.center,
+            child: Text(
+              '$index',
+              style: const TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+                color: AppColors.primaryText,
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              text,
+              style: const TextStyle(
+                fontSize: 13,
+                height: 1.55,
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MistakeLine extends StatelessWidget {
+  final String text;
+
+  const _MistakeLine({required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 7),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Padding(
+            padding: EdgeInsets.only(top: 6),
+            child: Icon(Icons.circle, size: 5, color: AppColors.danger),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              text,
+              style: const TextStyle(
+                fontSize: 13,
+                height: 1.55,
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Tag extends StatelessWidget {
+  final String text;
+  final bool highlight;
+
+  const _Tag({required this.text, this.highlight = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final color = highlight ? AppColors.primaryText : AppColors.textSecondary;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+      decoration: BoxDecoration(
+        color: highlight ? AppColors.primary.withAlpha(28) : AppColors.surfaceAlt,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(fontSize: 11, color: color),
+      ),
+    );
+  }
+}

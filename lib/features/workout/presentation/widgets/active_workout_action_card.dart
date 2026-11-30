@@ -42,6 +42,9 @@ class ActiveWorkoutActionCard extends StatelessWidget {
   /// 点击「跳过休息」
   final VoidCallback onSkipRest;
 
+  /// 点击「看示范」；为 null 时不显示（没有标准内容的动作）
+  final VoidCallback? onShowDemo;
+
   const ActiveWorkoutActionCard({
     super.key,
     required this.exerciseName,
@@ -55,6 +58,7 @@ class ActiveWorkoutActionCard extends StatelessWidget {
     required this.displaySeconds,
     this.restTotalSec = 0,
     required this.onSkipRest,
+    this.onShowDemo,
   });
 
   @override
@@ -96,6 +100,21 @@ class ActiveWorkoutActionCard extends StatelessWidget {
                   color: ActiveWorkoutStyle.textSecondary,
                 ),
               ),
+              if (onShowDemo != null) ...[
+                const SizedBox(height: 2),
+                TextButton.icon(
+                  onPressed: onShowDemo,
+                  icon: const Icon(Icons.play_circle_outline, size: 15),
+                  label: const Text('看示范'),
+                  style: TextButton.styleFrom(
+                    foregroundColor: ActiveWorkoutStyle.textSecondary,
+                    textStyle: const TextStyle(fontSize: 12),
+                    minimumSize: const Size(0, 30),
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                ),
+              ],
               const SizedBox(height: 18),
               Text(
                 statusText,
