@@ -104,8 +104,8 @@ void main() {
   });
 
   group('工具面数量与 schema', () {
-    test('7 只读 + 8 写 = 15', () {
-      expect(AiToolSpecs.defs, hasLength(15));
+    test('8 只读 + 9 写 = 17', () {
+      expect(AiToolSpecs.defs, hasLength(17));
       expect(AiToolSpecs.useLegacyTools, isFalse);
     });
 
@@ -129,12 +129,12 @@ void main() {
       }
     });
 
-    test('defsFor 摘掉联网工具后仍是 15 / 13', () {
-      expect(AiToolSpecs.defsFor(), hasLength(15));
-      expect(AiToolSpecs.defsFor(searchEnabled: false), hasLength(14));
+    test('defsFor 摘掉联网工具后仍是 17 / 16 / 15', () {
+      expect(AiToolSpecs.defsFor(), hasLength(17));
+      expect(AiToolSpecs.defsFor(searchEnabled: false), hasLength(16));
       expect(
           AiToolSpecs.defsFor(searchEnabled: false, fetchEnabled: false),
-          hasLength(13));
+          hasLength(15));
     });
   });
 }

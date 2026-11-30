@@ -147,7 +147,12 @@ class AiPromptBuilder {
       ..writeln('- `settings`：target_weight 目标体重 / diet_target 饮食目标 / profile 身体信息 / reminder 提醒；'
           '查数据用 query_stats / search_food / query_workouts / query_measurements 这些只读工具')
       ..writeln('- `template`：create 建模板（动作名必须与动作库一致，先 query_exercises 确认；'
-          '缺失动作会随模板一起建好，不要逐个调用工具）/ delete 删模板（id 来自 query_stats）')
+          '缺失动作会随模板一起建好，不要逐个调用工具）/ delete 删模板（id 来自 query_stats）；'
+          '`plan`：create 按周排期（days 里每天给 day_of_week 0=周日…6=周六 + 动作清单；'
+          '用户说"一周三练 / 周一练胸周三练背 / 帮我排个计划"用这个，**别拿 template 代替**——'
+          '模板不带星期，首页排不出今天练什么；只练一次不排期的才用 workout）/ '
+          'update 只传要改的那几天（没传的天保持不变，clear_days 把某天改成休息）/ '
+          'query 查现有计划 / delete 删 / activate 设为当前计划；排之前先 query_plans 别重复建')
       ..writeln('- `exercise`：create / create_many —— 用户说"帮我加个动作 XX"或库里没有该动作时'
           '先用 exercise:create 加进动作库（分类选力量/有氧/拉伸）；批量加才用 exercise:create_many')
       ..writeln('- `goal`：create / complete / delete（目标 id 先 query_stats 拿，别猜）；'

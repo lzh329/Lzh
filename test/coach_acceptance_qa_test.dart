@@ -1099,11 +1099,12 @@ void main() {
           1);
     });
 
-    test('E-21 / P-2：旧工具面与安全闸门（28 / 21 写 / 7 只读 / 5 危险，legacyDefs）', () {
-      expect(AiToolSpecs.legacyDefs.length, 28, reason: '基线 25 + 训练记录增删改查 3 个');
-      expect(AiToolSpecs.writeTools.length, 21);
-      expect(AiToolSpecs.readOnlyTools.length, 7);
-      expect(AiToolSpecs.destructiveTools.length, 5);
+    test('E-21 / P-2：旧工具面与安全闸门（33 / 25 写 / 8 只读 / 6 危险，legacyDefs）', () {
+      expect(AiToolSpecs.legacyDefs.length, 33,
+          reason: '基线 28 + 训练计划增删改查 5 个');
+      expect(AiToolSpecs.writeTools.length, 25);
+      expect(AiToolSpecs.readOnlyTools.length, 8);
+      expect(AiToolSpecs.destructiveTools.length, 6);
       expect(AiToolLimits.maxCallsPerRound, 12,
           reason: '8 → 12：覆盖建模板 + 批量补建动作');
       // 写操作仍逐次确认：写集合与只读集合不相交，且 start_workout 在写集合里

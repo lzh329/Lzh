@@ -61,7 +61,13 @@ class PlanRepositoryImpl implements PlanRepository {
 
   @override
   Future<void> delete(int id) async {
-    await (_db.delete(_db.plans)..where((t) => t.id.equals(id))).go();
+    // `plan_days.planId` 虽然声明了 onDelete: cascade，但**本库没有开
+    // `PRAGMA foreign_keys=ON`**，SQLite 默认关闭外键，级联根本不会触发。
+    // 实测：只删 plans 会留下一堆孤儿排期行。这里显式删一次，不依赖 pragma。
+    await _db.transaction(() async {
+      await (_db.delete(_db.planDays)..where((t) => t.planId.equals(id))).go();
+      await (_db.delete(_db.plans)..where((t) => t.id.equals(id))).go();
+    });
   }
 
   @override

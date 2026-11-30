@@ -37,23 +37,23 @@ void main() {
   // ═══════════ 1. 工具集合 ═══════════
 
   group('start_workout 在工具集合里的位置', () {
-    test('旧工具面 28 个、唯一、写 21 + 只读 7 正好划分（legacyDefs）', () {
+    test('旧工具面 33 个、唯一、写 25 + 只读 8 正好划分（legacyDefs）', () {
       final names = AiToolSpecs.legacyDefs
           .map((d) => (d['function'] as Map)['name'] as String)
           .toList();
 
-      expect(names, hasLength(28), reason: '总数要同步');
-      expect(names.toSet(), hasLength(28), reason: '工具名不能重复');
+      expect(names, hasLength(33), reason: '总数要同步');
+      expect(names.toSet(), hasLength(33), reason: '工具名不能重复');
       expect({...AiToolSpecs.writeTools, ...AiToolSpecs.readOnlyTools},
           names.toSet(),
           reason: '写 / 只读两集合必须正好划分已注册的工具');
-      expect(AiToolSpecs.writeTools, hasLength(21));
-      expect(AiToolSpecs.readOnlyTools, hasLength(7));
+      expect(AiToolSpecs.writeTools, hasLength(25));
+      expect(AiToolSpecs.readOnlyTools, hasLength(8));
       expect(AiToolSpecs.writeTools.intersection(AiToolSpecs.readOnlyTools),
           isEmpty);
     });
 
-    test('start_workout 是写工具但非危险；危险是五个删除类', () {
+    test('start_workout 是写工具但非危险；危险是六个删除类', () {
       expect(AiToolSpecs.writeTools, contains(AiToolSpecs.startWorkout));
       expect(AiToolSpecs.isReadOnly(AiToolSpecs.startWorkout), isFalse,
           reason: '要跳界面，不能自动执行');
@@ -65,6 +65,7 @@ void main() {
             AiToolSpecs.deleteMeasurement,
             AiToolSpecs.deleteTemplate,
             AiToolSpecs.deleteWorkout,
+            AiToolSpecs.deletePlan,
             AiToolSpecs.wipeAllData,
           });
     });

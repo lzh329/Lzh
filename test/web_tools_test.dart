@@ -315,13 +315,13 @@ void main() {
   // ═══════════ 4. 工具集合与预览层 ═══════════
 
   group('两个新工具都是只读、自动执行', () {
-    test('旧工具面 28 个、唯一、写/只读互斥并集全覆盖，危险 = 五个删除类（legacyDefs）', () {
+    test('旧工具面 33 个、唯一、写/只读互斥并集全覆盖，危险 = 六个删除类（legacyDefs）', () {
       final registered = AiToolSpecs.legacyDefs
           .map((d) => (d['function'] as Map)['name'] as String)
           .toList();
 
-      expect(registered, hasLength(28), reason: '工具总数没同步');
-      expect(registered.toSet(), hasLength(28), reason: '工具名不能重复');
+      expect(registered, hasLength(33), reason: '工具总数没同步');
+      expect(registered.toSet(), hasLength(33), reason: '工具名不能重复');
       expect({
         ...AiToolSpecs.writeTools,
         ...AiToolSpecs.readOnlyTools
@@ -336,6 +336,7 @@ void main() {
             AiToolSpecs.deleteMeasurement,
             AiToolSpecs.deleteTemplate,
             AiToolSpecs.deleteWorkout,
+            AiToolSpecs.deletePlan,
             AiToolSpecs.wipeAllData,
           },
           reason: '危险操作：删记录 / 删身体记录 / 删模板 / 删训练 / 清空全部数据');

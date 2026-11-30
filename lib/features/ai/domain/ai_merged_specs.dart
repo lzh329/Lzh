@@ -224,6 +224,74 @@ const List<Map<String, dynamic>> mergedWriteDefs = [
   {
     'type': 'function',
     'function': {
+      'name': AiMergedTools.plan,
+      'description': '训练计划（按周排期）：create 新建 / update 改某几天或改名 '
+          '/ delete 删除 / activate 设为当前计划。'
+          '「一周三练」「周一练胸周三练背」这类需求用 create；'
+          '只是想练一次不排期的用 workout；查现有计划用 query_plans。',
+      'parameters': {
+        'type': 'object',
+        'properties': {
+          'action': {
+            'type': 'string',
+            'enum': ['create', 'update', 'delete', 'activate'],
+          },
+          'id': {
+            'type': 'integer',
+            'description': '计划 id（update / delete / activate 必填，先用 query 拿到）',
+          },
+          'name': {'type': 'string', 'description': '计划名（create 必填，30 字以内）'},
+          'note': {'type': 'string', 'description': '计划说明（可选）'},
+          'days': {
+            'type': 'array',
+            'description': '周排期。create 传全部训练日；update 只传要改的那几天'
+                '（未传的天保持不变）。每天 1~20 个动作。',
+            'items': {
+              'type': 'object',
+              'properties': {
+                'day_of_week': {
+                  'type': 'integer',
+                  'description': '0=周日 1=周一 … 6=周六',
+                },
+                'items': {
+                  'type': 'array',
+                  'items': {
+                    'type': 'object',
+                    'properties': {
+                      'exercise_name': {'type': 'string'},
+                      'sets': {'type': 'integer'},
+                      'reps': {'type': 'integer'},
+                      'seconds': {
+                        'type': 'integer',
+                        'description': '计时类动作的每组秒数（5~600）',
+                      },
+                      'weight_kg': {'type': 'number', 'description': '目标重量（公斤）'},
+                      'rest_sec': {'type': 'integer', 'description': '组间休息（秒），默认 90'},
+                    },
+                    'required': ['exercise_name'],
+                  },
+                },
+              },
+              'required': ['day_of_week', 'items'],
+            },
+          },
+          'clear_days': {
+            'type': 'array',
+            'items': {'type': 'integer'},
+            'description': 'update 专用：把这些星期几改成休息（0=周日 … 6=周六）',
+          },
+          'create_missing_exercises': {
+            'type': 'boolean',
+            'description': '动作库里缺的动作是否顺手新建（默认 false，会报错让你先加）',
+          },
+        },
+        'required': ['action'],
+      },
+    },
+  },
+  {
+    'type': 'function',
+    'function': {
       'name': AiMergedTools.exercise,
       'description': '动作库：create 新增一个动作 / create_many 批量新增。',
       'parameters': {

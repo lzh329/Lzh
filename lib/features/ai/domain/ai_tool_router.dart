@@ -11,6 +11,7 @@ class AiMergedTools {
   static const diet = 'diet';
   static const settings = 'settings';
   static const template = 'template';
+  static const plan = 'plan';
   static const exercise = 'exercise';
   static const goal = 'goal';
   static const erase = 'erase';
@@ -21,6 +22,7 @@ class AiMergedTools {
     diet,
     settings,
     template,
+    plan,
     exercise,
     goal,
     erase,
@@ -33,6 +35,7 @@ class AiMergedTools {
     diet: ['food', 'water'],
     settings: ['target_weight', 'diet_target', 'profile', 'reminder'],
     template: ['create', 'delete'],
+    plan: ['create', 'update', 'delete', 'activate'],
     exercise: ['create', 'create_many'],
     goal: ['create', 'complete', 'delete'],
     erase: ['records', 'all'],
@@ -69,6 +72,14 @@ const Map<String, Map<String, String>> _routeTable = {
   AiMergedTools.template: {
     'create': AiToolSpecs.createTemplate,
     'delete': AiToolSpecs.deleteTemplate,
+  },
+  AiMergedTools.plan: {
+    // query 不在这里：只读查询走独立的 query_plans 工具（与 query_stats 同一层），
+    // 合并工具只收敛"需要确认卡的写操作"，否则模型会看到两个入口做同一件事
+    'create': AiToolSpecs.createPlan,
+    'update': AiToolSpecs.updatePlan,
+    'delete': AiToolSpecs.deletePlan,
+    'activate': AiToolSpecs.activatePlan,
   },
   AiMergedTools.exercise: {
     'create': AiToolSpecs.createExercise,
@@ -131,6 +142,8 @@ bool isMergedDestructive(String name, String action) {
       // 红卡用多了用户会脱敏，真危险的时候就不看了
       return action == 'delete_measurement';
     case AiMergedTools.template:
+      return action == 'delete';
+    case AiMergedTools.plan:
       return action == 'delete';
     case AiMergedTools.goal:
       return action == 'delete';

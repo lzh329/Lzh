@@ -41,6 +41,16 @@ class AiToolSpecs {
   static const createExercises = 'create_exercises';
   static const createTemplate = 'create_template';
 
+  // ── 训练计划类（query 只读；其余写需确认，delete 为危险操作） ──
+  //
+  // 与「训练模板」的区别：模板是一组动作、不带日期；计划是「星期几 + 一组动作」。
+  // 首页的今日训练、到点开练都由计划驱动，模板只是搭积木的素材。
+  static const queryPlans = 'query_plans';
+  static const createPlan = 'create_plan';
+  static const updatePlan = 'update_plan';
+  static const deletePlan = 'delete_plan';
+  static const activatePlan = 'activate_plan';
+
   // ── 训练启动类（写语义：走确认卡；不落库，所以不算危险操作） ──
   static const startWorkout = 'start_workout';
 
@@ -60,6 +70,7 @@ class AiToolSpecs {
     deleteTemplate,
     deleteMeasurement,
     deleteWorkout,
+    deletePlan,
     wipeAllData,
   };
 
@@ -72,6 +83,7 @@ class AiToolSpecs {
     queryExercises,
     queryMeasurements,
     queryWorkouts,
+    queryPlans,
     webSearch,
     fetchUrl,
   };
@@ -101,6 +113,10 @@ class AiToolSpecs {
     createExercise,
     createExercises,
     createTemplate,
+    createPlan,
+    updatePlan,
+    deletePlan,
+    activatePlan,
     startWorkout,
   };
 
@@ -154,6 +170,41 @@ class AiToolSpecs {
           for (final d in legacyDefs)
             if (readOnlyTools.contains(_nameOf(d))) d,
         ];
+
+  /// 计划排期参数：create_plan / update_plan 共用一份，避免两处 schema 走样
+  static const _planDaysParam = <String, dynamic>{
+    'type': 'array',
+    'description': '周排期：每天给 day_of_week（0=周日 … 6=周六）加动作清单。'
+        'update 时只传要改的那几天，没传的天保持不变。',
+    'items': {
+      'type': 'object',
+      'properties': {
+        'day_of_week': {
+          'type': 'integer',
+          'description': '0=周日 1=周一 … 6=周六',
+        },
+        'items': {
+          'type': 'array',
+          'items': {
+            'type': 'object',
+            'properties': {
+              'exercise_name': {'type': 'string'},
+              'sets': {'type': 'integer'},
+              'reps': {'type': 'integer'},
+              'seconds': {
+                'type': 'integer',
+                'description': '计时类动作的每组秒数（5~600）',
+              },
+              'weight_kg': {'type': 'number', 'description': '目标重量（公斤）'},
+              'rest_sec': {'type': 'integer', 'description': '组间休息（秒），默认 90'},
+            },
+            'required': ['exercise_name'],
+          },
+        },
+      },
+      'required': ['day_of_week', 'items'],
+    },
+  };
 
   /// 旧工具面（一个工具一个动作），保留给回滚用
   @Deprecated('合并后由 AiMergedTools + ai_tool_router 提供，仅 useLegacyTools 时使用')
@@ -924,6 +975,86 @@ class AiToolSpecs {
               'description': '用户原话，例如"清空全部数据"（用于留痕）',
             },
           },
+        },
+      },
+    },
+
+    // ───────── 训练计划类 ─────────
+    {
+      'type': 'function',
+      'function': {
+        'name': queryPlans,
+        'description': '查看训练计划与今日排期（只读）。排计划前先调它，别重复建。',
+        'parameters': {'type': 'object', 'properties': {}},
+      },
+    },
+    {
+      'type': 'function',
+      'function': {
+        'name': createPlan,
+        'description': '新建按周排期的训练计划（首页「今日训练」按它排）。'
+            '用户说"一周三练 / 周一练胸周三练背"时用它，不要用 create_template。',
+        'parameters': {
+          'type': 'object',
+          'properties': {
+            'name': {'type': 'string', 'description': '计划名（30 字以内）'},
+            'note': {'type': 'string', 'description': '说明（可选）'},
+            'days': _planDaysParam,
+            'create_missing_exercises': {
+              'type': 'boolean',
+              'description': '库里缺的动作是否顺手新建（默认 false）',
+            },
+          },
+          'required': ['name', 'days'],
+        },
+      },
+    },
+    {
+      'type': 'function',
+      'function': {
+        'name': updatePlan,
+        'description': '修改训练计划：可改名、替换某几天的排期、把某天改成休息。',
+        'parameters': {
+          'type': 'object',
+          'properties': {
+            'id': {'type': 'integer', 'description': '计划 id（先 query_plans 拿）'},
+            'name': {'type': 'string', 'description': '新的计划名（可选）'},
+            'days': _planDaysParam,
+            'clear_days': {
+              'type': 'array',
+              'items': {'type': 'integer'},
+              'description': '把这些星期几改成休息',
+            },
+          },
+          'required': ['id'],
+        },
+      },
+    },
+    {
+      'type': 'function',
+      'function': {
+        'name': deletePlan,
+        'description': '删除训练计划（连同整周排期，删了无法恢复）。',
+        'parameters': {
+          'type': 'object',
+          'properties': {
+            'id': {'type': 'integer', 'description': '计划 id（先 query_plans 拿）'},
+          },
+          'required': ['id'],
+        },
+      },
+    },
+    {
+      'type': 'function',
+      'function': {
+        'name': activatePlan,
+        'description': '把某个训练计划设为当前计划（同时只保留一个）。',
+        'parameters': {
+          'type': 'object',
+          'properties': {
+            'id': {'type': 'integer', 'description': '计划 id（先 query_plans 拿）'},
+          },
+          'required': ['id'],
         },
       },
     },

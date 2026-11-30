@@ -11,7 +11,7 @@ class AbilityText {
   const AbilityText({required this.label, required this.example});
 }
 
-/// 只读能力（7 个，自动执行、不弹确认）
+/// 只读能力（8 个，自动执行、不弹确认）
 class ReadAbility {
   final String tool;
   final AbilityText text;
@@ -44,6 +44,7 @@ class CoachAbilities {
     'query_exercises': AbilityText(label: '查动作库', example: '有没有练背的动作'),
     'query_measurements': AbilityText(label: '查围度', example: '我腰围多少了'),
     'query_workouts': AbilityText(label: '查训练记录', example: '上周三练了什么'),
+    'query_plans': AbilityText(label: '查训练计划', example: '我这周练什么？'),
     'web_search': AbilityText(label: '联网搜索', example: '最新的减脂研究怎么说'),
     'fetch_url': AbilityText(label: '读网页', example: '帮我看看这个链接写什么'),
   };
@@ -66,6 +67,10 @@ class CoachAbilities {
     'settings:reminder': AbilityText(label: '设置提醒', example: '每天晚上 8 点提醒我称重'),
     'template:create': AbilityText(label: '新建训练模板', example: '帮我建个「胸腿日」模板'),
     'template:delete': AbilityText(label: '删除训练模板', example: '删掉「腿日」模板'),
+    'plan:create': AbilityText(label: '排训练计划', example: '给我排个一周三练'),
+    'plan:update': AbilityText(label: '改训练计划', example: '周三改成练背'),
+    'plan:delete': AbilityText(label: '删除训练计划', example: '删掉「一周三练」这个计划'),
+    'plan:activate': AbilityText(label: '切换当前计划', example: '先练回减脂那个计划'),
     'exercise:create': AbilityText(label: '新增动作', example: '帮我加个动作叫波比跳'),
     'exercise:create_many': AbilityText(label: '批量新增动作', example: '把这几个动作都加进库'),
     'goal:create': AbilityText(label: '新建目标', example: '帮我定个 3 个月减到 130 斤的目标'),
@@ -132,6 +137,7 @@ class AiToolSpecsOrder {
     'query_exercises',
     'query_measurements',
     'query_workouts',
+    'query_plans',
     'web_search',
     'fetch_url',
   ];

@@ -43,6 +43,21 @@ const Map<String, Map<String, dynamic>> kSchemaArgs = {
   // template
   'template:create': {'name': 'T', 'difficulty': '入门', 'minutes': 20},
   'template:delete': {'id': 1},
+  // plan（周排期；查询走独立的 query_plans，不在合并工具里）
+  'plan:create': {
+    'name': '一周三练',
+    'days': [
+      {
+        'day_of_week': 1,
+        'items': [
+          {'exercise_name': '深蹲', 'sets': 3, 'reps': 10},
+        ],
+      },
+    ],
+  },
+  'plan:update': {'id': 1, 'name': '改个名'},
+  'plan:delete': {'id': 1},
+  'plan:activate': {'id': 1},
   // exercise
   'exercise:create': {'name': '波比跳', 'category': 'strength'},
   'exercise:create_many': {

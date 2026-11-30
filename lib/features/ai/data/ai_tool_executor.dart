@@ -4,6 +4,7 @@ import 'package:fittrack/features/ai/data/ai_tool_admin_writers.dart';
 import 'package:fittrack/features/ai/data/ai_tool_body_writers.dart';
 import 'package:fittrack/features/ai/data/ai_tool_handler.dart';
 import 'package:fittrack/features/ai/data/ai_tool_library_writers.dart';
+import 'package:fittrack/features/ai/data/ai_plan_writers.dart';
 import 'package:fittrack/features/ai/data/ai_tool_readers.dart';
 import 'package:fittrack/features/ai/data/ai_tool_repos.dart';
 import 'package:fittrack/features/ai/data/ai_tool_settings_writers.dart';
@@ -29,6 +30,7 @@ class AiToolExecutor {
     AiToolSettingsWriters(_repos),
     AiToolAdminWriters(_repos),
     AiToolLibraryWriters(_repos),
+    AiPlanWriters(_repos),
     AiToolWorkoutLauncher(_repos),
     AiToolWipeWriter(_repos),
     AiToolBodyWriters(_repos),

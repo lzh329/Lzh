@@ -61,14 +61,14 @@ void main() {
       }
     });
 
-    test('旧工具面 28 个：写 21 + 只读 7，危险 = 五个删除类（legacyDefs）', () {
+    test('旧工具面 33 个：写 25 + 只读 8，危险 = 六个删除类（legacyDefs）', () {
       final registered = AiToolSpecs.legacyDefs
           .map((d) => (d['function'] as Map)['name'] as String)
           .toSet();
 
-      expect(registered, hasLength(28), reason: '工具总数没同步');
-      expect(AiToolSpecs.writeTools, hasLength(21), reason: '写工具数量没同步');
-      expect(AiToolSpecs.readOnlyTools, hasLength(7), reason: '只读工具数量没同步');
+      expect(registered, hasLength(33), reason: '工具总数没同步');
+      expect(AiToolSpecs.writeTools, hasLength(25), reason: '写工具数量没同步');
+      expect(AiToolSpecs.readOnlyTools, hasLength(8), reason: '只读工具数量没同步');
       expect({...AiToolSpecs.writeTools, ...AiToolSpecs.readOnlyTools}, registered,
           reason: '写 / 只读两集合必须正好划分已注册的工具');
       expect(AiToolSpecs.writeTools.intersection(AiToolSpecs.readOnlyTools), isEmpty,
@@ -80,6 +80,7 @@ void main() {
             AiToolSpecs.deleteMeasurement,
             AiToolSpecs.deleteTemplate,
             AiToolSpecs.deleteWorkout,
+            AiToolSpecs.deletePlan,
             AiToolSpecs.wipeAllData,
           },
           reason: '危险工具：删记录 / 删身体记录 / 删模板 / 删训练 / 清空全部数据');

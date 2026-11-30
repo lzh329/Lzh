@@ -11,6 +11,9 @@ import 'fake_database.dart';
 import 'package:fittrack/features/ai/data/ai_tool_admin_writers.dart';
 import 'package:fittrack/features/ai/data/ai_tool_body_writers.dart';
 import 'package:fittrack/features/ai/data/ai_tool_executor.dart';
+import 'package:fittrack/features/ai/data/ai_plan_writers.dart';
+import 'package:fittrack/features/ai/domain/ai_tool_router.dart';
+import 'package:fittrack/features/plan/data/plan_repository_impl.dart';
 import 'package:fittrack/features/ai/data/ai_tool_library_writers.dart';
 import 'package:fittrack/features/ai/data/ai_tool_readers.dart';
 import 'package:fittrack/features/ai/data/ai_tool_repos.dart';
@@ -642,13 +645,14 @@ void main() {
       expect(() => AiToolArgs.recordType({}), throwsA(isA<AiToolException>()));
     });
 
-    test('危险工具有五个：删记录/删身体记录/删模板/删训练/清空全部', () {
+    test('危险工具有六个：删记录/删身体记录/删模板/删训练/删计划/清空全部', () {
       expect(AiToolSpecs.destructiveTools, contains(AiToolSpecs.deleteRecords));
       expect(AiToolSpecs.destructiveTools, contains(AiToolSpecs.wipeAllData));
       expect(AiToolSpecs.destructiveTools,
           contains(AiToolSpecs.deleteMeasurement));
       expect(AiToolSpecs.destructiveTools, contains(AiToolSpecs.deleteWorkout));
-      expect(AiToolSpecs.destructiveTools, hasLength(5));
+      expect(AiToolSpecs.destructiveTools, contains(AiToolSpecs.deletePlan));
+      expect(AiToolSpecs.destructiveTools, hasLength(6));
       expect(AiToolSpecs.isDestructive(AiToolSpecs.deleteRecords), isTrue);
       expect(AiToolSpecs.isDestructive(AiToolSpecs.logWeight), isFalse);
       expect(AiToolSpecs.isDestructive(AiToolSpecs.manageGoal), isFalse);
@@ -745,22 +749,23 @@ void main() {
   });
 
   group('AiToolSpecs 工具清单', () {
-    test('15 个工具（8 合并写 + 7 只读）、名称唯一', () {
+    test('17 个工具（9 合并写 + 8 只读）、名称唯一', () {
       final names = AiToolSpecs.defs
           .map((d) => (d['function'] as Map)['name'] as String)
           .toList();
-      expect(names, hasLength(15), reason: '7 只读 + 8 合并写');
-      expect(names.toSet(), hasLength(15), reason: '名称唯一');
-      // 只读 7 个保持原样，一个不少
+      expect(names, hasLength(17), reason: '8 只读 + 9 合并写');
+      expect(names.toSet(), hasLength(17), reason: '名称唯一');
+      // 只读 8 个（原 7 个 + query_plans），一个不少
       expect(names.toSet().containsAll(AiToolSpecs.readOnlyTools), isTrue);
-      expect(AiToolSpecs.readOnlyTools, hasLength(7));
-      // 写入口收敛成 8 个（旧 20 个已合并且名字不在 defs 里）
+      expect(AiToolSpecs.readOnlyTools, hasLength(8));
+      // 写入口收敛成 9 个（旧 20 个已合并且名字不在 defs 里）
       expect(names.toSet().containsAll(const {
         'workout',
         'body',
         'diet',
         'settings',
         'template',
+        'plan',
         'exercise',
         'goal',
         'erase',
@@ -871,6 +876,11 @@ void main() {
         AiToolSpecs.queryWorkouts,
         AiToolSpecs.updateWorkout,
         AiToolSpecs.deleteWorkout,
+        AiToolSpecs.queryPlans,
+        AiToolSpecs.createPlan,
+        AiToolSpecs.updatePlan,
+        AiToolSpecs.deletePlan,
+        AiToolSpecs.activatePlan,
       });
     });
 
@@ -889,8 +899,8 @@ void main() {
           reason: '三集合并集必须覆盖全部工具');
       expect(write.length + readOnly.length, all.length,
           reason: '写 + 只读应正好划分全部工具');
-      expect(readOnly, hasLength(7),
-          reason: '只允许统计 / 搜索食物 / 查动作 / 查围度 / 查训练 / 联网两类自动执行');
+      expect(readOnly, hasLength(8),
+          reason: '只允许统计 / 搜索食物 / 查动作 / 查围度 / 查训练 / 查计划 / 联网两类自动执行');
       expect(
           AiToolSpecs.destructiveTools,
           {
@@ -898,9 +908,10 @@ void main() {
             AiToolSpecs.deleteMeasurement,
             AiToolSpecs.deleteTemplate,
             AiToolSpecs.deleteWorkout,
+            AiToolSpecs.deletePlan,
             AiToolSpecs.wipeAllData,
           },
-          reason: '危险工具有五个：删记录 / 删身体记录 / 删模板 / 删训练 / 清空全部');
+          reason: '危险工具有六个：删记录 / 删身体记录 / 删模板 / 删训练 / 删计划 / 清空全部');
       expect(AiToolSpecs.isReadOnly(AiToolSpecs.queryExercises), isTrue);
       expect(AiToolSpecs.isReadOnly(AiToolSpecs.webSearch), isTrue);
       expect(AiToolSpecs.isReadOnly(AiToolSpecs.fetchUrl), isTrue);
@@ -926,6 +937,7 @@ void main() {
         AiToolSettingsWriters(repos).toolNames,
         AiToolAdminWriters(repos).toolNames,
         AiToolLibraryWriters(repos).toolNames,
+        AiPlanWriters(repos).toolNames,
         AiToolWorkoutLauncher(repos).toolNames,
       ];
       final union = <String>{};
@@ -941,6 +953,8 @@ void main() {
     test('写工具 needsConfirm 全为 true，只读工具全为 false', () async {
       final executor = AiToolExecutor(repos: _fakeReposWithData());
       for (final name in _defToolNames()) {
+        // 这三个的预览要先查出计划才能出文案，空库必抛 —— 由下面的专项用例覆盖
+        if (_planToolsNeedingData.contains(name)) continue;
         final preview = await executor.preview(AiToolCall(
           id: 'call_$name',
           name: name,
@@ -954,6 +968,52 @@ void main() {
             preview.isDestructive, AiToolSpecs.destructiveTools.contains(name),
             reason: '$name 的危险标记与 destructiveTools 不一致');
       }
+    });
+
+    test('计划类写操作：库里有计划时才出确认卡，删除走危险样式', () async {
+      final db = fakeDatabase();
+      final executor = AiToolExecutor(repos: fakeToolRepos(db));
+      await executor.execute(AiToolCall(
+        id: 'mk',
+        name: AiMergedTools.plan,
+        argumentsJson: jsonEncode({
+          'action': 'create',
+          'name': '一周三练',
+          'days': [
+            {
+              'day_of_week': 1,
+              'items': [
+                {'exercise_name': '深蹲'},
+              ],
+            },
+          ],
+          'create_missing_exercises': true,
+        }),
+      ));
+      final plan = (await PlanRepositoryImpl(db).getAll()).single;
+
+      final cases = <String, Map<String, dynamic>>{
+        AiToolSpecs.updatePlan: {'id': plan.id, 'name': '减脂期'},
+        AiToolSpecs.deletePlan: {'id': plan.id},
+        AiToolSpecs.activatePlan: {'id': plan.id},
+      };
+      for (final entry in cases.entries) {
+        final preview = await executor.preview(AiToolCall(
+          id: 'p-${entry.key}',
+          name: entry.key,
+          argumentsJson: jsonEncode(entry.value),
+        ));
+        expect(preview.needsConfirm, isTrue, reason: '${entry.key} 必须走确认卡');
+        expect(preview.detail, isNotEmpty);
+        expect(preview.isDestructive,
+            AiToolSpecs.destructiveTools.contains(entry.key),
+            reason: '${entry.key} 的危险标记与集合不一致');
+      }
+      // 预览只读：跑完三个改/删/启用的预览，计划必须原样还在、名字没被改
+      final after = (await PlanRepositoryImpl(db).getAll()).single;
+      expect(after.id, plan.id, reason: '预览不能删计划');
+      expect(after.name, '一周三练', reason: '预览不能改名');
+      await db.close();
     });
 
     test('delete_records 的预览是危险样式', () async {
@@ -974,6 +1034,9 @@ void main() {
       final repos = _fakeReposWithData();
       final executor = AiToolExecutor(repos: repos);
       for (final name in _defToolNames()) {
+        // 计划类 update / delete / activate 的预览要先读出计划，空库必抛；
+        // 「不写库」这条不变量由下面那组专项用例在真库上覆盖。
+        if (_planToolsNeedingData.contains(name)) continue;
         await executor.preview(AiToolCall(
           id: 'call_$name',
           name: name,
@@ -1027,7 +1090,7 @@ void main() {
           const AiGoalCommand(action: AiGoalActions.complete, goalId: 3)
               .isDestructive,
           isFalse);
-      // manage_goal 的危险语义仍只来自 delete 动作；工具级危险另有五个
+      // manage_goal 的危险语义仍只来自 delete 动作；工具级危险另有六个
       expect(
           AiToolSpecs.destructiveTools,
           {
@@ -1035,6 +1098,7 @@ void main() {
             AiToolSpecs.deleteMeasurement,
             AiToolSpecs.deleteTemplate,
             AiToolSpecs.deleteWorkout,
+            AiToolSpecs.deletePlan,
             AiToolSpecs.wipeAllData,
           });
     });
@@ -2075,6 +2139,13 @@ Future<void> _expectToolRejected(
 ///
 /// 合并后模型看到的是 8 个 `tool+action` 入口，但 handler 仍按旧名字注册，
 /// 所以"白名单并集 = 工具面"这类不变量要对着 legacyDefs 校验。
+/// 预览需要库里已有计划才能出文案的工具（空库必抛，由专项用例覆盖）
+const _planToolsNeedingData = {
+  AiToolSpecs.updatePlan,
+  AiToolSpecs.deletePlan,
+  AiToolSpecs.activatePlan,
+};
+
 Set<String> _defToolNames() => AiToolSpecs.legacyDefs
     .map((d) => (d['function'] as Map)['name'] as String)
     .toSet();
@@ -2082,6 +2153,21 @@ Set<String> _defToolNames() => AiToolSpecs.legacyDefs
 /// 每个工具一份合法参数，用于跑通预览层
 const _validArgs = <String, Map<String, dynamic>>{
   AiToolSpecs.queryMeasurements: {},
+  // 计划类：query 无参；create 用 create_missing_exercises 兜住动作库差异。
+  // update / delete / activate 需要库里真有计划，由单独的用例覆盖。
+  AiToolSpecs.queryPlans: {},
+  AiToolSpecs.createPlan: {
+    'name': '一周三练',
+    'days': [
+      {
+        'day_of_week': 1,
+        'items': [
+          {'exercise_name': '深蹲', 'sets': 4, 'reps': 10},
+        ],
+      },
+    ],
+    'create_missing_exercises': true,
+  },
   AiToolSpecs.updateMeasurement:
       {'id': 1, 'part': 'waist', 'value': 80},
   AiToolSpecs.deleteMeasurement: {'id': 1},
