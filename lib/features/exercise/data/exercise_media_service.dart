@@ -39,9 +39,13 @@ class ExerciseMediaService {
   /// 拿到本地缓存文件；没有映射 / 下载失败 / 没网都返回 null
   Future<File?> ensure(ExerciseStandard standard) async {
     final id = standard.demoId;
-    final url = standard.demoUrl;
-    if (id == null || url == null) return null;
+    if (id == null) return null;
+    return ensureById(id);
+  }
 
+  /// 按 exerciseId 取（自动匹配出来的动作走这条）
+  Future<File?> ensureById(String id) async {
+    final url = 'https://static.exercisedb.dev/media/$id.gif';
     try {
       final dir = await _dir();
       final file = File(p.join(dir.path, '$id.gif'));

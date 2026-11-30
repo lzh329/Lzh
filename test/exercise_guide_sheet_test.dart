@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fittrack/features/exercise/data/exercise_catalog.dart';
+import 'package:fittrack/features/exercise/data/exercise_demo_resolver.dart';
 import 'package:fittrack/features/exercise/data/exercise_media_service.dart';
 import 'package:fittrack/features/exercise/domain/exercise_standards.dart';
 import 'package:fittrack/features/exercise/presentation/exercise_providers.dart';
@@ -17,13 +19,38 @@ class _FakeMedia extends ExerciseMediaService {
 
   @override
   Future<File?> ensure(ExerciseStandard standard) async => file;
+
+  @override
+  Future<File?> ensureById(String id) async => file;
+}
+
+/// 假解析器：不查目录，直接给定匹配结果
+class _FakeResolver extends ExerciseDemoResolver {
+  final String? id;
+
+  _FakeResolver(this.id);
+
+  @override
+  Future<String?> resolveId(String exerciseName) async => id;
+
+  @override
+  Future<List<CatalogEntry>> suggestions(String exerciseName) async => const [];
+
+  @override
+  Future<List<CatalogEntry>> searchCatalog(String query) async => const [];
 }
 
 /// 示范弹层：三种状态都要有话说（能看 / 拉不到 / 本来就没有）
 void main() {
-  Widget appWith(String exerciseName, {File? file}) => ProviderScope(
+  Widget appWith(
+    String exerciseName, {
+    File? file,
+    String? matched,
+  }) =>
+      ProviderScope(
         overrides: [
           exerciseMediaServiceProvider.overrideWithValue(_FakeMedia(file)),
+          exerciseDemoResolverProvider.overrideWithValue(_FakeResolver(matched)),
         ],
         child: MaterialApp(
           home: Scaffold(body: ExerciseGuideSheet(exerciseName: exerciseName)),
@@ -32,7 +59,7 @@ void main() {
 
   testWidgets('有标准内容的动作：要点 + 常见错误都在', (tester) async {
     await tester.pumpWidget(appWith('深蹲'));
-    await tester.pump(); // 让 future 先跑一轮
+    await tester.pump();
 
     expect(find.text('深蹲'), findsOneWidget);
     expect(find.text('Bodyweight Squat'), findsOneWidget);
@@ -59,7 +86,7 @@ void main() {
 
     expect(find.textContaining('没有动图示范'), findsOneWidget);
     expect(find.text('示范加载失败'), findsNothing);
-    expect(find.textContaining('按要点做'), findsOneWidget);
+    expect(find.textContaining('按下面的要点做'), findsOneWidget);
   });
 
   testWidgets('标准叫法不同的动作会标出来', (tester) async {
@@ -69,11 +96,31 @@ void main() {
     expect(find.text('标准叫法：箭步蹲'), findsOneWidget);
   });
 
-  testWidgets('没登记的自定义动作：引导找教练补', (tester) async {
+  testWidgets('没登记的自定义动作：仍会尝试匹配动图，并说明要点未收录', (tester) async {
     await tester.pumpWidget(appWith('我自创的动作'));
+    await tester.pump();
     await tester.pump();
 
     expect(find.text('我自创的动作'), findsOneWidget);
-    expect(find.textContaining('还没有标准要点'), findsOneWidget);
+    expect(find.text('自己加的动作'), findsOneWidget);
+    expect(find.textContaining('要点还没收录'), findsOneWidget);
+    // 假解析器没给出候选 → 走"加载失败可重试"，而不是"这个动作没有动图"
+    expect(find.text('示范加载失败'), findsOneWidget);
+    expect(find.text('重试'), findsOneWidget);
+  });
+
+  testWidgets('自定义动作匹配到动图时，演示区就是图，不再说"没有示范"', (tester) async {
+    final tempDir = Directory.systemTemp.createTempSync('ex_sheet_');
+    addTearDown(() => tempDir.deleteSync(recursive: true));
+    final gif = File('${tempDir.path}/matched.gif')
+      ..writeAsBytesSync(List<int>.filled(64, 0));
+
+    await tester.pumpWidget(appWith('侧提膝', file: gif, matched: 'abc1234'));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('自己加的动作'), findsOneWidget);
+    expect(find.textContaining('没有动图示范'), findsNothing);
+    expect(find.text('示范加载失败'), findsNothing);
   });
 }

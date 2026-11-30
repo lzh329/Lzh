@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/exercise/domain/exercise_standards.dart';
 import 'package:fittrack/features/exercise/presentation/exercise_providers.dart';
+import 'package:fittrack/features/exercise/presentation/widgets/exercise_catalog_picker.dart';
 
 /// 打开「看示范」弹层
 Future<void> showExerciseGuide(
@@ -104,7 +105,7 @@ class _GuideBody extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 14),
-        _DemoBox(standard: standard, name: name),
+        _DemoBox(name: name, hasDemo: standard.hasDemo),
         const SizedBox(height: 16),
         const _SectionTitle(text: '动作要点', icon: Icons.format_list_numbered),
         const SizedBox(height: 6),
@@ -152,10 +153,12 @@ class _GuideBody extends ConsumerWidget {
 
 /// 动图区：加载中 / 成功 / 失败可重试 / 本来就没有
 class _DemoBox extends ConsumerWidget {
-  final ExerciseStandard standard;
   final String name;
 
-  const _DemoBox({required this.standard, required this.name});
+  /// 静态表里明确"没有示范"的动作画占位；其余一律尝试（可能是自动匹配回来的）
+  final bool hasDemo;
+
+  const _DemoBox({required this.name, required this.hasDemo});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -169,8 +172,14 @@ class _DemoBox extends ConsumerWidget {
           borderRadius: BorderRadius.circular(16),
         ),
         clipBehavior: Clip.antiAlias,
-        child: !standard.hasDemo
-            ? const _DemoPlaceholder(text: '这个动作没有动图示范\n按下面的要点做')
+        child: !hasDemo
+            ? _DemoPlaceholder(
+                text: '这个动作没有动图示范\n按下面的要点做',
+                onPick: () => showExerciseCatalogPicker(
+                  context,
+                  exerciseName: name,
+                ),
+              )
             : ref.watch(exerciseDemoProvider(name)).when(
                   loading: () => const Center(
                     child: SizedBox(
@@ -179,13 +188,22 @@ class _DemoBox extends ConsumerWidget {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     ),
                   ),
-                  error: (_, __) => _DemoFailed(onRetry: () {
-                    ref.invalidate(exerciseDemoProvider(name));
-                  }),
+                  error: (_, __) => _DemoFailed(
+                    onRetry: () => ref.invalidate(exerciseDemoProvider(name)),
+                    onPick: () => showExerciseCatalogPicker(
+                      context,
+                      exerciseName: name,
+                    ),
+                  ),
                   data: (file) => file == null
-                      ? _DemoFailed(onRetry: () {
-                          ref.invalidate(exerciseDemoProvider(name));
-                        })
+                      ? _DemoFailed(
+                          onRetry: () =>
+                              ref.invalidate(exerciseDemoProvider(name)),
+                          onPick: () => showExerciseCatalogPicker(
+                            context,
+                            exerciseName: name,
+                          ),
+                        )
                       : Image.file(
                           file,
                           width: size,
@@ -204,8 +222,9 @@ class _DemoBox extends ConsumerWidget {
 
 class _DemoPlaceholder extends StatelessWidget {
   final String text;
+  final VoidCallback? onPick;
 
-  const _DemoPlaceholder({required this.text});
+  const _DemoPlaceholder({required this.text, this.onPick});
 
   @override
   Widget build(BuildContext context) {
@@ -225,6 +244,16 @@ class _DemoPlaceholder extends StatelessWidget {
               color: AppColors.textTertiary,
             ),
           ),
+          if (onPick != null)
+            TextButton(
+              onPressed: onPick,
+              style: TextButton.styleFrom(
+                minimumSize: const Size(0, 30),
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                textStyle: const TextStyle(fontSize: 12),
+              ),
+              child: const Text('手动挑一个'),
+            ),
         ],
       ),
     );
@@ -233,8 +262,9 @@ class _DemoPlaceholder extends StatelessWidget {
 
 class _DemoFailed extends StatelessWidget {
   final VoidCallback onRetry;
+  final VoidCallback? onPick;
 
-  const _DemoFailed({required this.onRetry});
+  const _DemoFailed({required this.onRetry, this.onPick});
 
   @override
   Widget build(BuildContext context) {
@@ -249,14 +279,29 @@ class _DemoFailed extends StatelessWidget {
             '示范加载失败',
             style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
           ),
-          TextButton(
-            onPressed: onRetry,
-            style: TextButton.styleFrom(
-              minimumSize: const Size(0, 30),
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              textStyle: const TextStyle(fontSize: 12),
-            ),
-            child: const Text('重试'),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextButton(
+                onPressed: onRetry,
+                style: TextButton.styleFrom(
+                  minimumSize: const Size(0, 30),
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  textStyle: const TextStyle(fontSize: 12),
+                ),
+                child: const Text('重试'),
+              ),
+              if (onPick != null)
+                TextButton(
+                  onPressed: onPick,
+                  style: TextButton.styleFrom(
+                    minimumSize: const Size(0, 30),
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    textStyle: const TextStyle(fontSize: 12),
+                  ),
+                  child: const Text('手动挑一个'),
+                ),
+            ],
           ),
         ],
       ),
@@ -283,10 +328,18 @@ class _MissingGuide extends StatelessWidget {
             color: AppColors.textPrimary,
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 4),
         const Text(
-          '这个动作是你自己加的，还没有标准要点。\n'
-          '想让我补上，跟嘎教练说一句「讲讲 <动作名> 怎么做」就行。',
+          '自己加的动作',
+          style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
+        ),
+        const SizedBox(height: 14),
+        // 没收录标准要点，但示范动图仍会按名字自动去匹配
+        _DemoBox(name: name, hasDemo: true),
+        const SizedBox(height: 16),
+        const Text(
+          '这个动作的要点还没收录，先照着动图做。\n'
+          '想让我补精确要点，跟嘎教练说一句「讲讲 <动作名> 怎么做」。',
           style: TextStyle(
             fontSize: 13,
             height: 1.6,
