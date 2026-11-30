@@ -1,0 +1,640 @@
+import 'package:flutter/material.dart';
+
+import 'package:fittrack/core/theme/app_colors.dart';
+import 'package:fittrack/features/plan/domain/entities/plan_day_entity.dart';
+import 'package:fittrack/features/plan/domain/entities/plan_entity.dart';
+
+/// 首页「今日训练」卡 —— 计划当骨架，打卡降为状态行
+///
+/// 三种形态，按数据自动切换：
+/// 1. **训练日**：计划摘要 + 动作清单（默认收起）+ 开始训练 + 体重/照片状态
+/// 2. **休息日**：有计划但今天没排课，给恢复建议和「还是想动一动」
+/// 3. **没有计划**：引导卡，把用户推向嘎教练
+///
+/// 为什么不再用三宫格打卡：训练这件事的关键信息是"今天练什么、几组几次"，
+/// 一个写着「开始」的 108px 方块说不出这些。体重和照片是顺手做的事，
+/// 一行小 chip 就够，不该和训练抢同一层的视觉权重。
+class TodayPlanCard extends StatefulWidget {
+  /// 当前激活的计划；null = 还没建计划
+  final PlanEntity? plan;
+
+  /// 今天该练的动作（已按 dayOfWeek 过滤）
+  final List<PlanDayEntity> todayItems;
+
+  /// 动作 id → 名称
+  final Map<int, String> exerciseNames;
+
+  final double? todayWeightJin;
+  final double? latestWeightJin;
+  final int workoutCount;
+  final bool photoDone;
+
+  final VoidCallback onStart;
+  final VoidCallback onWeight;
+  final VoidCallback onPhoto;
+  final VoidCallback onOpenPlan;
+  final VoidCallback onAskCoach;
+
+  const TodayPlanCard({
+    super.key,
+    this.plan,
+    this.todayItems = const [],
+    this.exerciseNames = const {},
+    this.todayWeightJin,
+    this.latestWeightJin,
+    this.workoutCount = 0,
+    this.photoDone = false,
+    required this.onStart,
+    required this.onWeight,
+    required this.onPhoto,
+    required this.onOpenPlan,
+    required this.onAskCoach,
+  });
+
+  @override
+  State<TodayPlanCard> createState() => _TodayPlanCardState();
+}
+
+class _TodayPlanCardState extends State<TodayPlanCard> {
+  /// 动作清单默认收起 —— 首屏主角是角色，日程卡不该抢位置
+  bool _expanded = false;
+
+  bool get _isRestDay => widget.plan != null && widget.todayItems.isEmpty;
+  bool get _noPlan => widget.plan == null;
+
+  /// 粗算单次时长：每组按「做 + 歇」算，动作间不计换器械时间。
+  /// 只用于文案（「约 45 分钟」），不参与任何排期逻辑。
+  int get _estimateMinutes {
+    var seconds = 0;
+    for (final item in widget.todayItems) {
+      final workSec = item.targetDurationSec ??
+          ((item.targetReps ?? 10) * 4); // 约 4 秒一次
+      seconds += item.targetSets * (workSec + item.restSec);
+    }
+    if (seconds <= 0) return 0;
+    return (seconds / 60).ceil();
+  }
+
+  int get _totalSets =>
+      widget.todayItems.fold(0, (sum, e) => sum + e.targetSets);
+
+  @override
+  Widget build(BuildContext context) {
+    if (_noPlan) return _buildEmpty(context);
+    if (_isRestDay) return _buildRest(context);
+    return _buildTraining(context);
+  }
+
+  // ─────────── 训练日 ───────────
+
+  Widget _buildTraining(BuildContext context) {
+    final theme = Theme.of(context);
+    final done = widget.workoutCount > 0;
+
+    return _card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(_todayKicker(), style: _kickerStyle),
+                    const SizedBox(height: 3),
+                    Text(
+                      widget.plan!.name,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -0.2,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 3),
+                    Text(_summaryText(), style: _subStyle),
+                  ],
+                ),
+              ),
+              // 整卡可点进计划详情（改动作/换计划都从这进）
+              InkWell(
+                onTap: widget.onOpenPlan,
+                borderRadius: BorderRadius.circular(20),
+                child: const Padding(
+                  padding: EdgeInsets.all(6),
+                  child: Icon(Icons.chevron_right,
+                      size: 18, color: AppColors.textTertiary),
+                ),
+              ),
+            ],
+          ),
+          if (_expanded) ...[
+            const SizedBox(height: 10),
+            _ExerciseList(
+              items: widget.todayItems,
+              names: widget.exerciseNames,
+            ),
+          ],
+          const SizedBox(height: 11),
+          _PrimaryCta(
+            label: done ? '再练一次' : '开始训练 · 约 $_estimateMinutes 分钟',
+            onTap: widget.onStart,
+          ),
+          _StatusFooter(
+            todayWeightJin: widget.todayWeightJin,
+            latestWeightJin: widget.latestWeightJin,
+            workoutCount: widget.workoutCount,
+            photoDone: widget.photoDone,
+            onWeight: widget.onWeight,
+            onPhoto: widget.onPhoto,
+            trailing: _ExpandToggle(
+              expanded: _expanded,
+              count: widget.todayItems.length,
+              onTap: () => setState(() => _expanded = !_expanded),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ─────────── 休息日 ───────────
+
+  Widget _buildRest(BuildContext context) {
+    final theme = Theme.of(context);
+    final next = _nextTrainingDay();
+
+    return _card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(_todayKicker(), style: _kickerStyle),
+                    const SizedBox(height: 3),
+                    Text(
+                      '休息日',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              InkWell(
+                onTap: widget.onOpenPlan,
+                borderRadius: BorderRadius.circular(20),
+                child: const Padding(
+                  padding: EdgeInsets.all(6),
+                  child: Icon(Icons.chevron_right,
+                      size: 18, color: AppColors.textTertiary),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: AppColors.info.withAlpha(18),
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                child: const Icon(Icons.bedtime_outlined,
+                    size: 17, color: AppColors.info),
+              ),
+              const SizedBox(width: 9),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '让肌肉长一长',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      next == null
+                          ? '这个计划今天没排课，休息也是训练的一部分'
+                          : '${PlanDayEntity.dayLabels[next]}还有一练，今晚早点睡，恢复效率高一截',
+                      style: _subStyle,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 11),
+          _GhostCta(label: '还是想动一动', onTap: widget.onStart),
+          _StatusFooter(
+            todayWeightJin: widget.todayWeightJin,
+            latestWeightJin: widget.latestWeightJin,
+            workoutCount: widget.workoutCount,
+            photoDone: widget.photoDone,
+            onWeight: widget.onWeight,
+            onPhoto: widget.onPhoto,
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ─────────── 没有计划 ───────────
+
+  Widget _buildEmpty(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return _card(
+      child: Column(
+        children: [
+          const SizedBox(height: 6),
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: AppColors.primary.withAlpha(30),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: const Icon(Icons.event_note_outlined,
+                size: 23, color: AppColors.primary),
+          ),
+          const SizedBox(height: 11),
+          Text(
+            '还没有训练计划',
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontSize: 13.5,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            '让嘎教练按你的体重和目标排一个\n一分钟就能开始',
+            textAlign: TextAlign.center,
+            style: _subStyle.copyWith(height: 1.6),
+          ),
+          const SizedBox(height: 13),
+          _PrimaryCta(label: '让嘎教练帮我排一个', onTap: widget.onAskCoach),
+          const SizedBox(height: 9),
+          // 没有计划也要能记录；训练一项给自由练的出口
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              _MiniChip(
+                label: widget.todayWeightJin != null
+                    ? '体重 ${widget.todayWeightJin!.toStringAsFixed(1)}'
+                    : '记体重',
+                done: widget.todayWeightJin != null,
+                onTap: widget.onWeight,
+              ),
+              const SizedBox(width: 7),
+              _MiniChip(
+                label: widget.photoDone ? '照片已记' : '拍照',
+                done: widget.photoDone,
+                onTap: widget.onPhoto,
+              ),
+              const SizedBox(width: 7),
+              _MiniChip(
+                label: widget.workoutCount > 0 ? '已练 ${widget.workoutCount} 次' : '自由练',
+                done: widget.workoutCount > 0,
+                onTap: widget.onStart,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ─────────── 工具 ───────────
+
+  /// 「今天 · 周X」
+  String _todayKicker() {
+    final weekday = DateTime.now().weekday % 7;
+    return '今天 · ${PlanDayEntity.dayLabels[weekday]}';
+  }
+
+  String _summaryText() {
+    final n = widget.todayItems.length;
+    if (n == 0) return '';
+    return '$n 个动作 · $_totalSets 组 · 约 $_estimateMinutes 分钟';
+  }
+
+  /// 下一个有排课的星期几（找不到返回 null）
+  int? _nextTrainingDay() {
+    final days = widget.plan?.days.map((d) => d.dayOfWeek).toSet() ?? {};
+    if (days.isEmpty) return null;
+    final today = DateTime.now().weekday % 7;
+    for (var i = 1; i <= 7; i++) {
+      final d = (today + i) % 7;
+      if (days.contains(d)) return d;
+    }
+    return null;
+  }
+
+  Widget _card({required Widget child}) => Container(
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.border),
+        ),
+        padding: const EdgeInsets.fromLTRB(15, 13, 15, 12),
+        child: child,
+      );
+
+  static const _kickerStyle = TextStyle(
+    fontSize: 10,
+    color: AppColors.textTertiary,
+    letterSpacing: 0.3,
+  );
+
+  static const _subStyle = TextStyle(
+    fontSize: 10.5,
+    color: AppColors.textSecondary,
+    height: 1.45,
+  );
+}
+
+// ─────────── 子弹组件 ───────────
+
+class _ExerciseList extends StatelessWidget {
+  final List<PlanDayEntity> items;
+  final Map<int, String> names;
+
+  const _ExerciseList({required this.items, required this.names});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        for (var i = 0; i < items.length; i++)
+          Padding(
+            padding: EdgeInsets.only(bottom: i == items.length - 1 ? 0 : 7),
+            child: Row(
+              children: [
+                Container(
+                  width: 13,
+                  height: 13,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                        color: AppColors.borderStrong, width: 1.5),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    names[items[i].exerciseId] ?? '动作 ${items[i].exerciseId}',
+                    style: const TextStyle(fontSize: 11.5),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                Text(
+                  _targetText(items[i]),
+                  style: const TextStyle(
+                    fontSize: 10.5,
+                    color: AppColors.textTertiary,
+                    fontFeatures: [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
+  /// 「4 组 × 8」或「3 组 × 30 秒」
+  static String _targetText(PlanDayEntity d) {
+    if (d.targetDurationSec != null) {
+      return '${d.targetSets} 组 × ${d.targetDurationSec}秒';
+    }
+    if (d.targetReps != null) return '${d.targetSets} 组 × ${d.targetReps}';
+    return '${d.targetSets} 组';
+  }
+}
+
+class _PrimaryCta extends StatelessWidget {
+  final String label;
+  final VoidCallback onTap;
+
+  const _PrimaryCta({required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      height: 40,
+      child: FilledButton(
+        style: FilledButton.styleFrom(
+          backgroundColor: AppColors.primary,
+          foregroundColor: AppColors.onPrimary,
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
+          padding: EdgeInsets.zero,
+          textStyle:
+              const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
+        ),
+        onPressed: onTap,
+        child: Text(label),
+      ),
+    );
+  }
+}
+
+class _GhostCta extends StatelessWidget {
+  final String label;
+  final VoidCallback onTap;
+
+  const _GhostCta({required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      height: 38,
+      child: OutlinedButton(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.primaryText,
+          side: const BorderSide(color: AppColors.primary, width: 1.2),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
+          padding: EdgeInsets.zero,
+          textStyle:
+              const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+        ),
+        onPressed: onTap,
+        child: Text(label),
+      ),
+    );
+  }
+}
+
+/// 底部一行：体重 / 照片 / 训练状态 + 右侧可选操作（展开）
+class _StatusFooter extends StatelessWidget {
+  final double? todayWeightJin;
+  final double? latestWeightJin;
+  final int workoutCount;
+  final bool photoDone;
+  final VoidCallback onWeight;
+  final VoidCallback onPhoto;
+  final Widget? trailing;
+
+  const _StatusFooter({
+    this.todayWeightJin,
+    this.latestWeightJin,
+    this.workoutCount = 0,
+    this.photoDone = false,
+    required this.onWeight,
+    required this.onPhoto,
+    this.trailing,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final weightDone = todayWeightJin != null;
+    final weightLabel = weightDone
+        ? '体重 ${todayWeightJin!.toStringAsFixed(1)}'
+        : (latestWeightJin != null
+            ? '体重 上次 ${latestWeightJin!.toStringAsFixed(1)}'
+            : '记体重');
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Container(
+        padding: const EdgeInsets.only(top: 9),
+        decoration: const BoxDecoration(
+          border: Border(top: BorderSide(color: AppColors.border)),
+        ),
+        child: Row(
+          children: [
+            _MiniChip(
+              label: weightLabel,
+              done: weightDone,
+              onTap: onWeight,
+            ),
+            const SizedBox(width: 6),
+            _MiniChip(
+              label: photoDone ? '照片已记' : '拍照',
+              done: photoDone,
+              onTap: onPhoto,
+            ),
+            if (workoutCount > 0) ...[
+              const SizedBox(width: 6),
+              _MiniChip(
+                label: '已练 $workoutCount 次',
+                done: true,
+                onTap: null,
+              ),
+            ],
+            const Spacer(),
+            if (trailing != null) trailing!,
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MiniChip extends StatelessWidget {
+  final String label;
+  final bool done;
+  final VoidCallback? onTap;
+
+  const _MiniChip({
+    required this.label,
+    required this.done,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final content = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+      decoration: BoxDecoration(
+        color: done ? AppColors.success.withAlpha(22) : AppColors.surfaceAlt,
+        borderRadius: BorderRadius.circular(7),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (done) ...[
+            const Icon(Icons.check, size: 9, color: AppColors.success),
+            const SizedBox(width: 3),
+          ],
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 9.5,
+              color: done ? AppColors.success : AppColors.textSecondary,
+              fontWeight: done ? FontWeight.w600 : FontWeight.normal,
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (onTap == null) return content;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(7),
+      child: content,
+    );
+  }
+}
+
+class _ExpandToggle extends StatelessWidget {
+  final bool expanded;
+  final int count;
+  final VoidCallback onTap;
+
+  const _ExpandToggle({
+    required this.expanded,
+    required this.count,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(7),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              expanded ? '收起' : '$count 个动作',
+              style: const TextStyle(
+                fontSize: 9.5,
+                color: AppColors.primaryText,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            Icon(
+              expanded ? Icons.expand_less : Icons.expand_more,
+              size: 14,
+              color: AppColors.primaryText,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

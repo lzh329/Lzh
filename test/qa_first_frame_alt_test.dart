@@ -25,8 +25,9 @@ import 'fake_database.dart';
 ///      在 100 / 300 / 499ms 各采一次树：既看 Image，也看**文本**；
 ///   ② 资产清单与体重都是**真实** provider（走内存库 + 真实 rootBundle），
 ///      不是 mock 好的集合 —— 免掉"mock 让首帧看起来更干净"的偏差；
-///   ③ 把今日任务做成**全完成**：这是唯一会让「咕嘎」字面量出现在首页的位置
-///      （`today_tasks_card` 的鼓励语），也是"空舞台"之外最容易漏的一条。
+///   ③ 把今日任务做成**全完成**：以前这是唯一会让「咕嘎」字面量出现在首页的
+///      位置（`today_tasks_card` 的鼓励语）。首页换成 `today_plan_card` 后
+///      卡片不再带角色名，这条断言改为守住"整棵树上都不许有咕嘎"。
 void main() {
   late AppDatabase db;
 
@@ -137,7 +138,7 @@ void main() {
 
   // ⚠️ 缺陷 D2（已报工程师）：设置未读到时鼓励语回落成「咕嘎」再跳变成「糯糯」。
   // 修好后把 skip 去掉，这条就是回归门禁。
-  testWidgets('② 今日任务全完成 + 设置未读到：鼓励语不得先写成咕嘎',
+  testWidgets('② 今日任务全完成 + 设置未读到：首帧任何位置都不得写出「咕嘎」',
       (tester) async {
     final complete = Completer<UserSettingsEntity?>();
     addTearDown(() {
@@ -149,8 +150,8 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 16));
 
-    // 全完成状态下才会出现这句（doneCount == 3）
-    expect(find.textContaining('为你鼓掌'), findsOneWidget,
+    // 这条断言证明"今日任务"这块真的画出来了（没有计划 → 引导卡）
+    expect(find.text('还没有训练计划'), findsOneWidget,
         reason: '这条断言同时证明"全完成"构造真的生效了');
     expect(find.textContaining('咕嘎'), findsNothing,
         reason: 'C-20/首帧：设置没读到时不能先把名字写成咕嘎再跳变成糯糯');
@@ -160,6 +161,6 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    expect(find.text('今日全部完成，糯糯为你鼓掌！'), findsOneWidget);
+    expect(find.textContaining('糯糯'), findsOneWidget);
   });
 }

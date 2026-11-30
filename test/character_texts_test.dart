@@ -2,11 +2,9 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intl/date_symbol_data_local.dart';
 
 import 'package:fittrack/core/services/character_catalog.dart';
 import 'package:fittrack/features/dashboard/presentation/widgets/greeting_header.dart';
-import 'package:fittrack/features/dashboard/presentation/widgets/today_tasks_card.dart';
 
 /// C-18（debug 页脚）/ C-19（称呼口径）/ C-20（字面量「咕嘎」清零）
 void main() {
@@ -64,7 +62,7 @@ void main() {
   group('C-20 用户可见的「咕嘎」字面量清零', () {
     test('四个渲染位的源码里没有写死的「咕嘎」（注释除外）', () {
       const files = [
-        'lib/features/dashboard/presentation/widgets/today_tasks_card.dart',
+        'lib/features/dashboard/presentation/widgets/today_plan_card.dart',
         'lib/features/dashboard/presentation/widgets/greeting_header.dart',
         'lib/features/trends/presentation/widgets/companion_card.dart',
         'lib/features/ai/presentation/pages/ai_chat_page.dart',
@@ -79,46 +77,9 @@ void main() {
       }
     });
 
-    testWidgets('糯糯下今日任务完成文案为「今日全部完成，糯糯为你鼓掌！」', (tester) async {
-      await initializeDateFormatting('zh_CN');
-      await tester.pumpWidget(const MaterialApp(
-        home: Scaffold(
-          body: TodayTasksCard(
-            todayWeightJin: 60,
-            latestWeightJin: 60,
-            hasTraining: true,
-            workoutCount: 1,
-            photoDone: true,
-            characterName: '糯糯',
-            onWeight: _noop,
-            onWorkout: _noop,
-            onPhoto: _noop,
-          ),
-        ),
-      ));
-
-      expect(find.text('今日全部完成，糯糯为你鼓掌！'), findsOneWidget);
-      expect(find.text('今日全部完成，咕嘎为你鼓掌！'), findsNothing);
-    });
-
-    testWidgets('咕嘎下文案仍是「咕嘎为你鼓掌」（默认角色不受影响）', (tester) async {
-      await tester.pumpWidget(const MaterialApp(
-        home: Scaffold(
-          body: TodayTasksCard(
-            todayWeightJin: 60,
-            latestWeightJin: 60,
-            workoutCount: 1,
-            photoDone: true,
-            characterName: '咕嘎',
-            onWeight: _noop,
-            onWorkout: _noop,
-            onPhoto: _noop,
-          ),
-        ),
-      ));
-
-      expect(find.text('今日全部完成，咕嘎为你鼓掌！'), findsOneWidget);
-    });
+    // 「今日全部完成，X为你鼓掌」随 today_tasks_card 一起下线：
+    // 首页换成 today_plan_card 后卡片不再承载角色名，
+    // 首帧不闪错名字这件事由 qa_first_frame_alt_test 的整树断言守住。
   });
 
   group('C-9 / C-18 形态名与解锁提示的措辞', () {
@@ -154,5 +115,3 @@ void main() {
     });
   });
 }
-
-void _noop() {}

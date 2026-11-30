@@ -16,7 +16,7 @@ import 'package:fittrack/features/dashboard/presentation/widgets/character_view.
 import 'package:fittrack/features/dashboard/presentation/widgets/greeting_header.dart';
 import 'package:fittrack/features/dashboard/presentation/widgets/photo_compare_card.dart';
 import 'package:fittrack/features/dashboard/presentation/widgets/sick_day_banner.dart';
-import 'package:fittrack/features/dashboard/presentation/widgets/today_tasks_card.dart';
+import 'package:fittrack/features/dashboard/presentation/widgets/today_plan_card.dart';
 import 'package:fittrack/features/ai/presentation/widgets/coach_weekly_bubble.dart';
 
 /// 主控页 —— v6「任务 + 对比」极简版
@@ -247,19 +247,19 @@ class _DashboardBodyState extends ConsumerState<_DashboardBody> with RouteAware 
           const CoachWeeklyBubble(),
           const SizedBox(height: 14),
 
-          // 3) 今日任务（打卡方块，下移到首屏之下）
-          TodayTasksCard(
+          // 3) 今日训练（计划为骨，体重/照片降为状态行）
+          TodayPlanCard(
+            plan: activePlan,
+            todayItems: data.todayPlanItems,
+            exerciseNames: data.exerciseNames,
             todayWeightJin: data.todayMetric != null
                 ? data.todayMetric!.weightKg * 2
                 : null,
             latestWeightJin: currentJin,
-            hasTraining: activePlan != null,
             workoutCount: todayWorkouts.length,
             photoDone: data.todayPhoto != null,
-            characterAsset: characterKnown ? spec.avatarAsset : null,
-            characterName: characterKnown ? spec.name : null,
             onWeight: () => context.push('/body'),
-            onWorkout: () {
+            onStart: () {
               if (activePlan != null) {
                 context.push('/plan/${activePlan.id}/execute');
               } else {
@@ -268,6 +268,10 @@ class _DashboardBodyState extends ConsumerState<_DashboardBody> with RouteAware 
               }
             },
             onPhoto: () => captureTodayPhoto(context, ref),
+            onOpenPlan: () => context.push(
+              activePlan != null ? '/plan/${activePlan.id}' : '/plan',
+            ),
+            onAskCoach: () => context.push('/ai/coach'),
           ),
           const SizedBox(height: 14),
 
