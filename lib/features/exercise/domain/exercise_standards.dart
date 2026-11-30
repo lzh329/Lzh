@@ -135,7 +135,7 @@ const kExerciseStandards = <String, ExerciseStandard>{
     nameEn: 'Forward Lunge',
     standardCn: '箭步蹲',
     equipment: '自重',
-    demoId: 'Ql4g5s8',
+    demoId: 'kMzUs9Y',
     cues: [
       '前脚迈出一大步，后膝垂直向下接近地面',
       '躯干直立，重心落在两脚之间',
@@ -293,7 +293,7 @@ const kExerciseStandards = <String, ExerciseStandard>{
   '坐姿划船': ExerciseStandard(
     nameEn: 'Machine Seated Row',
     equipment: '划船机/器械',
-    demoId: '1u36hhy',
+    demoId: 'IGjKj1v',
     cues: [
       '胸口挺起，上身微前倾',
       '肘贴近身体，把手拉向腹部',
@@ -304,7 +304,7 @@ const kExerciseStandards = <String, ExerciseStandard>{
   '高位下拉': ExerciseStandard(
     nameEn: 'Cable Lat Pulldown',
     equipment: '高位下拉器',
-    demoId: '0MlxeMn',
+    demoId: '7F1DVzn',
     cues: [
       '握距略宽于肩，先沉肩再拉',
       '拉向锁骨/上胸，肘向下向后走',
@@ -397,7 +397,7 @@ const kExerciseStandards = <String, ExerciseStandard>{
   '肩背拉伸': ExerciseStandard(
     nameEn: 'Shoulder & Back Stretch Routine',
     equipment: '自重',
-    demoId: 'iDGtjyi',
+    demoId: 'Uto7l43',
     cues: [
       '三角肌：手臂横过胸前，另一手压住上臂，每侧 20 秒',
       '胸小肌：手扶门框，身体前转，感受胸前打开',
