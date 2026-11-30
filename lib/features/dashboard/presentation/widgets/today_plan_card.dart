@@ -316,7 +316,7 @@ class _TodayPlanCardState extends State<TodayPlanCard> {
               Expanded(
                 child: _MiniChip(
                   label: widget.workoutCount > 0
-                      ? '已练 ${widget.workoutCount} 次'
+                      ? '练过 ${widget.workoutCount} 次'
                       : '自由练',
                   done: widget.workoutCount > 0,
                   icon: Icons.fitness_center,
@@ -549,7 +549,7 @@ class _StatusFooter extends StatelessWidget {
             if (workoutCount > 0) ...[
               const SizedBox(width: 6),
               _MiniChip(
-                label: '已练 $workoutCount 次',
+                label: '练过 $workoutCount 次',
                 done: true,
                 icon: Icons.fitness_center,
                 onTap: null,
@@ -566,14 +566,16 @@ class _StatusFooter extends StatelessWidget {
 
 /// 首页那一排「记体重 / 拍照 / 自由练」
 ///
-/// 之前是 9.5px 文字 + 和卡片几乎同色的底，看起来不像能点。现在给足
-/// 灰底 + 描边 + 图标：它虽然是次要入口，但必须一眼看出"这是个按钮"。
+/// 之前是浅灰底 + 9.5px 字，在卡片上几乎看不出是按钮（用户原话"没有灰色、
+/// 太不显眼"）。现在统一成和主按钮同一个主色块：橙底 + 深字 + 图标居中，
+/// 三个等宽铺满，点哪块一目了然。
 class _MiniChip extends StatelessWidget {
   final String label;
   final bool done;
   final IconData icon;
 
-  /// 为 null 时只展示、不可点（例如"已练 3 次"）
+  /// 为 null 时只展示、不可点（例如"已练 3 次"）—— 这种用浅色描边，
+  /// 不和可点的按钮抢注意力
   final VoidCallback? onTap;
 
   const _MiniChip({
@@ -585,31 +587,41 @@ class _MiniChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = done ? AppColors.success : AppColors.textSecondary;
+    final tappable = onTap != null;
     final content = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      height: 36,
+      alignment: Alignment.center,
+      padding: const EdgeInsets.symmetric(horizontal: 8),
       decoration: BoxDecoration(
-        color: done ? AppColors.success.withAlpha(26) : AppColors.surfaceAlt,
+        color: tappable
+            ? AppColors.primary
+            : AppColors.primary.withAlpha(22),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: done ? AppColors.success.withAlpha(70) : AppColors.border,
-        ),
+        border: tappable
+            ? null
+            : Border.all(color: AppColors.primary.withAlpha(70)),
       ),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(done ? Icons.check_circle_outline : icon, size: 13, color: fg),
-          const SizedBox(width: 5),
+          Icon(
+            done ? Icons.check_circle_outline : icon,
+            size: 14,
+            color: tappable ? AppColors.onPrimary : AppColors.primaryText,
+          ),
+          const SizedBox(width: 4),
           Flexible(
             child: Text(
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 11.5,
                 height: 1.1,
-                color: fg,
-                fontWeight: done ? FontWeight.w600 : FontWeight.w500,
+                color: tappable ? AppColors.onPrimary : AppColors.primaryText,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ),
@@ -617,7 +629,7 @@ class _MiniChip extends StatelessWidget {
       ),
     );
 
-    if (onTap == null) return content;
+    if (!tappable) return content;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(10),

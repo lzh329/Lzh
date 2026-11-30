@@ -93,11 +93,26 @@ class GreetingHeader extends StatelessWidget {
               ),
               const SizedBox(height: 3),
               Text(
-                upgradeHint != null ? '$dateLabel · $upgradeHint' : dateLabel,
+                // 日期行只放日期：原来「11月30日 · 周一 · 再打卡 8 天解锁下一个
+                // 样子」太长，末尾的"子"掉到第二行，看起来像没显示完。
+                dateLabel,
                 style: theme.textTheme.bodySmall
                     ?.copyWith(color: AppColors.textTertiary),
-                maxLines: 2,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
+              if (upgradeHint != null) ...[
+                const SizedBox(height: 2),
+                Text(
+                  upgradeHint!,
+                  style: const TextStyle(
+                    fontSize: 10.5,
+                    color: AppColors.textTertiary,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
             ],
           ),
         ),

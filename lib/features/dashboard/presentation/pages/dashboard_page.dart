@@ -206,7 +206,7 @@ class _DashboardBodyState extends ConsumerState<_DashboardBody> with RouteAware 
             characterName: characterKnown ? spec.name : null,
             // 解锁提示改打卡口径（形态由累计打卡天数决定，减重不参与档位）
             upgradeHint: characterKnown && !spec.isMaxForm
-                ? '再打卡 ${spec.remainToNextDays} 天解锁下一个样子'
+                ? '再 ${spec.remainToNextDays} 天解锁新样子'
                 : null,
           ),
           const SizedBox(height: 10),
