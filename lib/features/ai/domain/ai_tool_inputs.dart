@@ -371,7 +371,7 @@ class AiTemplateCommand {
     this.createMissingExercises = false,
   });
 
-  static const difficulties = ['入门', '进阶', '中阶', '高阶'];
+  static const difficulties = ['入门', '中阶', '高阶'];
   static const focuses = ['全身', '放松', '碎片'];
 
   /// 难度别名（英文兼容）→ 中文枚举值
@@ -379,8 +379,6 @@ class AiTemplateCommand {
     '入门': '入门',
     'beginner': '入门',
     'easy': '入门',
-    '进阶': '进阶',
-    'advance': '进阶',
     '中阶': '中阶',
     'intermediate': '中阶',
     'medium': '中阶',

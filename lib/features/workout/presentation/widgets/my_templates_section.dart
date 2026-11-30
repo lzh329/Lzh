@@ -27,15 +27,12 @@ class MyTemplatesSection extends StatefulWidget {
 }
 
 class MyTemplatesSectionState extends State<MyTemplatesSection> {
-  // 需求 #1：我的模板默认展开（用户来这里就是要点自己的模板）
-  bool _expanded = true;
+  /// 已收起的档位（默认全展开：用户来这里就是要点自己的模板）
+  final Set<String> _collapsed = {};
 
   @override
   Widget build(BuildContext context) {
     final list = widget.templates;
-    // 收起 = **全部收掉**（用户语义预期）。原来收起显示前 2 个，
-    // 用户看到"收起后还剩两张"，以为没收干净。
-    final visible = _expanded ? list : const <WorkoutTemplateEntity>[];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,30 +40,16 @@ class MyTemplatesSectionState extends State<MyTemplatesSection> {
         TemplateSectionHeader(
           title: '我的模板',
           trailing: list.isEmpty ? null : '${list.length} 个',
-          // 只要列表非空就给展开/收起 —— 原来 >2 才有，模板少时按钮直接消失
+          // 整体不再提供"收起全部"：收起/展开下沉到每个难度档，
+          // 想只看中阶就收掉入门和高阶，比一刀切全收更好用
           trailingAction: list.isNotEmpty
-              ? Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    TextButton(
-                      onPressed: () => setState(() => _expanded = !_expanded),
-                      style: TextButton.styleFrom(
-                        minimumSize: const Size(64, 36),
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        foregroundColor: AppColors.primaryText,
-                        textStyle: const TextStyle(fontSize: 12),
-                      ),
-                      child: Text(_expanded ? '收起' : '展开'),
-                    ),
-                    IconButton(
-                      onPressed: widget.onCreate,
-                      tooltip: '新建模板',
-                      iconSize: 20,
-                      visualDensity: VisualDensity.compact,
-                      color: AppColors.primary,
-                      icon: const Icon(Icons.add),
-                    ),
-                  ],
+              ? IconButton(
+                  onPressed: widget.onCreate,
+                  tooltip: '新建模板',
+                  iconSize: 20,
+                  visualDensity: VisualDensity.compact,
+                  color: AppColors.primary,
+                  icon: const Icon(Icons.add),
                 )
               : TextButton.icon(
                   onPressed: widget.onCreate,
@@ -86,7 +69,7 @@ class MyTemplatesSectionState extends State<MyTemplatesSection> {
         else
           // 按难度分档摆放：模板一多，平铺 list 看起来就是一堆一样的卡片，
           // 找"上周那个入门热身"全靠翻。分档后每档一个小标题，空档不出现。
-          ..._buildGroups(visible),
+          ..._buildGroups(list),
       ],
     );
   }
@@ -109,14 +92,41 @@ class MyTemplatesSectionState extends State<MyTemplatesSection> {
     final out = <Widget>[];
     for (final entry in groups.entries) {
       if (entry.value.isEmpty) continue;
-      out.add(_GroupHeader(difficulty: entry.key, count: entry.value.length));
-      out.addAll(entry.value.map(_card));
+      out.add(_group(
+        difficulty: entry.key,
+        list: entry.value,
+      ));
     }
     if (others.isNotEmpty) {
-      out.add(_GroupHeader(difficulty: '其他', count: others.length));
-      out.addAll(others.map(_card));
+      out.add(_group(difficulty: '其他', list: others));
     }
     return out;
+  }
+
+  /// 一档 = 可点收起的小标题 + （展开时的）卡片
+  Widget _group({
+    required String difficulty,
+    required List<WorkoutTemplateEntity> list,
+  }) {
+    final collapsed = _collapsed.contains(difficulty);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _GroupHeader(
+          difficulty: difficulty,
+          count: list.length,
+          expanded: !collapsed,
+          onToggle: () => setState(() {
+            if (collapsed) {
+              _collapsed.remove(difficulty);
+            } else {
+              _collapsed.add(difficulty);
+            }
+          }),
+        ),
+        if (!collapsed) ...list.map(_card),
+      ],
+    );
   }
 
   Widget _card(WorkoutTemplateEntity t) => TemplateCard(
@@ -132,36 +142,54 @@ class MyTemplatesSectionState extends State<MyTemplatesSection> {
 class _GroupHeader extends StatelessWidget {
   final String difficulty;
   final int count;
+  final bool expanded;
+  final VoidCallback onToggle;
 
-  const _GroupHeader({required this.difficulty, required this.count});
+  const _GroupHeader({
+    required this.difficulty,
+    required this.count,
+    required this.expanded,
+    required this.onToggle,
+  });
 
   @override
   Widget build(BuildContext context) {
     final color = difficultyColor(difficulty);
-    return Padding(
-      padding: const EdgeInsets.only(top: 4, bottom: 8),
-      child: Row(
-        children: [
-          Container(
-            width: 6,
-            height: 6,
-            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-          ),
-          const SizedBox(width: 6),
-          Text(
-            difficulty,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: color,
+    return InkWell(
+      onTap: onToggle,
+      borderRadius: BorderRadius.circular(8),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Row(
+          children: [
+            Container(
+              width: 6,
+              height: 6,
+              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
             ),
-          ),
-          const SizedBox(width: 6),
-          Text(
-            '$count 个',
-            style: const TextStyle(fontSize: 11, color: AppColors.textTertiary),
-          ),
-        ],
+            const SizedBox(width: 6),
+            Text(
+              difficulty,
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w600,
+                color: color,
+              ),
+            ),
+            const SizedBox(width: 6),
+            Text(
+              '$count 个',
+              style:
+                  const TextStyle(fontSize: 11, color: AppColors.textTertiary),
+            ),
+            const Spacer(),
+            Icon(
+              expanded ? Icons.expand_less : Icons.expand_more,
+              size: 18,
+              color: AppColors.textTertiary,
+            ),
+          ],
+        ),
       ),
     );
   }

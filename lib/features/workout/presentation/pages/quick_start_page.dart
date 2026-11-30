@@ -2,13 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:fittrack/core/providers.dart';
-import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/workout/domain/entities/workout_template_entity.dart';
 import 'package:fittrack/features/workout/domain/template_filter.dart';
 import 'package:fittrack/features/workout/presentation/notifiers/workout_session_notifier.dart';
 import 'package:fittrack/features/workout/presentation/widgets/my_templates_section.dart';
 import 'package:fittrack/features/workout/presentation/widgets/plan_segment.dart';
-import 'package:fittrack/features/workout/presentation/widgets/recommended_section.dart';
 import 'package:fittrack/features/workout/presentation/widgets/template_filter_bar.dart';
 
 /// 训练页（Tab）—— 只回答一个问题：**现在练什么**。
@@ -75,29 +73,6 @@ class _QuickStartPageState extends ConsumerState<QuickStartPage> {
     } finally {
       if (mounted) setState(() => _starting = false);
     }
-  }
-
-  /// 删除一个推荐模板（内置模板也能删；删除前二次确认）
-  Future<void> _deleteTemplate(WorkoutTemplateEntity template) async {
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('删除推荐模板'),
-        content: Text('确定要删除「${template.name}」吗？删除后不可恢复。'),
-        actions: [
-          TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('取消')),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('删除', style: TextStyle(color: AppColors.danger)),
-          ),
-        ],
-      ),
-    );
-    if (ok != true || !mounted) return;
-    await ref.read(workoutTemplateRepoProvider).delete(template.id);
-    ref.invalidate(workoutTemplatesProvider);
   }
 
   @override
@@ -176,12 +151,10 @@ class _QuickStartPageState extends ConsumerState<QuickStartPage> {
         ),
       ),
       data: (templates) {
-        final recommended = templates.where((t) => t.isRecommended).toList();
+        // 「推荐模板」整区下线（产品决策）：官方预制的那几张卡用户从来不点，
+        // 反而把"我的模板"挤到下面。想看全部就切到计划/历史，模板页只留自己的。
         final mine = templates.where((t) => !t.isRecommended).toList();
-        // 类型（力量/有氧）× 难度 AND 组合（纯函数，见 template_filter.dart）。
-        // 两个区**用同一套筛选**：之前只筛推荐、漏了「我的模板」（用户报修）。
-        final visible =
-            filterTemplates(recommended, type: _type, difficulty: _difficulty);
+        // 类型（力量/有氧）× 难度 AND 组合（纯函数，见 template_filter.dart）
         final visibleMine =
             filterTemplates(mine, type: _type, difficulty: _difficulty);
         // 各难度档在当前类型下的数量：为 0 的档位置灰（避免"点了没结果"）。
@@ -214,13 +187,6 @@ class _QuickStartPageState extends ConsumerState<QuickStartPage> {
 
             const SizedBox(height: 18),
 
-            // ── 推荐模板（独立组件管理展开状态，保证点击必生效）──
-            RecommendedSection(
-              templates: visible,
-              starting: _starting,
-              onStart: _startTemplate,
-              onDelete: _deleteTemplate,
-            ),
             // 底部留白由 ListView padding 的 bottom 24 承担
           ],
         );

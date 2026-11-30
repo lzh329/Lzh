@@ -193,7 +193,7 @@ const List<Map<String, dynamic>> mergedWriteDefs = [
           'name': {'type': 'string', 'description': '模板名（create 必填）'},
           'difficulty': {
             'type': 'string',
-            'enum': ['入门', '进阶', '中阶', '高阶'],
+            'enum': ['入门', '中阶', '高阶'],
             'description': '难度（create 用，默认入门）',
           },
           'minutes': {'type': 'integer', 'description': '预计时长（分钟）'},

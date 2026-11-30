@@ -680,7 +680,7 @@ class AiToolArgs {
     return name;
   }
 
-  /// 模板难度：入门 / 进阶 / 中阶 / 高阶，兼容 beginner / advance / intermediate / advanced
+  /// 模板难度：入门 / 中阶 / 高阶，兼容 beginner / intermediate / advanced
   static String templateDifficulty(Map<String, dynamic> args) {
     final raw = args['difficulty'];
     final v = raw is String ? raw.trim() : '';
@@ -689,7 +689,7 @@ class AiToolArgs {
     if (v.isEmpty) return '入门';
     final d = AiTemplateCommand.difficultyOf(v);
     if (d == null) {
-      throw AiToolException('不支持的难度"$v"（只能是 入门 / 进阶 / 中阶 / 高阶）');
+      throw AiToolException('不支持的难度"$v"（只能是 入门 / 中阶 / 高阶）');
     }
     return d;
   }

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/workout/domain/entities/workout_template_entity.dart';
 
-/// 模板卡的配色 —— 由「类型（力量/有氧）× 难度（入门/进阶/中阶/高阶）」决定。
+/// 模板卡的配色 —— 由「类型（力量/有氧）× 难度（入门/中阶/高阶）」决定。
 ///
 /// 为什么不再用模板自带的 `accentKey`：accentKey 是种子随机派的（green/orange/
 /// red…），和难度、类型毫无关系，用户看不出"这张卡是入门还是有氧"。
@@ -27,11 +27,6 @@ List<Color> templateGradient(WorkoutTemplateEntity t) => templatePalette(t).$2;
           const Color(0xFF00897B),
           const [Color(0xFF4DD0E1), Color(0xFF00838F)]
         );
-      case '进阶':
-        return (
-          const Color(0xFF00796B),
-          const [Color(0xFF26C6DA), Color(0xFF00695C)]
-        );
       case '中阶':
         return (
           const Color(0xFF0277BD),
@@ -47,13 +42,8 @@ List<Color> templateGradient(WorkoutTemplateEntity t) => templatePalette(t).$2;
   switch (t.difficulty) {
     case '入门':
       return (
-        const Color(0xFFF57C00),
-        const [Color(0xFFFFB74D), Color(0xFFEF6C00)]
-      );
-    case '进阶':
-      return (
         const Color(0xFFEF6C00),
-        const [Color(0xFFFF8A65), Color(0xFFE65100)]
+        const [Color(0xFFFFB74D), Color(0xFFEF6C00)]
       );
     case '中阶':
       return (
@@ -73,8 +63,6 @@ Color difficultyColor(String difficulty) {
   switch (difficulty) {
     case '入门':
       return const Color(0xFF16A34A);
-    case '进阶':
-      return const Color(0xFFF59E0B);
     case '中阶':
       return const Color(0xFFEA580C);
     case '高阶':

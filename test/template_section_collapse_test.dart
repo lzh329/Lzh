@@ -11,10 +11,11 @@ import 'package:fittrack/features/workout/presentation/widgets/template_cards.da
 /// 用户实测报的 5 条里，能在 widget 层直接验的三条：
 /// 标题行同时显示数量与动作；我的模板收起后 0 张；ProfileHeaderCard 显示昵称。
 
-WorkoutTemplateEntity _t(String name) => WorkoutTemplateEntity(
+WorkoutTemplateEntity _t(String name, {String difficulty = '入门'}) =>
+    WorkoutTemplateEntity(
       id: name.hashCode,
       name: name,
-      difficulty: '入门',
+      difficulty: difficulty,
       focus: '全身',
       minutes: 20,
     );
@@ -38,30 +39,44 @@ void main() {
     expect(find.text('收起'), findsOneWidget);
   });
 
-  testWidgets('我的模板 ≤2 个时仍有展开/收起按钮；收起后卡片数 = 0', (tester) async {
+  testWidgets('我的模板按难度分档，每档单独收起/展开', (tester) async {
     await tester.pumpWidget(MaterialApp(
       home: Scaffold(
-        body: MyTemplatesSection(
-          templates: [_t('A'), _t('B')],
-          starting: false,
-          onStart: (_) {},
-          onCreate: () {},
-          onEdit: (_) {},
+        body: SingleChildScrollView(
+          child: MyTemplatesSection(
+            templates: [
+              _t('A'),
+              _t('B'),
+              _t('C', difficulty: '中阶'),
+            ],
+            starting: false,
+            onStart: (_) {},
+            onCreate: () {},
+            onEdit: (_) {},
+          ),
         ),
       ),
     ));
 
-    // 两个模板默认展开 → 两张卡
-    expect(find.byType(TemplateCard), findsNWidgets(2));
-    // 关键：模板只有 2 个也必须能收起
-    expect(find.text('收起'), findsOneWidget);
+    // 默认全展开：三张卡 + 两个档位的「收起」箭头
+    expect(find.byType(TemplateCard), findsNWidgets(3));
+    expect(find.byIcon(Icons.expand_less), findsNWidgets(2),
+        reason: '入门 / 中阶 两档都在展开状态');
+    expect(find.text('入门'), findsWidgets, reason: '档位标题 + 卡片角标');
 
-    await tester.tap(find.text('收起'));
+    // 收起第一档（入门）：只影响那两张，中阶还开着
+    await tester.tap(find.byIcon(Icons.expand_less).first);
     await tester.pump();
+    expect(find.byType(TemplateCard), findsOneWidget,
+        reason: '收起入门 = 只收这两张，不是全部收掉');
+    expect(find.byIcon(Icons.expand_more), findsOneWidget,
+        reason: '被收起的那档箭头朝下');
+    expect(find.byIcon(Icons.expand_less), findsOneWidget, reason: '中阶仍展开');
 
-    expect(find.byType(TemplateCard), findsNothing,
-        reason: '收起 = 全部收掉，不是留 2 张');
-    expect(find.text('展开'), findsOneWidget);
+    // 再点回来
+    await tester.tap(find.byIcon(Icons.expand_more));
+    await tester.pump();
+    expect(find.byType(TemplateCard), findsNWidgets(3));
   });
 
   testWidgets('ProfileHeaderCard：有昵称显示昵称，无昵称显示默认名', (tester) async {
