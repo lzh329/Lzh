@@ -12,7 +12,7 @@ import 'package:fittrack/core/database/database.dart';
 /// 可空 = 未设置 → 按历史行为（321 版，只读最后 3 秒）。
 void main() {
   test('kSchemaVersion 已推进到 29（v29 = 倒计时朗读模式）', () {
-    expect(kSchemaVersion, 29);
+    expect(kSchemaVersion, 30);
   });
 
   test('v28 → v29：列加上、老设置不丢、不新建表', () async {
@@ -42,7 +42,7 @@ void main() {
     try {
       await db.customSelect('SELECT 1').get();
 
-      expect(await _userVersion(db), 29);
+      expect(await _userVersion(db), kSchemaVersion);
       expect(await _columns(db, 'user_settings'),
           contains('countdown_voice_mode'),
           reason: 'v29 的核心：这一列必须存在');
@@ -66,7 +66,7 @@ void main() {
     final again = AppDatabase.withExecutor(NativeDatabase(File(dbFile)));
     try {
       await again.customSelect('SELECT 1').get();
-      expect(await _userVersion(again), 29);
+      expect(await _userVersion(again), kSchemaVersion);
       expect(
           await _columns(again, 'user_settings'), contains('countdown_voice_mode'));
     } finally {

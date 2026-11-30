@@ -257,7 +257,7 @@ class AiChatMessages extends Table {
 class WorkoutTemplates extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name => text().withLength(min: 1, max: 100)();
-  TextColumn get difficulty => text()(); // 入门 / 进阶 / 中阶 / 高阶
+  TextColumn get difficulty => text()(); // 入门 / 中阶 / 高阶
   TextColumn get focus => text()(); // 全身 / 放松 / 碎片
 
   /// 模板类型：strength（力量）/ cardio（有氧）
@@ -459,7 +459,7 @@ class CoachMemories extends Table {
 /// 单独提成常量是为了让启动期健探测（`database_health.dart` 读文件头
 /// `user_version` 判断 marker 是否僵尸）与真实版本**不可能不同步** ——
 /// 硬编码两份版本号迟早会漂，而漂了的后果是把健康库误判成失败库。
-const int kSchemaVersion = 29;
+const int kSchemaVersion = 30;
 
 /// v21 新增的 9 条索引（迁移侧定义）。
 ///
@@ -854,6 +854,31 @@ class AppDatabase extends _$AppDatabase {
               }
             }
 
+            // v30：动作库补齐标准动作（新增的 11 条都能看示范）
+            //
+            // 只插不改：老动作的 id 被 plan_days / workout_sets 引用，
+            // 改名或删行都会让历史记录挂空。
+            if (from < 30) {
+              if (await _tableExists(this, 'exercises')) {
+                step = 'seedExercises:v30';
+                // 只查名字，别用 select(exercises)：极老库可能缺 created_at 之类
+                // 后加的列，整行映射会直接空指针
+                final existing = (await customSelect('SELECT name FROM exercises')
+                        .get())
+                    .map((r) => r.data['name'] as String)
+                    .toSet();
+                for (final row in kSeedExerciseRows) {
+                  if (existing.contains(row.$1)) continue;
+                  await into(exercises).insert(ExercisesCompanion.insert(
+                        name: row.$1,
+                        category: row.$2,
+                        muscleGroup: Value(row.$3),
+                        isCustom: const Value(false),
+                      ));
+                }
+              }
+            }
+
             // v28：身体照片增加拍摄角度分类（可空，允许跳过分类）
             if (from < 28) {
               if (await _tableExists(this, 'photos')) {
@@ -896,47 +921,63 @@ QueryExecutor _openConnection() {
 }
 
 /// 内置动作种子数据
-Future<void> _seedExercises(AppDatabase db) async {
-  final exercises = [
-    // 徒手
-    ('俯卧撑', 'strength', '胸部'),
-    ('钻石俯卧撑', 'strength', '肱三头肌'),
-    ('宽距俯卧撑', 'strength', '胸部'),
-    ('平板支撑', 'strength', '核心'),
-    ('仰卧起坐', 'strength', '腹部'),
-    ('卷腹', 'strength', '腹部'),
-    ('深蹲', 'strength', '腿部'),
-    ('弓步蹲', 'strength', '腿部'),
-    ('臀桥', 'strength', '臀部'),
-    ('引体向上', 'strength', '背部'),
-    ('悬垂举腿', 'strength', '腹部'),
-    // 器械
-    ('杠铃深蹲', 'strength', '腿部'),
-    ('杠铃卧推', 'strength', '胸部'),
-    ('杠铃硬拉', 'strength', '背部'),
-    ('杠铃划船', 'strength', '背部'),
-    ('杠铃推举', 'strength', '肩部'),
-    ('哑铃弯举', 'strength', '肱二头肌'),
-    ('哑铃侧平举', 'strength', '肩部'),
-    ('哑铃飞鸟', 'strength', '胸部'),
-    ('腿举', 'strength', '腿部'),
-    ('腿弯举', 'strength', '腿部'),
-    ('坐姿划船', 'strength', '背部'),
-    ('高位下拉', 'strength', '背部'),
-    // 有氧
-    ('跑步', 'cardio', '全身'),
-    ('跳绳', 'cardio', '全身'),
-    ('骑自行车', 'cardio', '腿部'),
-    ('游泳', 'cardio', '全身'),
-    ('椭圆机', 'cardio', '全身'),
-    ('划船机', 'cardio', '全身'),
-    // 拉伸
-    ('腿部拉伸', 'stretch', '腿部'),
-    ('肩背拉伸', 'stretch', '肩部'),
-    ('全身拉伸', 'stretch', '全身'),
-  ];
+/// 内置动作表：(中文名, 分类, 肌群)
+///
+/// 每个名字都能在 `exercise_standards.dart` 里查到对应的 ExerciseDB 条目 ——
+/// 这是"动作标准化"的底线：库里任何一条都要能看示范、有要点。
+/// 新增动作必须同时补标准条目，否则 exercise_standards_test 会红。
+const kSeedExerciseRows = <(String, String, String)>[
+  // 徒手
+  ('俯卧撑', 'strength', '胸部'),
+  ('钻石俯卧撑', 'strength', '肱三头肌'),
+  ('宽距俯卧撑', 'strength', '胸部'),
+  ('平板支撑', 'strength', '核心'),
+  ('侧平板支撑', 'strength', '核心'),
+  ('仰卧起坐', 'strength', '腹部'),
+  ('卷腹', 'strength', '腹部'),
+  ('深蹲', 'strength', '腿部'),
+  ('弓步蹲', 'strength', '腿部'),
+  ('臀桥', 'strength', '臀部'),
+  ('引体向上', 'strength', '背部'),
+  ('悬垂举腿', 'strength', '腹部'),
+  ('波比跳', 'cardio', '全身'),
+  // 器械
+  ('杠铃深蹲', 'strength', '腿部'),
+  ('杠铃卧推', 'strength', '胸部'),
+  ('杠铃硬拉', 'strength', '背部'),
+  ('罗马尼亚硬拉', 'strength', '腿部'),
+  ('杠铃划船', 'strength', '背部'),
+  ('杠铃推举', 'strength', '肩部'),
+  ('坐姿哑铃推肩', 'strength', '肩部'),
+  ('哑铃弯举', 'strength', '肱二头肌'),
+  ('哑铃侧平举', 'strength', '肩部'),
+  ('哑铃飞鸟', 'strength', '胸部'),
+  ('俯身飞鸟', 'strength', '背部'),
+  ('绳索夹胸', 'strength', '胸部'),
+  ('绳索下压', 'strength', '肱三头肌'),
+  ('山羊挺身', 'strength', '背部'),
+  ('农夫行走', 'strength', '全身'),
+  ('腿举', 'strength', '腿部'),
+  ('腿弯举', 'strength', '腿部'),
+  ('腿屈伸', 'strength', '腿部'),
+  ('坐姿划船', 'strength', '背部'),
+  ('高位下拉', 'strength', '背部'),
+  // 有氧
+  ('跑步', 'cardio', '全身'),
+  ('跳绳', 'cardio', '全身'),
+  ('骑自行车', 'cardio', '腿部'),
+  ('游泳', 'cardio', '全身'),
+  ('椭圆机', 'cardio', '全身'),
+  ('划船机', 'cardio', '全身'),
+  // 拉伸
+  ('腿部拉伸', 'stretch', '腿部'),
+  ('肩背拉伸', 'stretch', '肩部'),
+  ('全身拉伸', 'stretch', '全身'),
+  ('站姿体侧拉伸', 'stretch', '核心'),
+];
 
-  for (final e in exercises) {
+Future<void> _seedExercises(AppDatabase db) async {
+  for (final e in kSeedExerciseRows) {
     await db.into(db.exercises).insert(ExercisesCompanion.insert(
           name: e.$1,
           category: e.$2,

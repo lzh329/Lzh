@@ -18,7 +18,7 @@ import 'package:fittrack/core/database/database.dart';
 /// 用原生 sqlite3 造老库（drift 一打开就 onCreate，造不出旧库）。
 void main() {
   test('kSchemaVersion 已推进到 26', () {
-    expect(kSchemaVersion, 29);
+    expect(kSchemaVersion, 30);
   });
 
   test('空库安装：两张新表 + 三个新列 + 一条新索引都在，唯一约束由 CREATE TABLE 落地', () async {
@@ -211,7 +211,9 @@ void main() {
     final cats = await db
         .customSelect('SELECT DISTINCT category FROM exercises ORDER BY category')
         .get();
-    expect(cats.map((r) => r.data['category']).toList(), ['cardio', 'strength'],
+    // v30 起动作库补齐标准动作（含拉伸），三类都会出现
+    expect(cats.map((r) => r.data['category']).toList(),
+        ['cardio', 'strength', 'stretch'],
         reason: 'v23 的 bodyweight → strength 合并不许被 v24 破坏');
     final tplType = await db
         .customSelect('SELECT type FROM workout_templates WHERE id = 1')

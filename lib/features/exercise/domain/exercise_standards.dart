@@ -89,13 +89,14 @@ const kExerciseStandards = <String, ExerciseStandard>{
   '平板支撑': ExerciseStandard(
     nameEn: 'Front Plank',
     equipment: '自重',
+    demoId: 'CosupLu',
     cues: [
       '肘在肩正下方，前臂平行，不交叉',
       '收腹 + 夹臀，骨盆后倾一点，腰不要塌',
       '正常呼吸，别憋气；撑不住就停，别硬扛到塌腰',
     ],
     mistakes: ['塌腰（腰在代偿）', '撅臀省力', '低头看脚，颈椎跟着塌'],
-    note: '库里没有这个动作的示范动图（免费的只有带转体/负重的变式，容易看错），按要点做。',
+    note: '示范是最接近的变式（平板支撑 + 转体），看身体是否一条直线即可，转体不用跟着做。',
   ),
   '仰卧起坐': ExerciseStandard(
     nameEn: 'Sit-Up',
@@ -416,6 +417,131 @@ const kExerciseStandards = <String, ExerciseStandard>{
     ],
     mistakes: ['下犬式耸肩、弓背', '婴儿式憋气', '一次拉太久（每个动作别超 60 秒）'],
     note: '没有对应动图演示，按三条要点做，呼吸比幅度重要。',
+  ),
+
+  // ───────── 2026-11 补齐的标准动作（动作库 v30） ─────────
+  '侧平板支撑': ExerciseStandard(
+    nameEn: 'Side Plank Hip Abduction',
+    equipment: '自重',
+    demoId: 'VO2qeJg',
+    cues: [
+      '肘在肩正下方，身体侧面一条直线',
+      '髋部抬离地面，不要前后倒',
+      '上侧腿抬起时骨盆不要转，左右各做一组',
+    ],
+    mistakes: ['髋部往下塌', '身体前后晃，肩膀吃力'],
+    note: '示范带了上侧腿抬起，做不到就一直保持侧平板，腿不用抬。',
+  ),
+  '波比跳': ExerciseStandard(
+    nameEn: 'Burpee',
+    equipment: '自重',
+    demoId: 'dK9394r',
+    cues: [
+      '蹲下撑地 → 蹬腿成俯卧撑位 → 收腿 → 起跳',
+      '落地时膝盖微屈缓冲，别直腿砸地',
+      '累了就去掉起跳，改成蹲起',
+    ],
+    mistakes: ['塌腰撅臀地撑地', '落地不缓冲', '一开始就冲太快，三下就没劲'],
+  ),
+  '罗马尼亚硬拉': ExerciseStandard(
+    nameEn: 'Barbell Romanian Deadlift',
+    equipment: '杠铃',
+    demoId: 'wQ2c4XD',
+    cues: [
+      '膝盖微屈固定，靠髋往后坐把杠放下去',
+      '杠贴大腿下滑，到小腿中段或大腿后侧拉紧就停',
+      '背全程挺直，起身时用臀部把髋推回来',
+    ],
+    mistakes: ['弓背（最伤腰）', '把膝盖越弯越多，做成了硬拉', '下放过深、超出柔韧范围'],
+  ),
+  '坐姿哑铃推肩': ExerciseStandard(
+    nameEn: 'Dumbbell Seated Shoulder Press',
+    equipment: '哑铃',
+    demoId: 'znQUdHY',
+    cues: [
+      '靠背调到 80~90°，腰背贴住',
+      '哑铃在耳朵两侧，肘略前于身体',
+      '推到头顶手臂接近伸直，下放到耳朵高度',
+    ],
+    mistakes: ['腰离开靠背去顶', '手肘完全外展成一条线', '下放太浅只做半程'],
+  ),
+  '俯身飞鸟': ExerciseStandard(
+    nameEn: 'Dumbbell Reverse Fly',
+    equipment: '哑铃',
+    demoId: 'EAs3xL9',
+    standardCn: '俯身哑铃飞鸟',
+    cues: [
+      '屈髋前倾 45°，背挺直，小重量起步',
+      '肘微屈固定，往两侧打开到与肩同高',
+      '想"用肩胛骨夹住一支笔"',
+    ],
+    mistakes: ['甩起来借力', '耸肩（斜方肌抢戏）', '起身借惯性'],
+  ),
+  '绳索夹胸': ExerciseStandard(
+    nameEn: 'Cable Crossover',
+    equipment: '龙门架',
+    demoId: '0CXGHya',
+    cues: [
+      '一脚在前站稳，身体略前倾',
+      '肘微屈固定，把手往身体中线合拢',
+      '合拢时挤胸 1 秒，回程控制',
+    ],
+    mistakes: ['越拉越像推（肘角在变）', '重量太大靠身体压', '回程直接弹开'],
+  ),
+  '绳索下压': ExerciseStandard(
+    nameEn: 'Cable Pushdown (Rope)',
+    equipment: '龙门架',
+    demoId: 'dU605di',
+    cues: [
+      '肘夹紧身体两侧，只动小臂',
+      '压到底时把绳往两边分，三头肌挤紧',
+      '回程到小臂略高于水平就停',
+    ],
+    mistakes: ['肘前后摆，变成划船', '上身压上去借力', '重量太大只做半程'],
+  ),
+  '山羊挺身': ExerciseStandard(
+    nameEn: 'Machine Back Extension',
+    equipment: '山羊椅',
+    demoId: 'rUXfn3R',
+    cues: [
+      '髋骨垫在垫子边缘，留出折叠空间',
+      '起来到身体一条直线就停，不要后仰',
+      '下放时用背部和臀部控制，不甩',
+    ],
+    mistakes: ['起来后仰过度（腰椎过伸）', '靠惯性上下甩', '髋垫太高，变成弯腰'],
+  ),
+  '农夫行走': ExerciseStandard(
+    nameEn: "Farmer's Walk",
+    equipment: '哑铃',
+    demoId: 'qPEzJjA',
+    cues: [
+      '双手各提一只哑铃，肩胛下沉别耸肩',
+      '小步快走，身体直立不左右晃',
+      '握不住就放下休息，别拖着走',
+    ],
+    mistakes: ['耸肩缩脖', '身体侧倾代偿', '步子太大、哑铃撞腿'],
+  ),
+  '腿屈伸': ExerciseStandard(
+    nameEn: 'Machine Leg Extension',
+    equipment: '腿屈伸机',
+    demoId: 'my33uHU',
+    cues: [
+      '膝对准转轴，垫子压在小腿下段',
+      '伸到接近伸直就停，顶峰挤 1 秒',
+      '下放慢，别让配重砸',
+    ],
+    mistakes: ['踢太猛甩起来', '臀部离垫借力', '膝盖超伸锁死'],
+  ),
+  '站姿体侧拉伸': ExerciseStandard(
+    nameEn: 'Standing Lateral Stretch',
+    equipment: '自重',
+    demoId: '1jXLYEw',
+    cues: [
+      '双脚与肩同宽，一只手举过头顶',
+      '向另一侧侧屈，感受侧腰拉长',
+      '每侧保持 20 秒，呼吸不憋',
+    ],
+    mistakes: ['身体前倾变成弯腰', '憋气', '幅度过猛'],
   ),
 };
 

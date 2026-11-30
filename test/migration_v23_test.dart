@@ -11,8 +11,8 @@ import 'package:fittrack/core/database/database.dart';
 ///
 /// 用原生 sqlite3 造 v22 老库（drift 一打开就 onCreate，造不出旧库）。
 void main() {
-  test('kSchemaVersion 已推进到 26（v23 是历史块，v24/v25/v26 在其之后）', () {
-    expect(kSchemaVersion, 29);
+  test('kSchemaVersion 已推进到 30（v23 只是历史块，之后的版本都叠在它后面）', () {
+    expect(kSchemaVersion, 30);
   });
 
   test('老库 v22 → v23：动作只剩三类、含 cardio 的模板变 cardio、纯力量仍 strength、行数不变', () async {
@@ -89,10 +89,10 @@ void main() {
     expect(cats.map((r) => r.data['category']).toList(),
         ['cardio', 'strength', 'stretch']);
 
-    // bodyweight / gym 都并成 strength
+    // bodyweight / gym 都并成 strength（只看老库那 4 条：v30 之后会补种子动作）
     final strength = await db
         .customSelect(
-            "SELECT COUNT(*) AS c FROM exercises WHERE category = 'strength'")
+            "SELECT COUNT(*) AS c FROM exercises WHERE category = 'strength' AND id <= 4")
         .getSingle();
     expect(strength.data['c'], 2);
 
@@ -106,15 +106,20 @@ void main() {
     expect(t1.data['type'], 'cardio', reason: '含 cardio 动作 → 自动归为有氧');
     expect(t2.data['type'], 'strength', reason: '纯力量模板保持力量');
 
-    // 老数据行数不变
-    final exCount = await db
-        .customSelect('SELECT COUNT(*) AS c FROM exercises')
-        .getSingle();
-    final tplCount = await db
-        .customSelect('SELECT COUNT(*) AS c FROM workout_templates')
-        .getSingle();
-    expect(exCount.data['c'], 4);
-    expect(tplCount.data['c'], 2);
+    // 老数据不许丢：从 v30 起会补标准动作、内置模板也可能被补齐，
+    // 所以只断言"老的那几条还在"，不断言总行数
+    // （否则每加一条种子数据都要改这条用例）
+    final tplNames = (await db
+            .customSelect('SELECT name FROM workout_templates WHERE id <= 2')
+            .get())
+        .map((r) => r.data['name'] as String)
+        .toSet();
+    expect(tplNames, {'燃脂', '力量'}, reason: '老模板一条都不能丢');
+    final names = (await db.customSelect('SELECT name FROM exercises').get())
+        .map((r) => r.data['name'] as String)
+        .toSet();
+    expect(names, containsAll(['深蹲', '卧推', '跳绳', '肩背拉伸']),
+        reason: '老动作一条都不能丢（计划/历史都按 id 引用）');
 
     await db.close();
     try {

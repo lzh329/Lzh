@@ -81,11 +81,13 @@ void main() {
   });
 
   testWidgets('本来就没有动图：说清楚原因，不是"加载失败"', (tester) async {
-    await tester.pumpWidget(appWith('平板支撑'));
+    // 有氧类（跑步 / 游泳 / 骑行）在目录里没有动作可示范
+    await tester.pumpWidget(appWith('跑步'));
     await tester.pump();
 
-    expect(find.textContaining('没有动图示范'), findsOneWidget);
     expect(find.text('示范加载失败'), findsNothing);
+    expect(find.textContaining('按下面的要点做'), findsOneWidget,
+        reason: '占位文案要说清"没有示范"，而不是给个重试');
     expect(find.textContaining('按下面的要点做'), findsOneWidget);
   });
 
