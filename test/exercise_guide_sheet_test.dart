@@ -70,7 +70,7 @@ void main() {
     expect(find.text('膝盖内扣'), findsOneWidget);
   });
 
-  testWidgets('拉不到动图：显示失败 + 重试，但要点照常可看', (tester) async {
+  testWidgets('匹配到了但下载失败：显示失败 + 重试，但要点照常可看', (tester) async {
     await tester.pumpWidget(appWith('深蹲', file: null));
     await tester.pump();
     await tester.pump();
@@ -106,9 +106,10 @@ void main() {
     expect(find.text('我自创的动作'), findsOneWidget);
     expect(find.text('自己加的动作'), findsOneWidget);
     expect(find.textContaining('要点还没收录'), findsOneWidget);
-    // 假解析器没给出候选 → 走"加载失败可重试"，而不是"这个动作没有动图"
-    expect(find.text('示范加载失败'), findsOneWidget);
-    expect(find.text('重试'), findsOneWidget);
+    // 假解析器没匹配到 → 说"目录里没找到"并引导手动挑，而不是"加载失败"
+    expect(find.textContaining('目录里没找到'), findsOneWidget);
+    expect(find.text('手动挑一个'), findsOneWidget);
+    expect(find.text('示范加载失败'), findsNothing);
   });
 
   testWidgets('自定义动作匹配到动图时，演示区就是图，不再说"没有示范"', (tester) async {

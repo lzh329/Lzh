@@ -180,7 +180,9 @@ class _DemoBox extends ConsumerWidget {
                   exerciseName: name,
                 ),
               )
-            : ref.watch(exerciseDemoProvider(name)).when(
+            // 先看"匹配到哪一条"，再看"文件下没下来"：
+            // 没匹配到 = 目录里没有，引导手动挑；匹配到了但没文件 = 网不好，给重试
+            : ref.watch(exerciseDemoIdProvider(name)).when(
                   loading: () => const Center(
                     child: SizedBox(
                       width: 22,
@@ -189,31 +191,62 @@ class _DemoBox extends ConsumerWidget {
                     ),
                   ),
                   error: (_, __) => _DemoFailed(
-                    onRetry: () => ref.invalidate(exerciseDemoProvider(name)),
+                    onRetry: () => ref.invalidate(exerciseDemoIdProvider(name)),
                     onPick: () => showExerciseCatalogPicker(
                       context,
                       exerciseName: name,
                     ),
                   ),
-                  data: (file) => file == null
-                      ? _DemoFailed(
-                          onRetry: () =>
-                              ref.invalidate(exerciseDemoProvider(name)),
+                  data: (id) => id == null
+                      ? _DemoPlaceholder(
+                          text: '目录里没找到这个动作\n可以从目录里手动挑一个',
                           onPick: () => showExerciseCatalogPicker(
                             context,
                             exerciseName: name,
                           ),
                         )
-                      : Image.file(
-                          file,
-                          width: size,
-                          height: size,
-                          fit: BoxFit.contain,
-                          gaplessPlayback: true,
-                          errorBuilder: (_, __, ___) => _DemoFailed(onRetry: () {
-                            ref.invalidate(exerciseDemoProvider(name));
-                          }),
-                        ),
+                      : ref.watch(exerciseDemoProvider(name)).when(
+                            loading: () => const Center(
+                              child: SizedBox(
+                                width: 22,
+                                height: 22,
+                                child:
+                                    CircularProgressIndicator(strokeWidth: 2),
+                              ),
+                            ),
+                            error: (_, __) => _DemoFailed(
+                              onRetry: () =>
+                                  ref.invalidate(exerciseDemoProvider(name)),
+                              onPick: () => showExerciseCatalogPicker(
+                                context,
+                                exerciseName: name,
+                              ),
+                            ),
+                            data: (file) => file == null
+                                ? _DemoFailed(
+                                    onRetry: () => ref
+                                        .invalidate(exerciseDemoProvider(name)),
+                                    onPick: () => showExerciseCatalogPicker(
+                                      context,
+                                      exerciseName: name,
+                                    ),
+                                  )
+                                : Image.file(
+                                    file,
+                                    width: size,
+                                    height: size,
+                                    fit: BoxFit.contain,
+                                    gaplessPlayback: true,
+                                    errorBuilder: (_, __, ___) => _DemoFailed(
+                                      onRetry: () => ref.invalidate(
+                                          exerciseDemoProvider(name)),
+                                      onPick: () => showExerciseCatalogPicker(
+                                        context,
+                                        exerciseName: name,
+                                      ),
+                                    ),
+                                  ),
+                          ),
                 ),
       ),
     );
@@ -469,7 +502,8 @@ class _Tag extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
       decoration: BoxDecoration(
-        color: highlight ? AppColors.primary.withAlpha(28) : AppColors.surfaceAlt,
+        color:
+            highlight ? AppColors.primary.withAlpha(28) : AppColors.surfaceAlt,
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(

@@ -54,6 +54,11 @@ void main() {
     test('一个词都没收录 → 空（不去匹配）', () {
       expect(ExerciseDemoResolver.englishTokensOf('某某玄学动作'), isEmpty);
     });
+
+    test('纯数字词会被丢掉（「90度卷腹」不能因为 90 匹配不上）', () {
+      final tokens = ExerciseDemoResolver.englishTokensOf('90度卷腹');
+      expect(tokens, ['crunch']);
+    });
   });
 
   group('本地匹配', () {

@@ -139,7 +139,9 @@ class ExerciseDemoResolver {
       }
       if (!matched) i++; // 没收录的字跳过
     }
-    return out;
+    // 纯数字（"90度卷腹"的 90、"3秒"的 3）在目录里几乎不存在，
+    // 留着只会把覆盖率拉到 70% 以下，让整条动作匹配失败
+    return out.where((t) => int.tryParse(t) == null).toList();
   }
 
   static bool _isAsciiWord(int c) =>

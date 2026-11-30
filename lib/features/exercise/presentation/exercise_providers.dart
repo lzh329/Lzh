@@ -18,23 +18,24 @@ final exerciseDemoResolverProvider =
 ///
 /// 用 family 按名字缓存：同一个动作在一次训练里会被反复打开，只下载一次。
 /// 失败也会被缓存成 null —— 界面上的「重试」要 `ref.invalidate` 自己。
+/// 这个动作最终对应目录里的哪一条（null = 没匹配到）
+///
+/// 和"文件有没有下载成功"分开，界面才分得清「目录里没有这个动作」
+/// 和「有对应动作但网不好」—— 前者引导手动挑，后者给重试。
+final exerciseDemoIdProvider = FutureProvider.family<String?, String>(
+  (ref, exerciseName) async {
+    final standard = standardOf(exerciseName);
+    // 静态表里有映射：直接用（这类动作的要点最准）
+    if (standard != null) return standard.hasDemo ? standard.demoId : null;
+    return ref.watch(exerciseDemoResolverProvider).resolveId(exerciseName);
+  },
+);
+
+/// 示范动图文件；null = 没匹配到或下载失败（用 [exerciseDemoIdProvider] 区分）
 final exerciseDemoProvider = FutureProvider.family<File?, String>(
   (ref, exerciseName) async {
-    final service = ref.watch(exerciseMediaServiceProvider);
-    final standard = standardOf(exerciseName);
-
-    // 静态表里有映射：直接用（这类动作的要点最准）
-    if (standard != null) {
-      return standard.hasDemo ? service.ensure(standard) : null;
-    }
-
-    // 没收录的动作（内置里没有的、用户自己加的）：
-    // 拆词 → 在随包的 1500 条目录里找最像的 → 下载。
-    // 找不到时返回 null，界面上给"手动挑一个"的出口。
-    final id = await ref
-        .watch(exerciseDemoResolverProvider)
-        .resolveId(exerciseName);
+    final id = await ref.watch(exerciseDemoIdProvider(exerciseName).future);
     if (id == null) return null;
-    return service.ensureById(id);
+    return ref.watch(exerciseMediaServiceProvider).ensureById(id);
   },
 );
