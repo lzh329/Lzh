@@ -1,0 +1,51 @@
+
+/// 一行：中文名 / 英文名 / 目录 id / 分类 / 肌群
+class CatalogExerciseRow {
+  final String name;
+  final String nameEn;
+  final String catalogId;
+  final String category;
+  final String muscleGroup;
+
+  const CatalogExerciseRow(
+    this.name,
+    this.nameEn,
+    this.catalogId,
+    this.category,
+    this.muscleGroup,
+  );
+}
+
+List<CatalogExerciseRow>? _parsed;
+
+/// 解析一次，之后走内存（1462 行、约 100 KB，解析是一次性的）
+List<CatalogExerciseRow> catalogLibraryRows() {
+  final cached = _parsed;
+  if (cached != null) return cached;
+
+  final rows = <CatalogExerciseRow>[];
+  for (final line in kCatalogLibraryRaw.split('\n')) {
+    if (line.isEmpty) continue;
+    final parts = line.split('\t');
+    if (parts.length < 5) continue;
+    rows.add(CatalogExerciseRow(
+      parts[0],
+      parts[1],
+      parts[2],
+      parts[3],
+      parts[4],
+    ));
+  }
+  return _parsed = rows;
+}
+
+/// 名字 → 目录 id：导入的动作一眼就能找到示范，不用再拆词匹配
+Map<String, String>? _byName;
+
+Map<String, String> catalogLibraryIdByName() {
+  final cached = _byName;
+  if (cached != null) return cached;
+  return _byName = {
+    for (final r in catalogLibraryRows()) r.name: r.catalogId,
+  };
+}

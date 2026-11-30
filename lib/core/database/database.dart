@@ -460,7 +460,7 @@ class CoachMemories extends Table {
 /// 单独提成常量是为了让启动期健探测（`database_health.dart` 读文件头
 /// `user_version` 判断 marker 是否僵尸）与真实版本**不可能不同步** ——
 /// 硬编码两份版本号迟早会漂，而漂了的后果是把健康库误判成失败库。
-const int kSchemaVersion = 31;
+const int kSchemaVersion = 32;
 
 /// v21 新增的 9 条索引（迁移侧定义）。
 ///
@@ -853,6 +853,33 @@ class AppDatabase extends _$AppDatabase {
                 step = 'addColumn:countdown_voice_mode';
                 await addColumnIfNotExists(
                     m, userSettings, userSettings.countdownVoiceMode);
+              }
+            }
+
+            // v32：重修目录动作的中文名（v31 只翻了 18%，拆词规则改进后重来一遍）
+            //
+            // 重建而不是改行：目录行不带 catalogId，改完名字就找不回原条目了。
+            // 只删"没被人引用"的行 —— 万一用户已经把这些动作排进计划 / 练过，
+            // 保留原行（名字维持旧的），宁可留个重名也不让历史挂空。
+            if (from < 32) {
+              if (await _tableExists(this, 'exercises') &&
+                  await _tableExists(this, 'workout_sets') &&
+                  await _tableExists(this, 'plan_days') &&
+                  await _tableExists(this, 'workout_template_exercises')) {
+                step = 'rebuildCatalog:v32';
+                final placeholders =
+                    List.filled(kSeedExerciseRows.length, '?').join(',');
+                await customStatement(
+                  'DELETE FROM exercises '
+                  'WHERE is_custom = 0 '
+                  '  AND name NOT IN ($placeholders) '
+                  '  AND id NOT IN (SELECT exercise_id FROM workout_sets) '
+                  '  AND id NOT IN (SELECT exercise_id FROM plan_days) '
+                  '  AND id NOT IN '
+                  '      (SELECT exercise_id FROM workout_template_exercises)',
+                  [for (final r in kSeedExerciseRows) r.$1],
+                );
+                await _importCatalogLibrary(this);
               }
             }
 

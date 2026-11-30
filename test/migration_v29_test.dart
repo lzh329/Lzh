@@ -12,7 +12,7 @@ import 'package:fittrack/core/database/database.dart';
 /// 可空 = 未设置 → 按历史行为（321 版，只读最后 3 秒）。
 void main() {
   test('kSchemaVersion 已推进到 29（v29 = 倒计时朗读模式）', () {
-    expect(kSchemaVersion, 31);
+    expect(kSchemaVersion, 32);
   });
 
   test('v28 → v29：列加上、老设置不丢、不新建表', () async {
