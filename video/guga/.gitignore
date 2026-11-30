@@ -1,0 +1,3 @@
+# 动作源视频：体积大，不入库。生成后由 tools/petpipe/make_pet.py 转成 assets/pet/
+*
+!.gitignore
