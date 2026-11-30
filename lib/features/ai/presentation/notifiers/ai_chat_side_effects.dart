@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/features/ai/domain/ai_tool.dart';
+import 'package:fittrack/features/plan/presentation/plan_providers.dart';
 import 'package:fittrack/features/trends/presentation/trends_providers.dart';
 
 /// AI 写库后的副作用：**统一刷新一组核心视图**。
@@ -21,6 +22,8 @@ void applyAiToolSideEffects(Ref ref, AiToolCall call) {
   ref.invalidate(workoutTemplatesProvider);
   ref.invalidate(exerciseRepoProvider);
   ref.invalidate(bodyMetricRepoProvider);
+  // 计划列表：教练能建 / 改 / 删计划，计划页必须跟着变
+  ref.invalidate(planListProvider);
 
   // 提醒开关：内存态要跟设置页实时对齐（不只是重查）
   if (call.name == AiToolSpecs.setReminder) {

@@ -5,11 +5,9 @@ import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/widgets/shimmer.dart';
 import 'package:fittrack/features/plan/domain/entities/plan_entity.dart';
 import 'package:fittrack/features/plan/domain/repositories/plan_repository.dart';
+import 'package:fittrack/features/plan/presentation/plan_providers.dart';
 
 import 'package:fittrack/core/theme/app_colors.dart';
-
-final _planListProvider = FutureProvider<List<PlanEntity>>(
-    (ref) => ref.watch(planRepoProvider).getAll());
 
 const _green = AppColors.primary;
 const _grey = AppColors.textTertiary;
@@ -30,6 +28,13 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
       _selectMode = !_selectMode;
       if (!_selectMode) _selectedIds.clear();
     });
+  }
+
+  /// 数据写完的重拉：FutureProvider 不会因为 setState 重新求值，
+  /// 只 setState 的写法会让新建 / 删除后的列表停在旧数据上
+  void _refresh() {
+    ref.invalidate(planListProvider);
+    if (mounted) setState(() {});
   }
 
   void _toggleSelectAll(List<PlanEntity> plans) {
@@ -80,13 +85,13 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
               icon: const Icon(Icons.add),
               onPressed: () async {
                 await context.push('/plan/create');
-                if (mounted) setState(() {});
+                _refresh();
               },
             ),
           ],
         ],
       ),
-      body: ref.watch(_planListProvider).when(
+      body: ref.watch(planListProvider).when(
             loading: () => const ShimmerList(),
             error: (_, __) => const Center(child: Text('加载失败')),
             data: (plans) {
@@ -123,7 +128,7 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
                         ),
                         onPressed: () async {
                           await context.push('/plan/create');
-                          if (mounted) setState(() {});
+                          _refresh();
                         },
                         icon: const Icon(Icons.add, size: 18),
                         label: const Text('创建计划',
@@ -218,14 +223,14 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
                                 if (action == 'edit') {
                                   await context.push('/plan/create',
                                       extra: plan);
-                                  if (mounted) setState(() {});
+                                  _refresh();
                                 } else if (action == 'start') {
                                   if (!mounted) return;
                                   context.push('/plan/${plan.id}/execute');
                                 } else if (action == 'toggle') {
                                   await repo.toggleActive(
                                       plan.id, !plan.isActive);
-                                  if (mounted) setState(() {});
+                                  _refresh();
                                 } else if (action == 'delete') {
                                   if (!mounted) return;
                                   _confirmDelete(context, repo, plan);
@@ -289,7 +294,7 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
               await repo.delete(plan.id);
               _selectedIds.remove(plan.id);
               if (ctx.mounted) Navigator.pop(ctx);
-              setState(() {});
+              _refresh();
             },
             child: const Text('删除'),
           ),
@@ -319,7 +324,7 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
               _selectedIds.clear();
               _selectMode = false;
               if (ctx.mounted) Navigator.pop(ctx);
-              setState(() {});
+              _refresh();
             },
             child: const Text('全部删除'),
           ),
