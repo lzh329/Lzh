@@ -45,6 +45,12 @@ class ActiveWorkoutActionCard extends StatelessWidget {
   /// 点击「看示范」；为 null 时不显示（没有标准内容的动作）
   final VoidCallback? onShowDemo;
 
+  /// 铺在整张卡片背后的动图（动作示范）
+  ///
+  /// 由页面传进来而不是卡片自己 watch：卡片保持纯展示，测试不必套 ProviderScope；
+  /// 没有示范时传 null，卡片外观与以前完全一致。
+  final Widget? backdrop;
+
   const ActiveWorkoutActionCard({
     super.key,
     required this.exerciseName,
@@ -59,6 +65,7 @@ class ActiveWorkoutActionCard extends StatelessWidget {
     this.restTotalSec = 0,
     required this.onSkipRest,
     this.onShowDemo,
+    this.backdrop,
   });
 
   @override
@@ -67,84 +74,109 @@ class ActiveWorkoutActionCard extends StatelessWidget {
       color: ActiveWorkoutStyle.surface,
       elevation: 0,
       margin: EdgeInsets.zero,
+      // 动图要铺满整张卡片，必须裁掉圆角外溢出的部分
+      clipBehavior: Clip.antiAlias,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(
           Radius.circular(ActiveWorkoutStyle.cardRadius),
         ),
         side: BorderSide(color: ActiveWorkoutStyle.border),
       ),
-      child: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                exerciseName,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 25,
-                  fontWeight: FontWeight.w700,
-                  height: 1.2,
-                  color: ActiveWorkoutStyle.textPrimary,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                targetText,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 13,
-                  color: ActiveWorkoutStyle.textSecondary,
-                ),
-              ),
-              if (onShowDemo != null) ...[
-                const SizedBox(height: 2),
-                TextButton.icon(
-                  onPressed: onShowDemo,
-                  icon: const Icon(Icons.play_circle_outline, size: 15),
-                  label: const Text('看示范'),
-                  style: TextButton.styleFrom(
-                    foregroundColor: ActiveWorkoutStyle.textSecondary,
-                    textStyle: const TextStyle(fontSize: 12),
-                    minimumSize: const Size(0, 30),
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          if (backdrop != null) Positioned.fill(child: backdrop!),
+          if (backdrop != null)
+            // 只在顶部盖一层很轻的白色渐变：动作名压在图的人头上时还要读得清，
+            // 中下部的倒计时区域保持通透（遮罩盖满会把动图洗没）
+            const Positioned.fill(
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      stops: [0, 0.42],
+                      colors: [Color(0xCCFFFFFF), Color(0x00FFFFFF)],
+                    ),
                   ),
                 ),
-              ],
-              const SizedBox(height: 18),
-              Text(
-                statusText,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 13,
-                  color: isResting
-                      ? ActiveWorkoutStyle.orange
-                      : ActiveWorkoutStyle.textSecondary,
-                ),
               ),
-              const SizedBox(height: 6),
-              _buildMainValue(),
-              if (isResting) ...[
-                const SizedBox(height: 8),
-                TextButton(
-                  onPressed: onSkipRest,
-                  style: TextButton.styleFrom(
-                    foregroundColor: ActiveWorkoutStyle.textSecondary,
-                    textStyle: const TextStyle(fontSize: 13),
-                    minimumSize: const Size(0, 32),
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+          Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    exerciseName,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 25,
+                      fontWeight: FontWeight.w700,
+                      height: 1.2,
+                      color: ActiveWorkoutStyle.textPrimary,
+                    ),
                   ),
-                  child: const Text('跳过休息'),
-                ),
-              ],
-            ],
+                  const SizedBox(height: 8),
+                  Text(
+                    targetText,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: ActiveWorkoutStyle.textSecondary,
+                    ),
+                  ),
+                  if (onShowDemo != null) ...[
+                    const SizedBox(height: 2),
+                    TextButton.icon(
+                      onPressed: onShowDemo,
+                      icon: const Icon(Icons.play_circle_outline, size: 15),
+                      label: const Text('看示范'),
+                      style: TextButton.styleFrom(
+                        foregroundColor: ActiveWorkoutStyle.textSecondary,
+                        textStyle: const TextStyle(fontSize: 12),
+                        minimumSize: const Size(0, 30),
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 18),
+                  Text(
+                    statusText,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: isResting
+                          ? ActiveWorkoutStyle.orange
+                          : ActiveWorkoutStyle.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  _buildMainValue(),
+                  if (isResting) ...[
+                    const SizedBox(height: 8),
+                    TextButton(
+                      onPressed: onSkipRest,
+                      style: TextButton.styleFrom(
+                        foregroundColor: ActiveWorkoutStyle.textSecondary,
+                        textStyle: const TextStyle(fontSize: 13),
+                        minimumSize: const Size(0, 32),
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      child: const Text('跳过休息'),
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
