@@ -410,6 +410,15 @@ class AiTemplateCommand {
   ///
   /// [missingCount] 是本次会顺手新建的动作数（预览阶段查库得到），
   /// 大于 0 时追加「（含新建 N 个动作）」，让用户一次看清到底要写多少数据。
+  /// 确认卡上的逐条预览：一个动作一行
+  ///
+  /// 之前只给"4 个动作 · 约 12 分钟"这种汇总，用户点「确认记录」时根本不知道
+  /// 里面是哪几个动作（用户原话：不应该把动作都列出来让我看一下吗）。
+  List<AiPreviewRow> previewRows() => [
+        for (var i = 0; i < items.length; i++)
+          AiPreviewRow('${i + 1}', '${items[i].exerciseName} ${items[i].targetLabel}'),
+      ];
+
   String detailWith({int missingCount = 0}) {
     final base = '新建模板：$name · $difficulty · ${items.length} 个动作 · '
         '约 $minutes 分钟';

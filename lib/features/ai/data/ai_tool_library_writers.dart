@@ -58,6 +58,9 @@ class AiToolLibraryWriters extends AiToolHandler {
           label: '新建训练模板',
           detail: command.detailWith(missingCount: missing.length),
           needsConfirm: true,
+          rows: command.previewRows(),
+          confirmLabel: '就这样，存起来',
+          cancelLabel: '再改改',
         );
       default:
         unsupported(call);
