@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>减肥嘎 · 每天 30 秒，看清自己瘦了没有</title>
+<meta name="description" content="减肥嘎是一个安卓端的减脂训练记录工具。每天 30 秒称一次体重、记一组训练，首页一屏回答四件事：这周瘦了多少、累计瘦了多少、离目标还差多少、按当前速度大概什么时候到。v2.5.2，免费，无需注册。">
+<meta name="theme-color" content="#F7F4F0">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+
+<!--
+  Open Graph：og:image 指向 assets/og.png（1200×630，由 og-preview.html 截图导出，
+  改文案后用无头 Chrome 重新导一次即可，命令写在那个文件顶部）。
+  现在写的是本地相对路径（断网预览可用）。
+  ⚠️ 上线前必须替换为绝对 URL，例如 https://<域名>/assets/guga/guga-normal.png（建议 1200×630），
+  否则微信 / 飞书 / Twitter 抓不到封面图。[待确认：正式域名]
+-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="减肥嘎">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="减肥嘎 · 每天 30 秒，看清自己瘦了没有">
+<meta property="og:description" content="每天 30 秒，看清自己瘦了没有。安卓减脂训练记录工具，免费，无需注册。">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="减肥嘎：每天 30 秒，看清自己瘦了没有">
+<meta name="twitter:card" content="summary_large_image">
+
+<!--
+  主标题候选（当前默认显示 = 候选2；切换只需改 h1 里那一行文字）
+  候选1: 训练是手段，减脂成果才是目的   （内部座右铭，偏抽象，暂不用）
+  候选2: 每天 30 秒，看清自己瘦了没有   ← 当前默认
+  候选3: 不是你不努力，是你看不到自己在变 （现用作第 2 屏标题，若升为主标题需同时改第 2 屏）
+-->
+</head>
+<body>
+
+<a class="skip-link" href="#download">跳到下载区</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="#top" aria-label="减肥嘎 首页">
+      <span class="wordmark__dot" aria-hidden="true"></span>
+      减肥嘎
+    </a>
+    <a class="btn btn--ghost btn--sm" href="#download">下载安卓版</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ 1. 首屏 ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__inner">
+
+      <div class="hero__copy reveal">
+        <p class="eyebrow">安卓减脂训练记录工具</p>
+        <h1 id="hero-title">每天 30 秒，<br>看清自己瘦了没有</h1>
+        <p class="hero__sub">
+          减肥嘎只做一件事：把你每天的体重和训练，变成一句能看懂的结论——
+          这周瘦了多少、累计瘦了多少、还差多远、按当前速度大概什么时候到。
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#download">下载安卓版</a>
+          <a class="btn btn--text" href="#answers">先看它怎么回答</a>
+        </div>
+
+        <p class="hero__meta">v2.5.2 · 免费 · 无需注册 · APK 直装</p>
+      </div>
+
+      <div class="hero__visual reveal">
+        <!-- 手机框：CSS 绘制，9:19.5，内部为占位块，等真实截图替换 -->
+        <div class="phone" role="img" aria-label="减肥嘎首页示意：减脂仪表盘截图待替换">
+          <div class="phone__screen">
+            <div class="placeholder">
+              <span class="placeholder__label">待替换：减脂仪表盘截图</span>
+              <span class="placeholder__note">375 × 812</span>
+            </div>
+          </div>
+        </div>
+        <img class="hero__guga" src="assets/guga/guga-normal.png" width="190" height="243"
+             alt="减肥嘎的陪伴角色「咕嘎」——一只会陪你一起记录的小鸟">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 2. 痛点共情 ============ -->
+  <section class="section" aria-labelledby="pain-title">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <h2 id="pain-title">不是你不努力，是你根本看不到自己在变</h2>
+        <p class="section__sub">
+          减脂失败很少是因为练得不够狠，多数时候是因为中途没有反馈，然后停了。
+        </p>
+      </header>
+
+      <ul class="cards cards--3">
+        <li class="card reveal">
+          <p class="card__num" aria-hidden="true">01</p>
+          <h3 class="card__title">练了两周，体重没动，就放弃了</h3>
+          <p class="card__body">
+            前两周的体重变化本来就很慢，水分的波动常常盖过脂肪的减少。
+            看不到数字动，你就以为白练了。
+          </p>
+        </li>
+        <li class="card reveal">
+          <p class="card__num" aria-hidden="true">02</p>
+          <h3 class="card__title">每天体重都不一样，不知道是胖了还是水肿</h3>
+          <p class="card__body">
+            早上和晚上能差两斤，吃咸一点第二天就涨。
+            只看单日数字，等于每天都被随机数吓一次。
+          </p>
+        </li>
+        <li class="card reveal">
+          <p class="card__num" aria-hidden="true">03</p>
+          <h3 class="card__title">记了一堆数据，却不知道下一步该干什么</h3>
+          <p class="card__body">
+            训练、体重、饮食分在三个地方，各记各的。
+            数据越多，越没人告诉你：现在到底有没有用。
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 3. 机制：每天 30 秒的闭环 ============ -->
+  <section class="section section--alt" aria-labelledby="loop-title">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <h2 id="loop-title">每天 30 秒，一个能自己转起来的闭环</h2>
+        <p class="section__sub">
+          不要求你一次做对，只要求你今天留下一条记录。剩下的统计由 App 自己算。
+        </p>
+      </header>
+
+      <div class="media">
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <rect x="3.5" y="4.5" width="17" height="15" rx="3"></rect>
+                <path d="M8 11.5a4 4 0 0 1 8 0"></path>
+                <path d="M12 11.5l2.5-2"></path>
+              </svg>
+            </span>
+            <h3 class="step__title">称重</h3>
+            <p class="step__body">早上称一次，手指点两下记进去。只填一个数字，不写日记。</p>
+          </li>
+
+          <li class="step reveal">
+            <span class="step__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M3.5 17.5l5-5 3.5 3 3-4 5.5 6"></path>
+                <path d="M3.5 20.5h17"></path>
+              </svg>
+            </span>
+            <h3 class="step__title">看趋势</h3>
+            <p class="step__body">单日数字不看，看的是这一周的方向。涨还是降，趋势线会告诉你。</p>
+          </li>
+
+          <li class="step reveal">
+            <span class="step__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M4 9v6M8 7v10M12 9.5v5M16 6.5v11M20 9.5v5"></path>
+              </svg>
+            </span>
+            <h3 class="step__title">练一组</h3>
+            <p class="step__body">自由训练或照着计划练，记下组数和重量。动作上一次的输入会自动填好。</p>
+          </li>
+
+          <li class="step reveal">
+            <span class="step__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M20 12a8 8 0 1 1-2.6-5.9"></path>
+                <path d="M20 4v4.5h-4.5"></path>
+              </svg>
+            </span>
+            <h3 class="step__title">自动汇总</h3>
+            <p class="step__body">体重一记，首页、目标进度、预测日期同时更新。不用手动刷新，也不用手动算。</p>
+          </li>
+        </ol>
+
+        <div class="media__phone reveal">
+          <div class="phone" role="img" aria-label="训练记录页示意：训练记录截图待替换">
+            <div class="phone__screen">
+              <div class="placeholder">
+                <span class="placeholder__label">待替换：训练记录截图</span>
+                <span class="placeholder__note">375 × 812</span>
+              </div>
+            </div>
+          </div>
+          <p class="media__cap">「练一组」这一步，记完就是上面这样</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. 差异点一：咕嘎 ============ -->
+  <!--
+    事实依据（lib/core/services/character_registry.dart + character_catalog.dart）：
+    咕嘎当前是 3 档形态，档位由「累计打卡天数」决定（0 / 7 / 21 天），不是减重斤数。
+    代码注释明确写了改口径的原因：「减重受水分/聚餐影响会回弹，用户会因为明明练了却退回上一档而困惑」。
+    立绘取 assets/guga3d/（当前包内实际使用），assets/guga/guga_lv1~4.png 为无引用旧资源。
+  -->
+  <section class="section" aria-labelledby="guga-title">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <h2 id="guga-title">体重会反弹，但档位不会倒退</h2>
+        <p class="section__sub">
+          咕嘎的样子按<strong>累计打卡天数</strong>升级：0 天、7 天、21 天，一共三个样子。
+          中间断了不清零——今天没记，昨天的不算白记。档位只升不降，
+          所以你练过的那部分不会因为一次聚餐就消失。
+        </p>
+      </header>
+
+      <ul class="forms">
+        <li class="form reveal">
+          <div class="form__stage">
+            <img src="assets/guga/guga-fat.png" width="117" height="150" loading="lazy"
+                 alt="咕嘎第一种样子：肥咕嘎">
+          </div>
+          <p class="form__name">肥咕嘎</p>
+          <p class="form__cond">累计打卡 0 天</p>
+        </li>
+        <li class="form reveal">
+          <div class="form__stage">
+            <img src="assets/guga/guga-normal.png" width="93" height="150" loading="lazy"
+                 alt="咕嘎第二种样子：普通咕嘎">
+          </div>
+          <p class="form__name">普通咕嘎</p>
+          <p class="form__cond">累计打卡满 7 天</p>
+        </li>
+        <li class="form reveal">
+          <div class="form__stage">
+            <img src="assets/guga/guga-small.png" width="120" height="150" loading="lazy"
+                 alt="咕嘎第三种样子：小咕嘎">
+          </div>
+          <p class="form__name">小咕嘎</p>
+          <p class="form__cond">累计打卡满 21 天</p>
+        </li>
+      </ul>
+
+      <p class="forms__note reveal">
+        咕嘎会换样子，但它不会评价你。形态只改外观，App 里不会出现「你胖了」这类话。
+        它是减肥嘎三只陪伴角色之一（另外两只叫糯糯和菲比）——App 名字里的「嘎」就是从它来的，不想用它也可以换。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 5. 差异点二：四个问题 ============ -->
+  <section class="section section--alt" id="answers" aria-labelledby="answers-title">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <h2 id="answers-title">四个问题，一屏答完</h2>
+        <p class="section__sub">
+          打开首页不用翻页、不用自己对着图表算。四个数字直接给结论。
+        </p>
+      </header>
+
+      <div class="media media--answers">
+        <div class="qa reveal">
+        <div class="qa__row">
+          <p class="qa__q">我瘦了吗？</p>
+          <p class="qa__a">
+            <span class="qa__val qa__val--down">本周 −1.2 斤</span>
+            <span class="qa__hint">和 7 天前的记录比，不是和昨天比</span>
+          </p>
+        </div>
+        <div class="qa__row">
+          <p class="qa__q">一共瘦了多少？</p>
+          <p class="qa__a">
+            <span class="qa__val qa__val--down">累计 −18 斤</span>
+            <span class="qa__hint">从起始体重算到今天</span>
+          </p>
+        </div>
+        <div class="qa__row">
+          <p class="qa__q">离目标还差多远？</p>
+          <p class="qa__a">
+            <span class="qa__val">还差 24 斤</span>
+            <span class="qa__hint">目标体重可以在「我的 → 目标」里改</span>
+          </p>
+        </div>
+        <div class="qa__row">
+          <p class="qa__q">什么时候能到？</p>
+          <p class="qa__a">
+            <span class="qa__val">预计 48 天后</span>
+            <span class="qa__hint">按当前速度推算，速度变了日期就跟着变</span>
+          </p>
+        </div>
+        </div>
+
+        <div class="media__phone reveal">
+          <div class="phone" role="img" aria-label="趋势页示意：趋势页截图待替换">
+            <div class="phone__screen">
+              <div class="placeholder">
+                <span class="placeholder__label">待替换：趋势页截图</span>
+                <span class="placeholder__note">375 × 812</span>
+              </div>
+            </div>
+          </div>
+          <p class="media__cap">四个数字长在趋势线上，不是凭空算出来的</p>
+        </div>
+      </div>
+
+      <p class="footnote footnote--warn reveal">
+        以上四组数字为示意图，用于说明排版，不是任何真实用户的记录，也不构成效果承诺。
+        预测日期只按你自己的历史速度推算，吃多、停练、水肿都会让它变化。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 6. 信任：不给承诺，只给底线 ============ -->
+  <section class="section" aria-labelledby="trust-title">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <h2 id="trust-title">不给承诺，只给底线</h2>
+        <p class="section__sub">
+          没有任何一个 App 能保证你瘦多少斤。减肥嘎能保证的是下面三件事。
+        </p>
+      </header>
+
+      <ul class="cards cards--3">
+        <li class="card reveal">
+          <h3 class="card__title">你的记录只存在这台手机里</h3>
+          <p class="card__body">
+            体重、训练、饮食都写在本机的 SQLite 数据库里。
+            没有账号，没有注册，没有云端同步（语音播报是唯一会联网的部分，文末有说明）——
+            也就没有「服务器上还留着你一份」这件事。
+          </p>
+        </li>
+        <li class="card reveal">
+          <h3 class="card__title">没有会员，没有卖课，没有广告</h3>
+          <p class="card__body">
+            v2.5.2 的全部记录功能免费开放，没有付费墙，没有内购，没有广告位，
+            也不会在你称完体重之后弹一个训练营。
+          </p>
+        </li>
+        <li class="card reveal">
+          <h3 class="card__title">数据可以带走，也可以一起删掉</h3>
+          <p class="card__body">
+            内置备份导出：数据库和照片打成一个 zip，存在你自己的手机里。
+            想清楚记录，卸载 App 就是彻底删除，没有需要另外申请的注销流程。
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 7. 下载区 + FAQ + 页脚 ============ -->
+  <section class="section" id="download" aria-labelledby="download-title">
+    <div class="wrap download__inner">
+
+      <div class="download__left reveal">
+        <h2 id="download-title">下载安卓版</h2>
+        <p class="section__sub">
+          目前没有上架应用商店，通过 APK 直接安装。安装包约 100 MB。
+        </p>
+
+        <!--
+          下载地址由 assets/config.js 的 APK_URL 注入（见文件末尾）。
+          href 这里保留 ../fittrack-2.5.2.apk 作为无 JS 兜底：
+          本地双击 index.html 即可真下载仓库根目录的 2.5.2 安装包。
+          ⚠️ 不要指向 app-release.apk —— 那是 1.0.0 旧包。
+          上线部署时把 APK 放到站点同目录，或把 APK_URL 改成对象存储直链。
+        -->
+        <a class="btn btn--primary btn--lg" id="apk-download"
+           href="../fittrack-2.5.2.apk" download="fittrack-2.5.2.apk">
+          下载 APK（约 100 MB）
+        </a>
+        <p class="hero__meta">安卓通用安装包 · v2.5.2+2028 · 支持 Android 7.0 及以上（arm64 / armv7）· 免费</p>
+
+        <ol class="install">
+          <li><span class="install__n">1</span>点上面的按钮下载 APK 文件</li>
+          <li><span class="install__n">2</span>打开时如果提示「未知来源」，在系统设置里允许本次安装</li>
+          <li><span class="install__n">3</span>装好直接打开就能用，不用注册，不用登录</li>
+        </ol>
+      </div>
+
+      <div class="download__right reveal">
+        <div class="qr">
+          <div class="qr__box" role="img" aria-label="下载二维码占位，尚未生成">
+            <span class="qr__text">二维码待生成</span>
+          </div>
+          <p class="qr__hint">手机扫码安装（占位，待生成后替换）</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="faq-title">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <h2 id="faq-title">常见问题</h2>
+      </header>
+
+      <div class="faq reveal">
+        <details class="faq__item">
+          <summary class="faq__q">数据会丢吗？</summary>
+          <div class="faq__a">
+            <p>
+              数据存在本机，没有云端备份。换手机、刷机、卸载 App 之前，
+              请到「我的 → 数据管理」导出一次备份，把 zip 存到你能找到的地方。
+            </p>
+            <p>
+              这也是本地存储的代价：手机丢了，记录就一起没了。我们选择这个代价，
+              是为了不让你的体重数据离开这台设备。
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item">
+          <summary class="faq__q">要不要付费？</summary>
+          <div class="faq__a">
+            <p>
+              不需要。当前版本 v2.5.2 全部记录功能免费，没有内购、没有会员、没有广告。
+              后续版本是否引入收费功能尚未确定。
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item">
+          <summary class="faq__q">支持 iPhone 吗？</summary>
+          <div class="faq__a">
+            <p>
+              目前不支持。减肥嘎只有安卓版，通过 APK 直装，iOS 版本暂时没有计划。
+              如果你用的是 iPhone，现在装不了，也不用等——先去用别的工具，别因为这件事把减脂停下来。
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <!--
+        联网口径（依据代码，勿简化）：
+        · 记录 / 体重 / 训练数据 → 本机 SQLite，不联网（drift + sqlite3_flutter_libs）
+        · 语音教练 → 默认 VoiceSource.edge（cloud_voice_config.dart）；
+          Edge TTS「免费、无需 Key」但合成走 api.msedgeservices.com（edge_tts_service.dart:25）；
+          语音默认开启（workout_session_notifier.dart 的 _coachEnabled = true），
+          所以**没填任何 Key 的新用户，一开训练就会联网合成**；
+          网络失败自动回落系统 TTS（同文件 catch 分支）。
+        · AI 对话 → 需要用户在设置里自填 API Key（ai_service.dart resolveKey），不填不发请求。
+      -->
+      <p class="footnote reveal">
+        另外说清楚：记录、统计、图表全部在本机完成，不需要联网。
+        语音教练默认使用微软 Edge 的免费云端音色，
+        开启语音时会把要朗读的文字发给微软合成语音（不需要你填任何 Key）。
+        AI 对话功能需要你在设置里自己填 API Key 才会启用，不填就不会有任何对话请求。
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <p class="wordmark wordmark--footer">
+        <span class="wordmark__dot" aria-hidden="true"></span>
+        减肥嘎
+      </p>
+      <p class="site-footer__tagline">训练是手段，减脂成果才是目的。</p>
+    </div>
+
+    <nav class="site-footer__nav" aria-label="页脚链接">
+      <a href="https://github.com/lzh329/Lzh" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+      <a href="#download">下载 APK</a>
+      <a href="#top">回到顶部</a>
+    </nav>
+
+    <p class="site-footer__legal">
+      版本 v2.5.2+2028 · © 2026 减肥嘎 · 本站不收集任何访问数据
+    </p>
+  </div>
+</footer>
+
+<script src="assets/config.js" defer></script>
+<script src="assets/main.js" defer></script>
+</body>
+</html>

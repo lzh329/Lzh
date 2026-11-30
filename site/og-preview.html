@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>减肥嘎 · 社交分享卡（1200×630）</title>
+<!--
+  这不是给用户看的页面，是「导出 og:image 的模板」。
+  用法：用无头浏览器按 1200×630 截图导出成 assets/og.png，例如
+    chrome --headless=new --hide-scrollbars --window-size=1200,630 \
+      --screenshot=site/assets/og.png site/og-preview.html
+  导出的 PNG 就是微信 / 飞书 / Twitter 分享卡。改文案后重新导一次即可。
+-->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+
+  html,
+  body {
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+  }
+
+  body {
+    background: #F7F4F0;
+    color: #1B1613;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+      "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 64px 72px;
+  }
+
+  /* 左上角橙色光晕，和落地页首屏呼应 */
+  .glow {
+    position: absolute;
+    top: -240px;
+    right: -120px;
+    width: 620px;
+    height: 620px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(255, 138, 0, 0.16) 0%,
+      rgba(255, 138, 0, 0) 68%
+    );
+  }
+
+  .left {
+    position: relative;
+    width: 720px;
+    z-index: 1;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    margin-bottom: 28px;
+  }
+
+  .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #FF8A00;
+    box-shadow: 0 0 0 6px rgba(255, 138, 0, 0.16);
+  }
+
+  h1 {
+    font-size: 72px;
+    line-height: 1.16;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .sub {
+    margin-top: 24px;
+    font-size: 24px;
+    line-height: 1.6;
+    color: #6B6158;
+    max-width: 620px;
+  }
+
+  .rule {
+    width: 96px;
+    height: 6px;
+    border-radius: 3px;
+    background: #FF8A00;
+    margin-top: 32px;
+  }
+
+  .meta {
+    margin-top: 22px;
+    font-size: 18px;
+    color: #6B6158;
+  }
+
+  .right {
+    position: relative;
+    margin-left: auto;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: #F1ECE6;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  /* 按高度取尺寸：立绘是竖构图，按宽度取会把头顶/脚裁掉 */
+  .right img {
+    height: 88%;
+    width: auto;
+    filter: drop-shadow(0 14px 24px rgba(27, 22, 19, 0.16));
+  }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+
+  <div class="left">
+    <p class="brand">
+      <span class="dot"></span>减肥嘎
+    </p>
+    <h1>每天 30 秒，<br>看清自己瘦了没有</h1>
+    <p class="sub">安卓减脂训练记录工具：一屏答完四个问题。</p>
+    <div class="rule"></div>
+    <p class="meta">v2.5.2 · 免费 · 无需注册</p>
+  </div>
+
+  <div class="right">
+    <img src="assets/guga/guga-normal.png" alt="咕嘎">
+  </div>
+</body>
+</html>
