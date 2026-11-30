@@ -38,3 +38,10 @@ generated-images/
 
 # 本地侦察临时目录（不入库）
 .probe/
+
+# 本地工具链：ffmpeg 等二进制（约 85 MB，不入库）
+.tools/
+
+# 根目录调试截图（注意：site/ 下的 png 是站点资产，用 / 前缀只匹配根目录）
+/.shot-*.png
+/qa-*.png
