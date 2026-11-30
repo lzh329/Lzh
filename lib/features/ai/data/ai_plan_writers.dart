@@ -60,6 +60,9 @@ class AiPlanWriters extends AiToolHandler {
           label: '新建训练计划',
           detail: '「${cmd.name}」· ${cmd.detailWith(missingCount: missing.length)}',
           needsConfirm: true,
+          rows: cmd.previewRows(),
+          confirmLabel: '就这样，建吧',
+          cancelLabel: '重新排',
         );
 
       case AiToolSpecs.updatePlan:
@@ -75,6 +78,9 @@ class AiPlanWriters extends AiToolHandler {
           label: '修改训练计划',
           detail: '「${plan.name}」· $namePart${cmd.detailWith(missingCount: missing.length)}',
           needsConfirm: true,
+          rows: cmd.previewRows(),
+          confirmLabel: '就这样改',
+          cancelLabel: '再改改',
         );
 
       case AiToolSpecs.deletePlan:
@@ -99,6 +105,8 @@ class AiPlanWriters extends AiToolHandler {
           label: '设为当前计划',
           detail: '「${plan.name}」· 首页和训练页都按它排',
           needsConfirm: true,
+          confirmLabel: '就练这个',
+          cancelLabel: '算了',
         );
 
       default:

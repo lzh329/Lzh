@@ -27,6 +27,20 @@ class AiToolCall {
   }
 }
 
+/// 确认卡上的一行预览
+///
+/// 计划 / 模板这类「多天多动作」的操作，一句话说不清用户到底答应了什么，
+/// 所以在 detail 之外再给一份分行清单：左边哪天、右边练什么。
+class AiPreviewRow {
+  /// 左侧标签，如「周一」
+  final String label;
+
+  /// 右侧内容，如「卧推 4×10 · 上斜卧推 3×12」
+  final String text;
+
+  const AiPreviewRow(this.label, this.text);
+}
+
 /// 工具调用的执行预览（用于确认卡片）
 class AiToolPreview {
   final AiToolCall call;
@@ -37,12 +51,22 @@ class AiToolPreview {
   /// 危险操作（删除类）：确认卡用警示色，按钮文案为「确认删除」
   final bool isDestructive;
 
+  /// 分行预览（空 = 只有一句话，与旧行为一致）
+  final List<AiPreviewRow> rows;
+
+  /// 覆盖确认 / 取消按钮文案；null 走默认（「确认记录」「取消」）
+  final String? confirmLabel;
+  final String? cancelLabel;
+
   const AiToolPreview({
     required this.call,
     required this.label,
     required this.detail,
     required this.needsConfirm,
     this.isDestructive = false,
+    this.rows = const [],
+    this.confirmLabel,
+    this.cancelLabel,
   });
 }
 

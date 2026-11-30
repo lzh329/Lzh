@@ -1,4 +1,4 @@
-import 'package:fittrack/features/ai/domain/ai_tool_inputs.dart';
+import 'package:fittrack/features/ai/domain/ai_tool.dart';
 
 /// 训练计划专用入参实体
 ///
@@ -31,6 +31,13 @@ class AiPlanItemInput {
   String get targetLabel {
     if (base.durationSec != null) return '${base.sets} 组 × ${base.durationSec}秒';
     if (base.reps != null) return '${base.sets} 组 × ${base.reps}';
+    return '${base.sets} 组';
+  }
+
+  /// 紧凑写法（`4×10` / `3×45s`），确认卡一行要放好几个动作，长的塞不下
+  String get compactLabel {
+    if (base.durationSec != null) return '${base.sets}×${base.durationSec}s';
+    if (base.reps != null) return '${base.sets}×${base.reps}';
     return '${base.sets} 组';
   }
 }
@@ -104,5 +111,23 @@ class AiPlanCommand {
       }
     }
     return out;
+  }
+
+  /// 确认卡的分行预览：一天一行，右边是这天的动作（最多列 3 个）
+  ///
+  /// 一句话的 [detailWith] 说得出"哪天几个动作"，说不出"练什么"；
+  /// 用户点「就这样，建吧」之前，得能一眼看到排期到底长什么样。
+  List<AiPreviewRow> previewRows() => [
+        for (final day in days) AiPreviewRow(day.weekdayLabel, _dayText(day)),
+        for (final w in clearDays)
+          AiPreviewRow(AiPlanDayInput.labels[w], '休息'),
+      ];
+
+  static String _dayText(AiPlanDayInput day) {
+    final items = [
+      for (final i in day.items) '${i.name} ${i.compactLabel}',
+    ];
+    if (items.length <= 3) return items.join(' · ');
+    return '${items.take(3).join(' · ')} 等 ${items.length} 个';
   }
 }

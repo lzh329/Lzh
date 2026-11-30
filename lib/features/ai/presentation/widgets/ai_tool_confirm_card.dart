@@ -86,6 +86,10 @@ class AiToolConfirmCard extends StatelessWidget {
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                   color: AppColors.textPrimary)),
+          if (preview.rows.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            for (final row in preview.rows) _PreviewRowLine(row: row),
+          ],
           if (destructive) ...[
             const SizedBox(height: 4),
             const Text('删除后无法恢复',
@@ -95,7 +99,10 @@ class AiToolConfirmCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              TextButton(onPressed: onCancel, child: const Text('取消')),
+              TextButton(
+                onPressed: onCancel,
+                child: Text(preview.cancelLabel ?? '取消'),
+              ),
               const SizedBox(width: 6),
               FilledButton(
                 // 毁灭性工具（wipe_all_data / delete_records）确认按钮必须先弹
@@ -109,11 +116,56 @@ class AiToolConfirmCard extends StatelessWidget {
                         foregroundColor: Colors.white,
                       )
                     : null,
-                child: Text(preview.call.name == AiToolSpecs.wipeAllData
-                    ? '继续'
-                    : (destructive ? '确认删除' : '确认记录')),
+                child: Text(preview.confirmLabel ??
+                    (preview.call.name == AiToolSpecs.wipeAllData
+                        ? '继续'
+                        : (destructive ? '确认删除' : '确认记录'))),
               ),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 一行排期预览：左边「周一」，右边「卧推 4×10 · 上斜卧推 3×12」
+///
+/// 长内容最多两行就截断 —— 确认卡不是详情页，用户要看全可以进计划页。
+class _PreviewRowLine extends StatelessWidget {
+  final AiPreviewRow row;
+
+  const _PreviewRowLine({required this.row});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 38,
+            child: Text(
+              row.label,
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ),
+          Expanded(
+            child: Text(
+              row.text,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 13,
+                height: 1.35,
+                color: AppColors.textPrimary,
+              ),
+            ),
           ),
         ],
       ),

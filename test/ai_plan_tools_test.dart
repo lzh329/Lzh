@@ -416,5 +416,72 @@ void main() {
       expect(del.needsConfirm, isTrue);
       expect(del.detail, contains('一周三练'));
     });
+
+    test('preview 分行列出排期：一天一行，动作带组次', () async {
+      final preview = await executor.preview(AiToolCall(
+        id: 'p',
+        name: AiMergedTools.plan,
+        argumentsJson: jsonEncode({
+          'action': 'create',
+          'name': '一周三练',
+          'days': [
+            {
+              'day_of_week': 1,
+              'items': [
+                {'exercise_name': '杠铃卧推', 'sets': 4, 'reps': 8},
+                {'exercise_name': '深蹲'},
+              ],
+            },
+            {
+              // 5 个动作：超过 3 个要走"等 N 个"的收口
+              'day_of_week': 3,
+              'items': [
+                for (var i = 0; i < 5; i++) {'exercise_name': '深蹲', 'sets': 3},
+              ],
+            },
+          ],
+        }),
+      ));
+
+      expect(preview.rows.map((r) => r.label), ['周一', '周三']);
+      expect(preview.rows.first.text, '杠铃卧推 4×8 · 深蹲 3×10');
+      expect(preview.rows.last.text, endsWith('等 5 个'),
+          reason: '一行塞不下 5 个动作，要收口而不是无限换行');
+      expect(preview.confirmLabel, '就这样，建吧');
+      expect(preview.cancelLabel, '重新排');
+    });
+
+    test('update 的 preview 把 clear_days 写成「休息」行', () async {
+      final created = jsonDecode(await exec('create', {
+        'name': '一周三练',
+        'days': [
+          {
+            'day_of_week': 1,
+            'items': [
+              {'exercise_name': '深蹲'},
+            ],
+          },
+        ],
+      }));
+      final preview = await executor.preview(AiToolCall(
+        id: 'p',
+        name: AiMergedTools.plan,
+        argumentsJson: jsonEncode({
+          'action': 'update',
+          'id': created['plan_id'],
+          'clear_days': [1],
+          'days': [
+            {
+              'day_of_week': 5,
+              'items': [
+                {'exercise_name': '深蹲'},
+              ],
+            },
+          ],
+        }),
+      ));
+      expect(preview.rows.map((r) => '${r.label}:${r.text}'),
+          ['周五:深蹲 3×10', '周一:休息']);
+    });
   });
 }
