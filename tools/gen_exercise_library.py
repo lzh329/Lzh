@@ -229,8 +229,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--catalog')
     ap.add_argument('--fetch', action='store_true')
-    ap.add_argument('--out',
-                    default='lib/core/database/exercise_library_data.dart')
+    ap.add_argument('--out', default='assets/exercise_library.tsv')
     args = ap.parse_args()
 
     if args.fetch:
@@ -260,21 +259,9 @@ def main():
                      MUSCLE.get((e.get('bodyParts') or [''])[0], '全身')))
 
     tsv = '\n'.join('\t'.join(r) for r in rows)
-    header = '''/// ExerciseDB 全量动作库（随包发布，v31 起导入）
-///
-/// 由 `tools/gen_exercise_library.py` 生成，**不要手改**：
-/// 每行 `中文名\\t英文名\\texerciseId\\t分类\\t肌群`。
-///
-/// 中文名规则：所有词都认识才翻成中文，只要有一个词不认识就保留英文原名。
-/// 硬逐词翻出来会出现「辅助悬垂带甩腿提膝」这种读不懂的名字，
-/// 不如留英文 —— 至少搜 squat 能搜到。
-const String kCatalogLibraryRaw = \'\'\'
-'''
-    footer = "\n''';\n"
+    # 纯 TSV，不带注释：解析器按 tab 切列，注释行会变成脏数据
     with open(args.out, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(header + tsv + footer)
-        # 解析器追加在文件末尾（保持数据与代码同文件，导入处只依赖一个文件）
-        f.write(open('tools/_library_parser.dart.txt', encoding='utf-8').read())
+        f.write(tsv + '\n')
 
     print('导入 %d 条：中文 %d / 英文 %d'
           % (len(rows), stats['zh'], stats['en']), file=sys.stderr)

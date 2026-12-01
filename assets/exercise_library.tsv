@@ -1,12 +1,3 @@
-/// ExerciseDB 全量动作库（随包发布，v31 起导入）
-///
-/// 由 `tools/gen_exercise_library.py` 生成，**不要手改**：
-/// 每行 `中文名\t英文名\texerciseId\t分类\t肌群`。
-///
-/// 中文名规则：所有词都认识才翻成中文，只要有一个词不认识就保留英文原名。
-/// 硬逐词翻出来会出现「辅助悬垂带甩腿提膝」这种读不懂的名字，
-/// 不如留英文 —— 至少搜 squat 能搜到。
-const String kCatalogLibraryRaw = '''
 3/4 sit-up	3/4 sit-up	2gPfomN	strength	核心
 45° side bend	45° side bend	Hy9D21L	strength	核心
 all fours squad stretch	all fours squad stretch	LzX8YEz	stretch	腿部
@@ -1262,55 +1253,3 @@ wind sprints	wind sprints	Qoujh3Q	strength	核心
 world greatest stretch	world greatest stretch	DFGXwZr	stretch	腿部
 wrist circles	wrist circles	2zNKRUB	strength	前臂
 wrist rollerer	wrist rollerer	bd5b860	strength	前臂
-''';
-
-/// 一行：中文名 / 英文名 / 目录 id / 分类 / 肌群
-class CatalogExerciseRow {
-  final String name;
-  final String nameEn;
-  final String catalogId;
-  final String category;
-  final String muscleGroup;
-
-  const CatalogExerciseRow(
-    this.name,
-    this.nameEn,
-    this.catalogId,
-    this.category,
-    this.muscleGroup,
-  );
-}
-
-List<CatalogExerciseRow>? _parsed;
-
-/// 解析一次，之后走内存（1462 行、约 100 KB，解析是一次性的）
-List<CatalogExerciseRow> catalogLibraryRows() {
-  final cached = _parsed;
-  if (cached != null) return cached;
-
-  final rows = <CatalogExerciseRow>[];
-  for (final line in kCatalogLibraryRaw.split('\n')) {
-    if (line.isEmpty) continue;
-    final parts = line.split('\t');
-    if (parts.length < 5) continue;
-    rows.add(CatalogExerciseRow(
-      parts[0],
-      parts[1],
-      parts[2],
-      parts[3],
-      parts[4],
-    ));
-  }
-  return _parsed = rows;
-}
-
-/// 名字 → 目录 id：导入的动作一眼就能找到示范，不用再拆词匹配
-Map<String, String>? _byName;
-
-Map<String, String> catalogLibraryIdByName() {
-  final cached = _byName;
-  if (cached != null) return cached;
-  return _byName = {
-    for (final r in catalogLibraryRows()) r.name: r.catalogId,
-  };
-}

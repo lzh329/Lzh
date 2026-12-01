@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-import 'package:fittrack/core/database/exercise_library_data.dart';
+import 'package:fittrack/core/database/exercise_library.dart';
 import 'package:fittrack/features/exercise/data/exercise_catalog.dart';
 
 /// 把一个动作名（大概率是中文）解析成 ExerciseDB 的 exerciseId
@@ -61,7 +61,7 @@ class ExerciseDemoResolver {
     if (_memo.containsKey(key)) return _memo[key];
 
     // 从目录导入进动作库的那 1255 条：名字就是导入时记下的，直接命中
-    final imported = catalogLibraryIdByName()[key];
+    final imported = (await catalogLibraryIdByName())[key];
     if (imported != null) return _memo[key] = imported;
 
     // 自动匹配**不落盘**：纯本地算，1500 条扫一遍是微秒级；

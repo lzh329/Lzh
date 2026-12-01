@@ -1,3 +1,8 @@
+// 这组用例要反复建库 / 恢复 / 比对文件哈希，比普通单测重得多，
+// 跑全套时和其它文件并发，默认 30s 会不够
+@Timeout(Duration(seconds: 120))
+library;
+
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';

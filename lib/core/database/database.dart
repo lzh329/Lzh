@@ -5,7 +5,7 @@ import 'package:path/path.dart' as p;
 import 'dart:io';
 
 import 'migration_failure_marker.dart';
-import 'exercise_library_data.dart';
+import 'exercise_library.dart';
 import 'migration_helpers.dart';
 
 part 'database.g.dart';
@@ -462,6 +462,13 @@ class CoachMemories extends Table {
 /// 硬编码两份版本号迟早会漂，而漂了的后果是把健康库误判成失败库。
 const int kSchemaVersion = 32;
 
+/// 是否在建库/迁移时导入全量动作目录（1254 条）
+///
+/// 生产恒为 true；测试里默认关掉 —— 每个用例建库都灌 1200 多条，
+/// 整个测试套会从 1 分钟涨到 4 分钟，还会把恢复类用例拖到超时。
+/// 需要验证目录本身的用例（动作数、名字）自己打开这个开关。
+bool importCatalogLibraryOnOpen = true;
+
 /// v21 新增的 9 条索引（迁移侧定义）。
 ///
 /// ⚠️ 索引必须**两处定义**，只写一处不会有任何测试变红，属于"上线三个月后
@@ -567,7 +574,7 @@ class AppDatabase extends _$AppDatabase {
         onCreate: (m) async {
           await m.createAll();
           await _seedExercises(this);
-          await _importCatalogLibrary(this);
+          if (importCatalogLibraryOnOpen) await _importCatalogLibrary(this);
           await _seedFoodLibrary(this);
           await seedBuiltInTemplates(this);
         },
@@ -861,7 +868,7 @@ class AppDatabase extends _$AppDatabase {
             // 重建而不是改行：目录行不带 catalogId，改完名字就找不回原条目了。
             // 只删"没被人引用"的行 —— 万一用户已经把这些动作排进计划 / 练过，
             // 保留原行（名字维持旧的），宁可留个重名也不让历史挂空。
-            if (from < 32) {
+            if (from < 32 && importCatalogLibraryOnOpen) {
               if (await _tableExists(this, 'exercises') &&
                   await _tableExists(this, 'workout_sets') &&
                   await _tableExists(this, 'plan_days') &&
@@ -887,7 +894,7 @@ class AppDatabase extends _$AppDatabase {
             //
             // 只插不改：老动作 id 被计划/记录引用，改名删行会让历史挂空。
             // 用批量插入，逐条 await 在低端机上要好几秒（白屏在启动期）。
-            if (from < 31) {
+            if (from < 31 && importCatalogLibraryOnOpen) {
               if (await _tableExists(this, 'exercises')) {
                 step = 'importCatalog:v31';
                 await _importCatalogLibrary(this);
@@ -1038,7 +1045,7 @@ Future<void> _seedExercises(AppDatabase db) async {
 /// 内置那 43 条人工整理过（有中文要点、分类更细），所以已经在库里的名字跳过；
 /// 目录里跟内置重复的动作在建表时就已经被剔除（见生成脚本），不会出现两个"深蹲"。
 Future<void> _importCatalogLibrary(AppDatabase db) async {
-  final rows = catalogLibraryRows();
+  final rows = await loadCatalogLibrary();
   if (rows.isEmpty) return;
 
   final existing = (await db.customSelect('SELECT name FROM exercises').get())

@@ -19,12 +19,17 @@ import 'package:fittrack/core/services/restore_service.dart';
 /// 3. 降级态用一个 8KB 垃圾文件冒充当前库，确认"坏库原样留档"；
 /// 4. 源码守门本身要能拦住回退（改内存副本让它红一次）。
 void main() {
+  // 目录动作从 assets 读，需要 Flutter 绑定
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   late Directory root;
   late Directory docs;
   late Directory photos;
   late Directory backups;
 
   setUp(() async {
+    // 这条用例要验"内置字典 + 目录动作都在"，把全局关掉的开关打回来
+    importCatalogLibraryOnOpen = true;
     root = await Directory.systemTemp.createTemp('fittrack_round2');
     docs = Directory(p.join(root.path, 'docs'));
     photos = Directory(p.join(docs.path, 'photos'));
