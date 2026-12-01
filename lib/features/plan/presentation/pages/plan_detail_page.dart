@@ -6,18 +6,70 @@ import 'package:fittrack/core/theme/app_theme.dart';
 import 'package:fittrack/features/exercise/domain/entities/exercise.dart';
 import 'package:fittrack/features/plan/domain/entities/plan_entity.dart';
 import 'package:fittrack/features/plan/domain/entities/plan_day_entity.dart';
+import 'package:fittrack/features/plan/presentation/plan_providers.dart';
 
 import 'package:fittrack/core/theme/app_colors.dart';
 
 const _green = AppColors.primary;
 
-class PlanDetailPage extends ConsumerWidget {
+class PlanDetailPage extends ConsumerStatefulWidget {
   final int planId;
   const PlanDetailPage({super.key, required this.planId});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final repo = ref.watch(planRepoProvider);
+  ConsumerState<PlanDetailPage> createState() => _PlanDetailPageState();
+}
+
+class _PlanDetailPageState extends ConsumerState<PlanDetailPage> {
+  late Future<PlanEntity?> _future;
+
+  @override
+  void initState() {
+    super.initState();
+    _future = ref.read(planRepoProvider).getById(widget.planId);
+  }
+
+  /// 编辑回来后重拉：FutureBuilder 不会自己重新求值
+  void _reload() {
+    setState(() {
+      _future = ref.read(planRepoProvider).getById(widget.planId);
+    });
+  }
+
+  Future<void> _delete(PlanEntity plan) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('删除计划'),
+        content: Text('确定要删除「${plan.name}」吗？删了就找不回来了。'),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('再想想')),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.danger,
+              foregroundColor: AppColors.surface,
+            ),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('删除'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+
+    await ref.read(planRepoProvider).delete(plan.id);
+    ref.invalidate(planListProvider);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text('已删除「${plan.name}」')));
+    context.pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     return Scaffold(
@@ -30,14 +82,14 @@ class PlanDetailPage extends ConsumerWidget {
             onPressed: () => context.push('/ai/coach'),
           ),
           TextButton.icon(
-            onPressed: () => context.push('/plan/$planId/execute'),
+            onPressed: () => context.push('/plan/${widget.planId}/execute'),
             icon: const Icon(Icons.play_arrow, size: 18),
             label: const Text('开始'),
           ),
         ],
       ),
       body: FutureBuilder<PlanEntity?>(
-        future: repo.getById(planId),
+        future: _future,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
@@ -105,6 +157,45 @@ class PlanDetailPage extends ConsumerWidget {
                         style: theme.textTheme.bodySmall?.copyWith(
                             color: AppColors.textTertiary, fontSize: 10),
                       ),
+                      const SizedBox(height: 12),
+                      // 手动改：改名字、加/减动作、调组次都在这；不想自己动就去
+                      // 右上角的「让嘎教练改」
+                      Row(
+                        children: [
+                          OutlinedButton.icon(
+                            onPressed: () async {
+                              final changed = await context.push<bool>(
+                                '/plan/edit',
+                                extra: plan,
+                              );
+                              if (changed == true) _reload();
+                            },
+                            icon: const Icon(Icons.edit_outlined, size: 16),
+                            label: const Text('编辑计划'),
+                            style: OutlinedButton.styleFrom(
+                              minimumSize: const Size(0, 34),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 12),
+                              textStyle: const TextStyle(fontSize: 12.5),
+                              foregroundColor: AppColors.primaryText,
+                              side: const BorderSide(
+                                  color: AppColors.borderStrong),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          TextButton(
+                            onPressed: () => _delete(plan),
+                            style: TextButton.styleFrom(
+                              minimumSize: const Size(0, 34),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 10),
+                              textStyle: const TextStyle(fontSize: 12.5),
+                              foregroundColor: AppColors.danger,
+                            ),
+                            child: const Text('删除'),
+                          ),
+                        ],
+                      ),
                     ],
                   ),
                 ),
@@ -159,8 +250,9 @@ class PlanDetailPage extends ConsumerWidget {
                               ),
                             const Spacer(),
                             TextButton.icon(
-                              onPressed: () => context
-                                  .push('/plan/$planId/execute', extra: day),
+                              onPressed: () => context.push(
+                                  '/plan/${widget.planId}/execute',
+                                  extra: day),
                               icon: const Icon(Icons.play_arrow, size: 16),
                               label: const Text('开始',
                                   style: TextStyle(fontSize: 12)),

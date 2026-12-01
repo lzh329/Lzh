@@ -217,6 +217,13 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
                           : PopupMenuButton<String>(
                               onSelected: (action) async {
                                 if (action == 'edit') {
+                                  // 手动改：改名 / 加减动作 / 调组次
+                                  final changed = await context.push<bool>(
+                                    '/plan/edit',
+                                    extra: plan,
+                                  );
+                                  if (changed == true) _refresh();
+                                } else if (action == 'coach') {
                                   await context.push('/ai/coach');
                                   _refresh();
                                 } else if (action == 'start') {
@@ -235,7 +242,9 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
                                 const PopupMenuItem(
                                     value: 'start', child: Text('开始训练')),
                                 const PopupMenuItem(
-                                    value: 'edit', child: Text('让教练改')),
+                                    value: 'edit', child: Text('编辑计划')),
+                                const PopupMenuItem(
+                                    value: 'coach', child: Text('让教练改')),
                                 const PopupMenuItem(
                                   value: 'toggle',
                                   child: Text('启用/停用'),

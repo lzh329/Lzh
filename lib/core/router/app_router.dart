@@ -14,6 +14,7 @@ import 'package:fittrack/features/settings/presentation/pages/character_page.dar
 import 'package:fittrack/features/settings/presentation/pages/settings_page.dart';
 import 'package:fittrack/features/exercise/presentation/pages/exercise_manage_page.dart';
 import 'package:fittrack/features/workout/presentation/pages/workout_stats_page.dart';
+import 'package:fittrack/features/plan/presentation/pages/plan_edit_page.dart';
 import 'package:fittrack/features/plan/presentation/pages/plan_list_page.dart';
 import 'package:fittrack/features/plan/presentation/pages/plan_detail_page.dart';
 
@@ -175,6 +176,12 @@ final appRouter = GoRouter(
         }
         return _subPageTransition(WorkoutDetailPage(workoutId: id), state);
       },
+    ),
+    // 必须排在 /plan/:id 前面，否则 "edit" 会被当成 id
+    GoRoute(
+      path: '/plan/edit',
+      pageBuilder: (context, state) =>
+          _subPageTransition(const PlanEditPage(), state),
     ),
     GoRoute(
       path: '/plan/:id',
