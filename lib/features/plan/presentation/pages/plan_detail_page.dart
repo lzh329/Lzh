@@ -151,6 +151,24 @@ class _PlanDetailPageState extends ConsumerState<PlanDetailPage> {
                               color: AppColors.textSecondary, height: 1.5),
                         ),
                       ],
+                      if (plan.isTimed) ...[
+                        const SizedBox(height: 6),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: _green.withAlpha(28),
+                            borderRadius: BorderRadius.circular(99),
+                          ),
+                          child: Text(
+                            '跟练 · 约 ${plan.estimatedMinutes} 分钟 · 自动连播',
+                            style: const TextStyle(
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.primaryText),
+                          ),
+                        ),
+                      ],
                       const SizedBox(height: 8),
                       Text(
                         '共 ${plan.days.length} 个动作',

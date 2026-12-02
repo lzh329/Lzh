@@ -23,12 +23,14 @@ class _MutablePlanRepo implements PlanRepository {
       rows.where((p) => p.id == id).firstOrNull;
 
   @override
-  Future<PlanEntity> create(String name, {String? note}) {
+  Future<PlanEntity> create(String name,
+      {String? note, String mode = 'sets'}) {
     throw UnimplementedError('副作用测试不该走到写路径');
   }
 
   @override
-  Future<void> updateName(int id, String name, {String? note}) {
+  Future<void> updateName(int id, String name,
+      {String? note, String? mode}) {
     throw UnimplementedError('副作用测试不该走到写路径');
   }
 

@@ -138,7 +138,23 @@ abstract final class AiPlanArgs {
       note: optionalNote(args),
       days: planDays(args, requireDays: true),
       createMissingExercises: createMissingExercises(args),
+      mode: planMode(args),
     );
+  }
+
+  /// 练法：sets（默认）/ timed
+  ///
+  /// 模型可能给中文（"跟练"/"组次"），也可能干脆不给 —— 缺省一律按组次，
+  /// 因为老计划和绝大多数训练都是按组次记的。
+  static String planMode(Map<String, dynamic> args) {
+    final raw = args['mode'];
+    if (raw is! String) return 'sets';
+    final v = raw.trim().toLowerCase();
+    if (v.isEmpty) return 'sets';
+    if (v == 'timed' || v == '跟练' || v == '计时' || v == 'time') {
+      return 'timed';
+    }
+    return 'sets';
   }
 
   /// update_plan 的完整入参
@@ -165,6 +181,7 @@ abstract final class AiPlanArgs {
       days: days,
       clearDays: clear,
       createMissingExercises: createMissingExercises(args),
+      mode: planMode(args),
     );
   }
 }

@@ -341,6 +341,10 @@ class _TodayPlanCardState extends State<TodayPlanCard> {
   String _summaryText() {
     final n = widget.todayItems.length;
     if (n == 0) return '';
+    // 跟练计划没有"组"这个概念，显示总组数只会让人困惑
+    if (widget.plan?.isTimed ?? false) {
+      return '$n 个动作 · 约 $_estimateMinutes 分钟 · 连播';
+    }
     return '$n 个动作 · $_totalSets 组 · 约 $_estimateMinutes 分钟';
   }
 

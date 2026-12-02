@@ -242,6 +242,13 @@ const List<Map<String, dynamic>> mergedWriteDefs = [
           },
           'name': {'type': 'string', 'description': '计划名（create 必填，30 字以内）'},
           'note': {'type': 'string', 'description': '计划说明（可选）'},
+          'mode': {
+            'type': 'string',
+            'enum': ['sets', 'timed'],
+            'description': '练法。sets=按组数次数记（默认，适合撸铁）；'
+                'timed=跟练模式，每个动作只给秒数、练完自动进下一个，'
+                '适合新手/居家/没空记组数。用户说"按时间练""计时""跟着做"时用 timed',
+          },
           'days': {
             'type': 'array',
             'description': '周排期。create 传全部训练日；update 只传要改的那几天'

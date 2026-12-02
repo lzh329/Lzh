@@ -41,6 +41,10 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
   };
 
   int _selectedDay = DateTime.now().weekday % 7;
+
+  /// 练法：sets（组次）/ timed（跟练，按秒连播）
+  String _mode = PlanRepositoryDefaults.mode;
+  bool get _timed => _mode == PlanRepositoryDefaults.timed;
   bool _isEditing = false;
   int? _editingPlanId;
   final Map<int, String> _exerciseNameCache = {};
@@ -53,6 +57,7 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
     if (args is PlanEntity && !_isEditing) {
       _isEditing = true;
       _editingPlanId = args.id;
+      _mode = args.mode;
       _nameCtrl.text = args.name;
       _noteCtrl.text = args.note ?? '';
       for (final day in args.days) {
@@ -128,6 +133,69 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
                   isDense: true,
                   border: OutlineInputBorder(),
                 ),
+              ),
+              const SizedBox(height: 14),
+              // 练法：决定了"每个动作记什么"和"训练页怎么推进"
+              Row(
+                children: [
+                  const Text('练法', style: TextStyle(fontSize: 12.5)),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: SegmentedButton<String>(
+                      segments: const [
+                        ButtonSegment(
+                          value: 'sets',
+                          label: Text('组次', style: TextStyle(fontSize: 12)),
+                        ),
+                        ButtonSegment(
+                          value: 'timed',
+                          label: Text('跟练', style: TextStyle(fontSize: 12)),
+                        ),
+                      ],
+                      selected: {_mode},
+                      showSelectedIcon: false,
+                      style: ButtonStyle(
+                        visualDensity: VisualDensity.compact,
+                        textStyle: WidgetStateProperty.all(
+                            const TextStyle(fontSize: 12)),
+                      ),
+                      onSelectionChanged: (v) => setState(() {
+                        _mode = v.first;
+                        // 切换练法时把已排的动作换算过来：跟练只保留时长，
+                        // 组次反过来给一个默认 3×12，避免出现"0 组 0 秒"
+                        for (final list in _schedule.values) {
+                          for (var i = 0; i < list.length; i++) {
+                            final de = list[i];
+                            list[i] = _timed
+                                ? _DayExercise(
+                                    exerciseId: de.exerciseId,
+                                    targetSets: 1,
+                                    targetDurationSec:
+                                        de.targetDurationSec ?? 40,
+                                    restSec: 0,
+                                  )
+                                : _DayExercise(
+                                    exerciseId: de.exerciseId,
+                                    targetSets: de.targetSets <= 1
+                                        ? 3
+                                        : de.targetSets,
+                                    targetReps: de.targetReps ?? 12,
+                                    targetWeightKg: de.targetWeightKg,
+                                    restSec: de.restSec == 0 ? 90 : de.restSec,
+                                  );
+                          }
+                        }
+                      }),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(
+                _timed
+                    ? '每个动作只记时长，练完自动进下一个，不用点'
+                    : '按组数 × 次数 / 重量记录，一组一停',
+                style: const TextStyle(fontSize: 11, color: AppColors.textTertiary),
               ),
             ],
           ),
@@ -232,7 +300,10 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis),
                         ),
-                        Text('× ${de.targetSets} 组',
+                        Text(
+                            _timed
+                                ? '${de.targetDurationSec ?? 0} 秒'
+                                : '× ${de.targetSets} 组',
                             style: theme.textTheme.bodySmall?.copyWith(
                                 color: AppColors.textTertiary, fontSize: 11)),
                         const SizedBox(width: 2),
@@ -342,7 +413,9 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
           setState(() {
             _schedule[_selectedDay]?.add(_DayExercise(
               exerciseId: exercise.id,
-              targetSets: 3,
+              targetSets: _timed ? 1 : 3,
+              targetDurationSec: _timed ? 40 : null,
+              restSec: _timed ? 0 : 90,
             ));
           });
           Navigator.pop(ctx);
@@ -365,12 +438,61 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
-          title: const Text('编辑训练参数'),
+          title: Text(_timed ? '这个动作练多久' : '编辑训练参数'),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
+              children: _timed
+                  ? [
+                      TextField(
+                        controller: durationCtrl,
+                        keyboardType: TextInputType.number,
+                        autofocus: true,
+                        decoration: const InputDecoration(
+                            labelText: '时长（秒）', isDense: true),
+                      ),
+                      const SizedBox(height: 10),
+                      Wrap(
+                        spacing: 6,
+                        children: [
+                          for (final sec in [20, 30, 45, 60, 90])
+                            ActionChip(
+                              label: Text('$sec 秒',
+                                  style: const TextStyle(fontSize: 11)),
+                              onPressed: () => setDialogState(
+                                  () => durationCtrl.text = '$sec'),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Text('动作间停顿：'),
+                          IconButton(
+                            onPressed: rest > 0
+                                ? () => setDialogState(
+                                    () => rest = rest >= 15 ? rest - 15 : 0)
+                                : null,
+                            icon: const Icon(Icons.remove_circle_outline),
+                          ),
+                          Text(rest == 0 ? '不停' : '$rest 秒'),
+                          IconButton(
+                            onPressed: rest < 60
+                                ? () => setDialogState(() => rest += 15)
+                                : null,
+                            icon: const Icon(Icons.add_circle_outline),
+                          ),
+                        ],
+                      ),
+                      const Text(
+                        '0 秒 = 练完这个动作自动开始下一个',
+                        style: TextStyle(
+                            fontSize: 11, color: AppColors.textTertiary),
+                      ),
+                    ]
+                  : [
+                      Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const Text('目标组数：'),
@@ -469,10 +591,26 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
 
     final repo = ref.read(planRepoProvider);
 
+    // 兜底：跟练计划不允许出现"3 组 12 次"或空时长
+    if (_timed) {
+      for (final list in _schedule.values) {
+        for (var i = 0; i < list.length; i++) {
+          final de = list[i];
+          list[i] = _DayExercise(
+            exerciseId: de.exerciseId,
+            targetSets: 1,
+            targetDurationSec: de.targetDurationSec ?? 40,
+            restSec: de.restSec,
+          );
+        }
+      }
+    }
+
     try {
       if (_isEditing && _editingPlanId != null) {
         await repo.updateName(_editingPlanId!, name,
-            note: _noteCtrl.text.trim().isEmpty ? null : _noteCtrl.text.trim());
+            note: _noteCtrl.text.trim().isEmpty ? null : _noteCtrl.text.trim(),
+            mode: _mode);
 
         final days = <PlanDayInput>[];
         for (final entry in _schedule.entries) {
@@ -492,7 +630,8 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
         await repo.saveDays(_editingPlanId!, days);
       } else {
         final plan = await repo.create(name,
-            note: _noteCtrl.text.trim().isEmpty ? null : _noteCtrl.text.trim());
+            note: _noteCtrl.text.trim().isEmpty ? null : _noteCtrl.text.trim(),
+            mode: _mode);
 
         final days = <PlanDayInput>[];
         for (final entry in _schedule.entries) {

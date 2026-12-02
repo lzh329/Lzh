@@ -44,6 +44,27 @@ void main() {
       expect(cmd.days.first.items[1].base.reps, 10);
     });
 
+    test('mode=timed 能识别（中文"跟练"也认），缺省是组次', () {
+      Map<String, dynamic> args(String? mode) => {
+            'name': '居家',
+            'days': [
+              {
+                'day_of_week': 1,
+                'items': [
+                  {'exercise_name': '深蹲', 'seconds': 40},
+                ],
+              },
+            ],
+            if (mode != null) 'mode': mode,
+          };
+
+      expect(AiPlanArgs.createCommand(args('timed')).isTimed, isTrue);
+      expect(AiPlanArgs.createCommand(args('跟练')).isTimed, isTrue);
+      expect(AiPlanArgs.createCommand(args('sets')).isTimed, isFalse);
+      expect(AiPlanArgs.createCommand(args(null)).isTimed, isFalse,
+          reason: '老调用不传 mode，必须还是组次计划');
+    });
+
     test('day_of_week=7 归一成周日（0），不是直接报错', () {
       final cmd = AiPlanArgs.createCommand({
         'name': '周末练',
@@ -209,6 +230,33 @@ void main() {
         plans.single.days.where((d) => d.dayOfWeek == 1).map((d) => d.exerciseId),
         containsAll([benchId, squatId]),
       );
+    });
+
+    test('mode=timed 建出来的计划：每个动作 1 组、有时长、休息 0（连播）', () async {
+      await exec('create', {
+        'name': '居家跟练 15 分钟',
+        'mode': 'timed',
+        'days': [
+          {
+            'day_of_week': 1,
+            'items': [
+              {'exercise_name': '深蹲', 'seconds': 45},
+              {'exercise_name': '卷腹', 'seconds': 30},
+            ],
+          },
+        ],
+      });
+
+      final plan = (await PlanRepositoryImpl(db).getAll()).single;
+      expect(plan.mode, 'timed');
+      expect(plan.isTimed, isTrue);
+      expect(plan.days, hasLength(2));
+      for (final d in plan.days) {
+        expect(d.targetSets, 1, reason: '跟练一个动作只做一遍');
+        expect(d.targetReps, isNull, reason: '跟练不记次数');
+        expect(d.targetDurationSec, greaterThan(0));
+        expect(d.restSec, 0, reason: '休息 0 = 练完自动进下一个');
+      }
     });
 
     test('缺动作且没开 create_missing_exercises → 报错，不写库', () async {

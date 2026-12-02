@@ -201,11 +201,12 @@ class AiPlanWriters extends AiToolHandler {
     }
 
     // 2) 建计划
-    final plan = await _plans.create(cmd.name, note: cmd.note);
+    final plan = await _plans.create(cmd.name,
+        note: cmd.note, mode: cmd.mode);
     final id = plan.id;
 
     // 3) 写排期：动作名映射成库内 id
-    await _plans.saveDays(id, _toDayInputs(cmd.days, lib));
+    await _plans.saveDays(id, _toDayInputs(cmd.days, lib, timed: cmd.isTimed));
 
     // 4) 顶掉旧的当前计划（新计划默认 isActive=true）
     for (final p in await _plans.getAll()) {
@@ -257,7 +258,7 @@ class AiPlanWriters extends AiToolHandler {
         restSec: d.restSec,
       ));
     }
-    final merged = [...kept, ..._toDayInputs(cmd.days, lib)];
+    final merged = [...kept, ..._toDayInputs(cmd.days, lib, timed: cmd.isTimed)];
     await _plans.saveDays(id, merged);
 
     if (cmd.name.isNotEmpty) {
@@ -322,7 +323,8 @@ class AiPlanWriters extends AiToolHandler {
 
   /// 把命令里的排期映射成仓储入参（动作名 → id）
   static List<PlanDayInput> _toDayInputs(
-      List<AiPlanDayInput> days, Map<String, ExerciseEntity> library) {
+      List<AiPlanDayInput> days, Map<String, ExerciseEntity> library,
+      {bool timed = false}) {
     final out = <PlanDayInput>[];
     for (final day in days) {
       for (var i = 0; i < day.items.length; i++) {
@@ -331,15 +333,18 @@ class AiPlanWriters extends AiToolHandler {
         if (hit == null) {
           throw AiToolException('动作库里没有"${item.name}"，先添加这个动作再排计划');
         }
+        // 跟练计划：一个动作只做一遍，练完自动进下一个（休息 0 = 连播），
+        // 所以组数固定 1、不记次数和重量
         out.add(PlanDayInput(
           dayOfWeek: day.dayOfWeek,
           exerciseId: hit.id,
           sortOrder: i,
-          targetSets: item.base.sets,
-          targetReps: item.base.reps,
-          targetWeightKg: item.targetWeightKg,
-          targetDurationSec: item.base.durationSec,
-          restSec: item.restSec,
+          targetSets: timed ? 1 : item.base.sets,
+          targetReps: timed ? null : item.base.reps,
+          targetWeightKg: timed ? null : item.targetWeightKg,
+          targetDurationSec:
+              timed ? (item.base.durationSec ?? 40) : item.base.durationSec,
+          restSec: timed ? 0 : item.restSec,
         ));
       }
     }

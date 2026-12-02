@@ -15,6 +15,7 @@ import 'package:fittrack/features/plan/presentation/pages/plan_edit_page.dart';
 class _FakePlanRepo implements PlanRepository {
   final PlanEntity plan;
   String? savedName;
+  String? savedMode;
   List<PlanDayInput>? savedDays;
   int updatedId = 0;
 
@@ -27,13 +28,16 @@ class _FakePlanRepo implements PlanRepository {
   Future<PlanEntity?> getById(int id) async => id == plan.id ? plan : null;
 
   @override
-  Future<PlanEntity> create(String name, {String? note}) async =>
+  Future<PlanEntity> create(String name,
+      {String? note, String mode = 'sets'}) async =>
       PlanEntity(id: 99, name: name, note: note, isActive: false, days: const []);
 
   @override
-  Future<void> updateName(int id, String name, {String? note}) async {
+  Future<void> updateName(int id, String name,
+      {String? note, String? mode}) async {
     updatedId = id;
     savedName = name;
+    savedMode = mode;
   }
 
   @override
@@ -82,6 +86,11 @@ void main() {
     WidgetTester tester,
     _FakePlanRepo repo,
   ) async {
+    // 页面比默认 800×600 高：不加高的话底部「保存修改」不会被 ListView 建出来
+    tester.view.physicalSize = const Size(520, 1500);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
     final router = GoRouter(
       initialLocation: '/',
       routes: [
@@ -128,6 +137,28 @@ void main() {
     expect(repo.updatedId, 7, reason: '改的是原来那条，不能新建');
     expect(repo.savedName, '减脂期计划');
     expect(repo.savedDays, isNotNull);
+  });
+
+  testWidgets('切到「跟练」保存：写回 mode=timed，动作只剩时长', (tester) async {
+    final repo = _FakePlanRepo(plan);
+    await pumpEditor(tester, repo);
+
+    await tester.tap(find.text('跟练'));
+    await tester.pumpAndSettle();
+
+    // 切过去后，原本"× 4 组"的地方应该变成秒数（注意"组次"是切换按钮本身）
+    expect(find.textContaining('× '), findsNothing);
+
+    await tester.tap(find.text('保存修改'));
+    await tester.pumpAndSettle();
+
+    expect(repo.savedMode, 'timed');
+    expect(repo.savedDays, isNotNull);
+    for (final d in repo.savedDays!) {
+      expect(d.targetSets, 1, reason: '跟练一个动作只做一遍');
+      expect(d.targetReps, isNull);
+      expect(d.targetDurationSec, greaterThan(0));
+    }
   });
 
   testWidgets('名称为空不保存（避免存出一个没名字的计划）', (tester) async {

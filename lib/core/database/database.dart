@@ -71,6 +71,11 @@ class Plans extends Table {
   TextColumn get name => text().withLength(min: 1, max: 100)();
   TextColumn get note => text().nullable()();
   BoolColumn get isActive => boolean().withDefault(const Constant(true))();
+
+  /// 练法：sets（组次，默认）/ timed（跟练，按秒连播）
+  ///
+  /// 不是两套计划：同一张表，只在"每个动作记什么、训练页怎么推进"上分叉。
+  TextColumn get planMode => text().withDefault(const Constant('sets'))();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }
 
@@ -460,7 +465,7 @@ class CoachMemories extends Table {
 /// 单独提成常量是为了让启动期健探测（`database_health.dart` 读文件头
 /// `user_version` 判断 marker 是否僵尸）与真实版本**不可能不同步** ——
 /// 硬编码两份版本号迟早会漂，而漂了的后果是把健康库误判成失败库。
-const int kSchemaVersion = 32;
+const int kSchemaVersion = 33;
 
 /// 是否在建库/迁移时导入全量动作目录（1254 条）
 ///
@@ -860,6 +865,14 @@ class AppDatabase extends _$AppDatabase {
                 step = 'addColumn:countdown_voice_mode';
                 await addColumnIfNotExists(
                     m, userSettings, userSettings.countdownVoiceMode);
+              }
+            }
+
+            // v33：计划增加练法（组次 / 跟练）
+            if (from < 33) {
+              if (await _tableExists(this, 'plans')) {
+                step = 'addColumn:plans.plan_mode';
+                await addColumnIfNotExists(m, plans, plans.planMode);
               }
             }
 

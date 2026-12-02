@@ -71,13 +71,19 @@ class AiPlanCommand {
   /// 库里缺动作时是否顺手补齐（与模板同一开关）
   final bool createMissingExercises;
 
+  /// 练法：sets（组次）/ timed（跟练，按秒连播）
+  final String mode;
+
   const AiPlanCommand({
     required this.name,
     this.note,
     this.days = const [],
     this.clearDays = const [],
     this.createMissingExercises = false,
+    this.mode = 'sets',
   });
+
+  bool get isTimed => mode == 'timed';
 
   int get itemCount => days.fold(0, (sum, d) => sum + d.items.length);
 
@@ -96,6 +102,7 @@ class AiPlanCommand {
     if (clearDays.isNotEmpty) {
       parts.add('${clearDays.map((d) => AiPlanDayInput.labels[d]).join('、')}改为休息');
     }
+    if (isTimed) parts.insert(0, '跟练（按秒）');
     parts.add('共 $itemCount 个动作');
     if (missingCount > 0) parts.add('顺带新建 $missingCount 个动作');
     return parts.join(' · ');

@@ -1452,11 +1452,13 @@ class _EmptyPlanRepository implements PlanRepository {
   Future<PlanEntity?> getById(int id) async => null;
 
   @override
-  Future<PlanEntity> create(String name, {String? note}) =>
+  Future<PlanEntity> create(String name,
+      {String? note, String mode = 'sets'}) =>
       throw UnimplementedError();
 
   @override
-  Future<void> updateName(int id, String name, {String? note}) =>
+  Future<void> updateName(int id, String name,
+      {String? note, String? mode}) =>
       throw UnimplementedError();
 
   @override
