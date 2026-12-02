@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -32,6 +34,13 @@ class _FitTrackAppState extends ConsumerState<FitTrackApp>
   /// 上次重排提醒时的自然日（T03-D5 跨天恢复用）
   DateTime? _scheduledDay;
 
+  /// 零点翻页定时器
+  ///
+  /// 只靠 resume 推进「今天」是不够的：手机插着电、屏幕常亮、用户 0 点还在
+  /// 刷首页时，没有 resume 事件，体重/拍照的"已完成"状态会一直停在昨天
+  /// （用户 2026-12-01 晚实测踩到）。
+  Timer? _midnightTimer;
+
   @override
   void initState() {
     super.initState();
@@ -43,10 +52,22 @@ class _FitTrackAppState extends ConsumerState<FitTrackApp>
     // 一个永不关闭的 AppDatabase 实例。现在统一在这里、走 databaseProvider 读，
     // 并且**读失败就用默认值把首帧渲染出来**，绝不阻塞启动。
     _bootstrap();
+    _scheduleMidnightTick();
+  }
+
+  /// 排到"下一个零点 + 1 秒"再触发，触发后自己续上明天的
+  void _scheduleMidnightTick() {
+    _midnightTimer?.cancel();
+    _midnightTimer = Timer(untilNextMidnight(), () {
+      if (!mounted) return;
+      applyToday(ref.read(todayKeyProvider.notifier));
+      _scheduleMidnightTick();
+    });
   }
 
   @override
   void dispose() {
+    _midnightTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -58,8 +79,10 @@ class _FitTrackAppState extends ConsumerState<FitTrackApp>
     if (state == AppLifecycleState.resumed) {
       _resolveIfReplaced();
       _rescheduleIfDayChanged();
-      // 隔夜回前台：把「今天」推进到今天，日维度数据随之重算
+      // 隔夜回前台：把「今天」推进到今天，日维度数据随之重算；
+      // 同时重排零点定时器（后台被冻结时定时器可能没轮到）
       applyToday(ref.read(todayKeyProvider.notifier));
+      _scheduleMidnightTick();
       // 主动消息：回前台时补齐（不 await，最长会等一次模型调用）
       runCoachProactiveStartup(ref);
     }

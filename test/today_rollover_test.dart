@@ -49,6 +49,31 @@ void main() {
     expect(c.read(todayKeyProvider), before);
   });
 
+  test('untilNextMidnight：白天算到次日 0 点（多 1 秒保险）', () {
+    expect(
+      untilNextMidnight(DateTime(2026, 12, 2, 20, 0)),
+      const Duration(hours: 4, seconds: 1),
+    );
+  });
+
+  test('untilNextMidnight：23:59:59 只剩 2 秒，不会算成 24 小时', () {
+    expect(
+      untilNextMidnight(DateTime(2026, 12, 2, 23, 59, 59)),
+      const Duration(seconds: 2),
+    );
+  });
+
+  test('untilNextMidnight：跨月 / 跨年都落到次日 0 点', () {
+    expect(
+      untilNextMidnight(DateTime(2026, 12, 31, 23, 0)),
+      const Duration(hours: 1, seconds: 1),
+    );
+    expect(
+      untilNextMidnight(DateTime(2026, 2, 28, 12, 0)),
+      const Duration(hours: 12, seconds: 1),
+    );
+  });
+
   test('todayMidnight 归一化任意时刻', () {
     final d = DateTime(2026, 3, 4, 23, 59, 59);
     expect(todayMidnight(d), DateTime(2026, 3, 4));
