@@ -146,6 +146,12 @@ void main() {
     await tester.tap(find.text('跟练'));
     await tester.pumpAndSettle();
 
+    // 切换是有损的（4 组 × 12 次 → 40 秒），必须先确认
+    expect(find.text('切换练法'), findsOneWidget);
+    expect(find.textContaining('不会保留'), findsOneWidget);
+    await tester.tap(find.text('切换'));
+    await tester.pumpAndSettle();
+
     // 切过去后，原本"× 4 组"的地方应该变成秒数（注意"组次"是切换按钮本身）
     expect(find.textContaining('× '), findsNothing);
 
@@ -159,6 +165,22 @@ void main() {
       expect(d.targetReps, isNull);
       expect(d.targetDurationSec, greaterThan(0));
     }
+  });
+
+  testWidgets('切换练法时点「先不改」：模式和动作都不动', (tester) async {
+    final repo = _FakePlanRepo(plan);
+    await pumpEditor(tester, repo);
+
+    await tester.tap(find.text('跟练'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('先不改'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('× 4 组'), findsWidgets, reason: '还停在组次');
+
+    await tester.tap(find.text('保存修改'));
+    await tester.pumpAndSettle();
+    expect(repo.savedMode, 'sets');
   });
 
   testWidgets('名称为空不保存（避免存出一个没名字的计划）', (tester) async {

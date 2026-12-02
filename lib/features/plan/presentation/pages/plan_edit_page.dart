@@ -159,8 +159,19 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
                         textStyle: WidgetStateProperty.all(
                             const TextStyle(fontSize: 12)),
                       ),
-                      onSelectionChanged: (v) => setState(() {
-                        _mode = v.first;
+                      onSelectionChanged: (v) async {
+                        final next = v.first;
+                        if (next == _mode) return;
+                        // 切换是**有损**的：4 组 × 12 次 会被换算成 40 秒，
+                        // 切回来不会变回原值，所以必须先问一句
+                        final hasItems =
+                            _schedule.values.any((l) => l.isNotEmpty);
+                        if (hasItems) {
+                          final ok = await _confirmModeSwitch(next);
+                          if (ok != true || !mounted) return;
+                        }
+                        setState(() {
+                        _mode = next;
                         // 切换练法时把已排的动作换算过来：跟练只保留时长，
                         // 组次反过来给一个默认 3×12，避免出现"0 组 0 秒"
                         for (final list in _schedule.values) {
@@ -185,7 +196,8 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
                                   );
                           }
                         }
-                      }),
+                        });
+                      },
                     ),
                   ),
                 ],
@@ -576,6 +588,32 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  /// 切换练法的二次确认：说清"会怎么改写"
+  Future<bool?> _confirmModeSwitch(String next) {
+    final toTimed = next == PlanRepositoryDefaults.timed;
+    return showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('切换练法'),
+        content: Text(
+          toTimed
+              ? '已排的动作会改写成「1 组 + 40 秒 + 不停顿」，'
+                  '原来的组数/次数/重量不会保留。确定切到跟练？'
+              : '已排的动作会改写成「3 组 × 12 次 + 组间 90 秒」，'
+                  '原来的时长不会保留。确定切回组次？',
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('先不改')),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('切换')),
+        ],
       ),
     );
   }
