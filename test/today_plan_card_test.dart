@@ -78,7 +78,7 @@ void main() {
       expect(find.text('还是想动一动'), findsOneWidget);
     });
 
-    testWidgets('训练日默认收起，展开后才出现动作名', (tester) async {
+    testWidgets('训练日直接给两条动作预览，超过两条才折叠', (tester) async {
       final items = [
         _item(day: _today, exerciseId: 1, sets: 4, reps: 8),
         _item(day: _today, exerciseId: 2, sets: 3, reps: 12),
@@ -96,19 +96,43 @@ void main() {
         ),
       ));
 
-      // 收起态：只有摘要，看不到具体动作
-      expect(find.text('2 个动作'), findsOneWidget);
-      expect(find.text('杠铃卧推'), findsNothing);
-      expect(find.textContaining('2 个动作 · 7 组'), findsOneWidget);
-
-      // 展开
-      await tester.tap(find.text('2 个动作'));
-      await tester.pumpAndSettle();
-
+      // 两条动作直接摆在卡上（不再藏在一个小胶囊后面）
       expect(find.text('杠铃卧推'), findsOneWidget);
       expect(find.text('绳索下压'), findsOneWidget);
       expect(find.text('4 组 × 8'), findsOneWidget);
-      expect(find.text('3 组 × 12'), findsOneWidget);
+      expect(find.textContaining('2 个动作 · 7 组'), findsOneWidget);
+      // 只有两条，没有"展开全部"
+      expect(find.textContaining('展开全部'), findsNothing);
+    });
+
+    testWidgets('超过两条：先给两条，点「展开全部」才显示第三条', (tester) async {
+      final items = [
+        _item(day: _today, exerciseId: 1, sets: 4, reps: 8),
+        _item(day: _today, exerciseId: 2, sets: 3, reps: 12),
+        _item(day: _today, exerciseId: 3, sets: 3, reps: 15),
+      ];
+      await tester.pumpWidget(_wrap(
+        TodayPlanCard(
+          plan: PlanEntity(id: 1, name: '一周三练', days: items),
+          todayItems: items,
+          exerciseNames: const {1: '杠铃卧推', 2: '绳索下压', 3: '侧平举'},
+          onStart: _noop,
+          onWeight: _noop,
+          onPhoto: _noop,
+          onOpenPlan: _noop,
+          onAskCoach: _noop,
+        ),
+      ));
+
+      expect(find.text('杠铃卧推'), findsOneWidget);
+      expect(find.text('侧平举'), findsNothing);
+      expect(find.textContaining('展开全部 3 个动作'), findsOneWidget);
+
+      await tester.tap(find.textContaining('展开全部 3 个动作'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('侧平举'), findsOneWidget);
+      expect(find.text('收起'), findsOneWidget);
     });
 
     testWidgets('动作名缺失时不崩，回落到「动作 {id}」', (tester) async {
@@ -126,8 +150,7 @@ void main() {
         ),
       ));
 
-      await tester.tap(find.text('1 个动作'));
-      await tester.pumpAndSettle();
+      // 单个动作也要直接显示（预览不再需要展开）
       expect(find.text('动作 99'), findsOneWidget);
     });
 
