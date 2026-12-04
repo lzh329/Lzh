@@ -108,9 +108,11 @@ class WorkoutSessionNotifier extends StateNotifier<WorkoutSessionState> {
       restLongSec: _defaultRestLongSec(),
       // 跟练计划：轮数由计划自己定（"整段动作做 3 轮"），
       // 否则沿用老口径 —— 哪个动作组数最多，就循环几轮
-      totalRounds: plan.isTimed
-          ? (plan.rounds < 1 ? 1 : plan.rounds)
-          : scaled.map((s) => s.targetSets).fold(1, (a, b) => a > b ? a : b),
+      totalRounds: scaled.isEmpty
+          ? 1
+          : plan.effectiveRounds,
+      // 注意：跟练计划里 sets 已经归一成 1，轮数走 plan.rounds；
+      // 历史数据若还带着"3 组"，effectiveRounds 会把它当 3 轮，组数不会被吞
     );
   }
 

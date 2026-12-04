@@ -138,6 +138,7 @@ class _TodayPlanCardState extends State<TodayPlanCard> {
           _PreviewBlock(
             items: widget.todayItems,
             names: widget.exerciseNames,
+            timed: widget.plan?.isTimed ?? false,
             expanded: _expanded,
             onToggle: () => setState(() => _expanded = !_expanded),
           ),
@@ -349,7 +350,7 @@ class _TodayPlanCardState extends State<TodayPlanCard> {
     if (n == 0) return '';
     // 跟练计划没有"组"这个概念，显示总组数只会让人困惑
     if (widget.plan?.isTimed ?? false) {
-      final rounds = widget.plan!.rounds;
+      final rounds = widget.plan!.effectiveRounds;
       final head = rounds > 1 ? '$n 个动作 × $rounds 轮' : '$n 个动作';
       return '$head · 约 $_estimateMinutes 分钟';
     }
@@ -397,7 +398,14 @@ class _ExerciseList extends StatelessWidget {
   final List<PlanDayEntity> items;
   final Map<int, String> names;
 
-  const _ExerciseList({required this.items, required this.names});
+  /// 跟练计划不显示"几组"（组数已归一成 1，轮数在计划级）
+  final bool timed;
+
+  const _ExerciseList({
+    required this.items,
+    required this.names,
+    this.timed = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -427,7 +435,7 @@ class _ExerciseList extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  _targetText(items[i]),
+                  timed ? '${items[i].targetDurationSec ?? 40} 秒' : _targetText(items[i]),
                   style: const TextStyle(
                     fontSize: 10.5,
                     color: AppColors.textTertiary,
@@ -529,12 +537,14 @@ class _GhostCta extends StatelessWidget {
 class _PreviewBlock extends StatelessWidget {
   final List<PlanDayEntity> items;
   final Map<int, String> names;
+  final bool timed;
   final bool expanded;
   final VoidCallback onToggle;
 
   const _PreviewBlock({
     required this.items,
     required this.names,
+    this.timed = false,
     required this.expanded,
     required this.onToggle,
   });
@@ -546,7 +556,7 @@ class _PreviewBlock extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _ExerciseList(items: shown, names: names),
+        _ExerciseList(items: shown, names: names, timed: timed),
         if (items.length > 2)
           Padding(
             padding: const EdgeInsets.only(top: 2),
