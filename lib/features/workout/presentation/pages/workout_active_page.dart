@@ -687,8 +687,16 @@ class _WorkoutActivePageState extends ConsumerState<WorkoutActivePage>
     return 0;
   }
 
-  /// 目标文案：`3 组 × 15 次` / `3 组 × 30 秒`（可附加目标重量）
+  /// 目标文案：`3 组 × 15 次` / `3 组 × 30 秒` / 跟练只要一遍时 `40 秒`
   String _targetText(ExerciseSlot slot) {
+    // 跟练计划每个动作只做一遍，写「1 组 × 40 秒」纯属噪音
+    if (slot.targetSets <= 1 && slot.targetDurationSec != null) {
+      final only = StringBuffer('${slot.targetDurationSec} 秒');
+      if (slot.targetWeightKg != null) {
+        only.write(' · ${_formatWeight(slot.targetWeightKg!)} kg');
+      }
+      return only.toString();
+    }
     final buffer = StringBuffer('${slot.targetSets} 组');
     if (slot.targetReps != null) {
       buffer.write(' × ${slot.targetReps} 次');
