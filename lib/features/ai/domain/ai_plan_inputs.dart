@@ -74,6 +74,9 @@ class AiPlanCommand {
   /// 练法：sets（组次）/ timed（跟练，按秒连播）
   final String mode;
 
+  /// 跟练计划的循环轮数（组次计划用不到）
+  final int rounds;
+
   const AiPlanCommand({
     required this.name,
     this.note,
@@ -81,6 +84,7 @@ class AiPlanCommand {
     this.clearDays = const [],
     this.createMissingExercises = false,
     this.mode = 'sets',
+    this.rounds = 1,
   });
 
   bool get isTimed => mode == 'timed';
@@ -102,7 +106,9 @@ class AiPlanCommand {
     if (clearDays.isNotEmpty) {
       parts.add('${clearDays.map((d) => AiPlanDayInput.labels[d]).join('、')}改为休息');
     }
-    if (isTimed) parts.insert(0, '跟练（按秒）');
+    if (isTimed) {
+      parts.insert(0, rounds > 1 ? '跟练（按秒 · $rounds 轮）' : '跟练（按秒）');
+    }
     parts.add('共 $itemCount 个动作');
     if (missingCount > 0) parts.add('顺带新建 $missingCount 个动作');
     return parts.join(' · ');

@@ -16,6 +16,7 @@ class _FakePlanRepo implements PlanRepository {
   final PlanEntity plan;
   String? savedName;
   String? savedMode;
+  int? savedRounds;
   List<PlanDayInput>? savedDays;
   int updatedId = 0;
 
@@ -29,15 +30,16 @@ class _FakePlanRepo implements PlanRepository {
 
   @override
   Future<PlanEntity> create(String name,
-      {String? note, String mode = 'sets'}) async =>
+      {String? note, String mode = 'sets', int rounds = 1}) async =>
       PlanEntity(id: 99, name: name, note: note, isActive: false, days: const []);
 
   @override
   Future<void> updateName(int id, String name,
-      {String? note, String? mode}) async {
+      {String? note, String? mode, int? rounds}) async {
     updatedId = id;
     savedName = name;
     savedMode = mode;
+    savedRounds = rounds;
   }
 
   @override
@@ -143,6 +145,11 @@ void main() {
     final repo = _FakePlanRepo(plan);
     await pumpEditor(tester, repo);
 
+    // 排期在周一/周三，先切到周一才看得到那几个动作
+    await tester.tap(find.text('周一'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('× 4 组'), findsWidgets);
+
     await tester.tap(find.text('跟练'));
     await tester.pumpAndSettle();
 
@@ -167,9 +174,39 @@ void main() {
     }
   });
 
+  testWidgets('跟练模式能调「整段做几轮」，保存带上轮数', (tester) async {
+    final repo = _FakePlanRepo(plan);
+    await pumpEditor(tester, repo);
+
+    await tester.tap(find.text('周一'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('跟练'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('切换'));
+    await tester.pumpAndSettle();
+
+    // 默认 1 轮；点两次「+」→ 3 轮
+    expect(find.text('整段动作做 1 轮'), findsOneWidget);
+    final plus = find.byIcon(Icons.add_circle_outline).last;
+    await tester.tap(plus);
+    await tester.pumpAndSettle();
+    await tester.tap(plus);
+    await tester.pumpAndSettle();
+    expect(find.text('整段动作做 3 轮'), findsOneWidget);
+
+    await tester.tap(find.text('保存修改'));
+    await tester.pumpAndSettle();
+
+    expect(repo.savedMode, 'timed');
+    expect(repo.savedRounds, 3);
+  });
+
   testWidgets('切换练法时点「先不改」：模式和动作都不动', (tester) async {
     final repo = _FakePlanRepo(plan);
     await pumpEditor(tester, repo);
+
+    await tester.tap(find.text('周一'));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('跟练'));
     await tester.pumpAndSettle();

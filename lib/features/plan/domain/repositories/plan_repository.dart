@@ -3,9 +3,10 @@ import '../entities/plan_entity.dart';
 abstract class PlanRepository {
   Future<List<PlanEntity>> getAll();
   Future<PlanEntity?> getById(int id);
-  Future<PlanEntity> create(String name, {String? note, String mode});
+  Future<PlanEntity> create(String name,
+      {String? note, String mode, int rounds});
   Future<void> updateName(int id, String name,
-      {String? note, String? mode});
+      {String? note, String? mode, int? rounds});
   Future<void> delete(int id);
   Future<void> toggleActive(int id, bool isActive);
   Future<void> saveDays(int planId, List<PlanDayInput> days);

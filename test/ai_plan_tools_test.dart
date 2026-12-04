@@ -259,6 +259,29 @@ void main() {
       }
     });
 
+    test('跟练 + rounds=3：计划里记下 3 轮（一天把这段动作走 3 遍）', () async {
+      await exec('create', {
+        'name': '四动作循环三组',
+        'mode': 'timed',
+        'rounds': 3,
+        'days': [
+          {
+            'day_of_week': 1,
+            'items': [
+              {'exercise_name': '深蹲', 'seconds': 40},
+              {'exercise_name': '卷腹', 'seconds': 30},
+            ],
+          },
+        ],
+      });
+
+      final plan = (await PlanRepositoryImpl(db).getAll()).single;
+      expect(plan.mode, 'timed');
+      expect(plan.rounds, 3);
+      // 单轮 2 个动作，一天 3 轮 —— 动作行本身还是各一条（轮数由训练页循环）
+      expect(plan.days, hasLength(2));
+    });
+
     test('缺动作且没开 create_missing_exercises → 报错，不写库', () async {
       await expectLater(
         exec('create', {

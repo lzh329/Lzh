@@ -1453,12 +1453,12 @@ class _EmptyPlanRepository implements PlanRepository {
 
   @override
   Future<PlanEntity> create(String name,
-      {String? note, String mode = 'sets'}) =>
+      {String? note, String mode = 'sets', int rounds = 1}) =>
       throw UnimplementedError();
 
   @override
   Future<void> updateName(int id, String name,
-      {String? note, String? mode}) =>
+      {String? note, String? mode, int? rounds}) =>
       throw UnimplementedError();
 
   @override

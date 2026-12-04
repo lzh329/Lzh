@@ -106,8 +106,11 @@ class WorkoutSessionNotifier extends StateNotifier<WorkoutSessionState> {
       countdownVoiceMode: _defaultCountdownMode(),
       restShortSec: _defaultRestShortSec(),
       restLongSec: _defaultRestLongSec(),
-      totalRounds:
-          scaled.map((s) => s.targetSets).fold(1, (a, b) => a > b ? a : b),
+      // 跟练计划：轮数由计划自己定（"整段动作做 3 轮"），
+      // 否则沿用老口径 —— 哪个动作组数最多，就循环几轮
+      totalRounds: plan.isTimed
+          ? (plan.rounds < 1 ? 1 : plan.rounds)
+          : scaled.map((s) => s.targetSets).fold(1, (a, b) => a > b ? a : b),
     );
   }
 

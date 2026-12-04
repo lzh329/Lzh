@@ -10,6 +10,9 @@ class PlanEntity {
   /// 练法：`sets`（组次，默认）/ `timed`（跟练，按秒连播）
   final String mode;
 
+  /// 跟练计划的循环轮数：一天把整段动作做几轮（组次计划恒为 1）
+  final int rounds;
+
   const PlanEntity({
     required this.id,
     required this.name,
@@ -17,18 +20,21 @@ class PlanEntity {
     this.isActive = true,
     this.days = const [],
     this.mode = PlanRepositoryDefaults.mode,
+    this.rounds = 1,
   });
 
   /// 跟练计划：每个动作一个时长，练完自动进下一个
   bool get isTimed => mode == 'timed';
 
-  /// 预计总时长（分钟，跟练计划用；组次计划只有动作数）
+  /// 预计总时长（分钟）。跟练按「单轮时长 × 轮数」算，中间每轮还揣一次长休息
   int get estimatedMinutes {
-    var seconds = 0;
+    var oneRound = 0;
     for (final d in days) {
-      seconds += (d.targetDurationSec ?? 0) + d.restSec;
+      oneRound += (d.targetDurationSec ?? 0) + d.restSec;
     }
-    return (seconds / 60).ceil();
+    if (!isTimed) return (oneRound / 60).ceil();
+    final total = oneRound * rounds + (rounds > 1 ? 60 * (rounds - 1) : 0);
+    return (total / 60).ceil();
   }
 }
 

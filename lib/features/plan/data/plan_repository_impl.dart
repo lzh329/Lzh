@@ -24,6 +24,7 @@ class PlanRepositoryImpl implements PlanRepository {
         isActive: row.isActive,
         days: days,
         mode: row.planMode,
+        rounds: row.planRounds,
       ));
     }
     return plans;
@@ -43,28 +44,33 @@ class PlanRepositoryImpl implements PlanRepository {
       isActive: row.isActive,
       days: days,
       mode: row.planMode,
+      rounds: row.planRounds,
     );
   }
 
   @override
   Future<PlanEntity> create(String name,
-      {String? note, String mode = PlanRepositoryDefaults.mode}) async {
+      {String? note,
+      String mode = PlanRepositoryDefaults.mode,
+      int rounds = 1}) async {
     final id = await _db.into(_db.plans).insert(PlansCompanion.insert(
           name: name,
           note: Value(note),
           planMode: Value(mode),
+          planRounds: Value(rounds),
         ));
-    return PlanEntity(id: id, name: name, note: note, mode: mode);
+    return PlanEntity(id: id, name: name, note: note, mode: mode, rounds: rounds);
   }
 
   @override
   Future<void> updateName(int id, String name,
-      {String? note, String? mode}) async {
+      {String? note, String? mode, int? rounds}) async {
     await (_db.update(_db.plans)..where((t) => t.id.equals(id))).write(
       PlansCompanion(
         name: Value(name),
         note: Value(note),
         planMode: mode == null ? const Value.absent() : Value(mode),
+        planRounds: rounds == null ? const Value.absent() : Value(rounds),
       ),
     );
   }

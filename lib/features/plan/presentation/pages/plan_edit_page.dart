@@ -45,6 +45,9 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
   /// 练法：sets（组次）/ timed（跟练，按秒连播）
   String _mode = PlanRepositoryDefaults.mode;
   bool get _timed => _mode == PlanRepositoryDefaults.timed;
+
+  /// 跟练计划的循环轮数：一天把整段动作做几轮
+  int _rounds = 1;
   bool _isEditing = false;
   int? _editingPlanId;
   final Map<int, String> _exerciseNameCache = {};
@@ -58,6 +61,7 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
       _isEditing = true;
       _editingPlanId = args.id;
       _mode = args.mode;
+      _rounds = args.rounds;
       _nameCtrl.text = args.name;
       _noteCtrl.text = args.note ?? '';
       for (final day in args.days) {
@@ -209,6 +213,57 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
                     : '按组数 × 次数 / 重量记录，一组一停',
                 style: const TextStyle(fontSize: 11, color: AppColors.textTertiary),
               ),
+              if (_timed) ...[
+                const SizedBox(height: 12),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: AppColors.surfaceAlt,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.repeat, size: 16),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('整段动作做 $_rounds 轮',
+                                style: const TextStyle(
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w600)),
+                            const Text(
+                              '一天把当天动作走完算一轮',
+                              style: TextStyle(
+                                  fontSize: 10.5,
+                                  color: AppColors.textTertiary),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: _rounds > 1
+                            ? () => setState(() => _rounds--)
+                            : null,
+                        visualDensity: VisualDensity.compact,
+                        icon: const Icon(Icons.remove_circle_outline, size: 20),
+                      ),
+                      Text('$_rounds',
+                          style: const TextStyle(
+                              fontSize: 16, fontWeight: FontWeight.w700)),
+                      IconButton(
+                        onPressed: _rounds < 10
+                            ? () => setState(() => _rounds++)
+                            : null,
+                        visualDensity: VisualDensity.compact,
+                        icon: const Icon(Icons.add_circle_outline, size: 20),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ],
           ),
           const SizedBox(height: 14),
@@ -648,7 +703,8 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
       if (_isEditing && _editingPlanId != null) {
         await repo.updateName(_editingPlanId!, name,
             note: _noteCtrl.text.trim().isEmpty ? null : _noteCtrl.text.trim(),
-            mode: _mode);
+            mode: _mode,
+            rounds: _timed ? _rounds : 1);
 
         final days = <PlanDayInput>[];
         for (final entry in _schedule.entries) {
@@ -669,7 +725,8 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
       } else {
         final plan = await repo.create(name,
             note: _noteCtrl.text.trim().isEmpty ? null : _noteCtrl.text.trim(),
-            mode: _mode);
+            mode: _mode,
+            rounds: _timed ? _rounds : 1);
 
         final days = <PlanDayInput>[];
         for (final entry in _schedule.entries) {

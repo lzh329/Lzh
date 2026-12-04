@@ -76,6 +76,9 @@ class Plans extends Table {
   ///
   /// 不是两套计划：同一张表，只在"每个动作记什么、训练页怎么推进"上分叉。
   TextColumn get planMode => text().withDefault(const Constant('sets'))();
+
+  /// 跟练计划的循环轮数：一天把整段动作做几轮（组次计划用不到，恒为 1）
+  IntColumn get planRounds => integer().withDefault(const Constant(1))();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }
 
@@ -465,7 +468,7 @@ class CoachMemories extends Table {
 /// 单独提成常量是为了让启动期健探测（`database_health.dart` 读文件头
 /// `user_version` 判断 marker 是否僵尸）与真实版本**不可能不同步** ——
 /// 硬编码两份版本号迟早会漂，而漂了的后果是把健康库误判成失败库。
-const int kSchemaVersion = 33;
+const int kSchemaVersion = 34;
 
 /// 是否在建库/迁移时导入全量动作目录（1254 条）
 ///
@@ -865,6 +868,14 @@ class AppDatabase extends _$AppDatabase {
                 step = 'addColumn:countdown_voice_mode';
                 await addColumnIfNotExists(
                     m, userSettings, userSettings.countdownVoiceMode);
+              }
+            }
+
+            // v34：跟练计划支持"整段做几轮"
+            if (from < 34) {
+              if (await _tableExists(this, 'plans')) {
+                step = 'addColumn:plans.plan_rounds';
+                await addColumnIfNotExists(m, plans, plans.planRounds);
               }
             }
 

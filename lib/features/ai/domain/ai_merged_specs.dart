@@ -249,6 +249,11 @@ const List<Map<String, dynamic>> mergedWriteDefs = [
                 'timed=跟练模式，每个动作只给秒数、练完自动进下一个，'
                 '适合新手/居家/没空记组数。用户说"按时间练""计时""跟着做"时用 timed',
           },
+          'rounds': {
+            'type': 'integer',
+            'description': '跟练模式的循环轮数（1~10，默认 1）：'
+                '用户说"这套动作做 3 轮"时传 3',
+          },
           'days': {
             'type': 'array',
             'description': '周排期。create 传全部训练日；update 只传要改的那几天'

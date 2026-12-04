@@ -139,7 +139,16 @@ abstract final class AiPlanArgs {
       days: planDays(args, requireDays: true),
       createMissingExercises: createMissingExercises(args),
       mode: planMode(args),
+      rounds: planRounds(args),
     );
+  }
+
+  /// 跟练计划的循环轮数（1~10，默认 1 = 每个动作只做一遍）
+  static int planRounds(Map<String, dynamic> args) {
+    final raw = args['rounds'];
+    final v = raw is int ? raw : int.tryParse('${raw ?? ''}');
+    if (v == null) return 1;
+    return v.clamp(1, 10);
   }
 
   /// 练法：sets（默认）/ timed

@@ -161,7 +161,9 @@ class _PlanDetailPageState extends ConsumerState<PlanDetailPage> {
                             borderRadius: BorderRadius.circular(99),
                           ),
                           child: Text(
-                            '跟练 · 约 ${plan.estimatedMinutes} 分钟 · 自动连播',
+                            plan.rounds > 1
+                                ? '跟练 · ${plan.rounds} 轮 · 约 ${plan.estimatedMinutes} 分钟'
+                                : '跟练 · 约 ${plan.estimatedMinutes} 分钟 · 自动连播',
                             style: const TextStyle(
                                 fontSize: 10.5,
                                 fontWeight: FontWeight.w600,

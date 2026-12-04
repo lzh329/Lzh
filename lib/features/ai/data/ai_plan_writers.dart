@@ -202,7 +202,7 @@ class AiPlanWriters extends AiToolHandler {
 
     // 2) 建计划
     final plan = await _plans.create(cmd.name,
-        note: cmd.note, mode: cmd.mode);
+        note: cmd.note, mode: cmd.mode, rounds: cmd.rounds);
     final id = plan.id;
 
     // 3) 写排期：动作名映射成库内 id
