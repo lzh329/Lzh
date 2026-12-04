@@ -441,9 +441,10 @@ class _ExerciseList extends StatelessWidget {
     );
   }
 
-  /// 「4 组 × 8」或「3 组 × 30 秒」
+  /// 「4 组 × 8」/「3 组 × 30 秒」；跟练计划（1 组）直接给秒数
   static String _targetText(PlanDayEntity d) {
     if (d.targetDurationSec != null) {
+      if (d.targetSets <= 1) return '${d.targetDurationSec} 秒';
       return '${d.targetSets} 组 × ${d.targetDurationSec}秒';
     }
     if (d.targetReps != null) return '${d.targetSets} 组 × ${d.targetReps}';
