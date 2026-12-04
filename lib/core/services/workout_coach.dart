@@ -326,8 +326,15 @@ class WorkoutCoach {
     } catch (_) {}
   }
 
+  /// 播报序列的序号：每起一段新序列 +1，[stop] 也 +1 让在飞的序列立刻作废
+  ///
+  /// 之前的坑：`announceSetStart` 是一串 `speak + delay`，用户中途结束训练
+  /// （或退到桌面）只停了当前那句，后面排队的"3、2、1、第X组"还会继续念。
+  int _seq = 0;
+
   /// 停止当前播报并清空 TTS 队列
   Future<void> stop() async {
+    _seq++;
     await _cloud?.stop();
     try {
       await _tts.stop();
@@ -355,29 +362,43 @@ class WorkoutCoach {
 
   Future<void> announceSetStart(String exerciseName, int setNumber) async {
     if (!enabled) return;
+    final seq = ++_seq;
     await _ensureInit();
+    if (seq != _seq) return;
+
+    /// 每说一句、每等一段前都检查序号：stop() 一调，后面的全放弃
+    Future<bool> gate(int ms) async {
+      if (seq != _seq) return false;
+      if (ms > 0) await Future.delayed(Duration(milliseconds: ms));
+      return seq == _seq;
+    }
+
     await speak(exerciseName);
-    await Future.delayed(const Duration(milliseconds: 800));
+    if (!await gate(800)) return;
     await speak('开始');
-    await Future.delayed(const Duration(milliseconds: 600));
+    if (!await gate(600)) return;
     await speak('3');
-    await Future.delayed(const Duration(milliseconds: 700));
+    if (!await gate(700)) return;
     await speak('2');
-    await Future.delayed(const Duration(milliseconds: 700));
+    if (!await gate(700)) return;
     await speak('1');
-    await Future.delayed(const Duration(milliseconds: 500));
+    if (!await gate(500)) return;
     await speak('第${_numberToChinese(setNumber)}组');
   }
 
   Future<void> announceSetEnd(int setNumber) async {
     if (!enabled) return;
+    final seq = ++_seq;
     await _ensureInit();
+    if (seq != _seq) return;
     await speak('第${_numberToChinese(setNumber)}组已结束');
   }
 
   Future<void> announceWorkoutDone() async {
     if (!enabled) return;
+    final seq = ++_seq;
     await _ensureInit();
+    if (seq != _seq) return;
     await speak('训练完成，辛苦了');
   }
 

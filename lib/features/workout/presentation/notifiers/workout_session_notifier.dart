@@ -342,21 +342,44 @@ class WorkoutSessionNotifier extends StateNotifier<WorkoutSessionState> {
   }
 
   /// 下一个动作
+  ///
+  /// 走完最后一个动作**不等于练完**：还有下一轮就回到第一个动作接着练。
   void nextExercise() {
     _stopAutoMode();
-    final nextIndex = state.currentSlotIndex + 1;
-    if (nextIndex >= state.slots.length) {
-      state = state.copyWith(isComplete: true);
-    } else {
-      state = state.copyWith(
-        currentSlotIndex: nextIndex,
-        currentSetIndex: 0,
-        clearLastReps: true,
-        clearLastWeight: true,
-        clearLastDuration: true,
-      );
-      // 切过去的动作是计时类 → 直接开始倒计时
-      _autoStartTimedIfNeeded();
+    final step = decideNextStep(
+      slotIndex: state.currentSlotIndex,
+      slotCount: state.slots.length,
+      round: state.currentRound,
+      totalRounds: state.totalRounds,
+    );
+
+    switch (step) {
+      case NextStep.finish:
+        state = state.copyWith(isComplete: true);
+        NotificationService().hideWorkoutOngoing();
+        return;
+      case NextStep.nextRound:
+        state = state.copyWith(
+          currentRound: state.currentRound + 1,
+          currentSlotIndex: 0,
+          currentSetIndex: 0,
+          clearLastReps: true,
+          clearLastWeight: true,
+          clearLastDuration: true,
+        );
+        _startRest(state.restLongSec, isRoundBreak: true);
+        if (!state.isResting) _autoStartTimedIfNeeded();
+        return;
+      case NextStep.nextSlot:
+        state = state.copyWith(
+          currentSlotIndex: state.currentSlotIndex + 1,
+          currentSetIndex: 0,
+          clearLastReps: true,
+          clearLastWeight: true,
+          clearLastDuration: true,
+        );
+        // 切过去的动作是计时类 → 直接开始倒计时
+        _autoStartTimedIfNeeded();
     }
   }
 

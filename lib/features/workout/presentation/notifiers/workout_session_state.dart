@@ -180,3 +180,21 @@ class WorkoutSessionState {
     return slots.map((s) => s.targetSets).fold(1, (a, b) => a > b ? a : b);
   }
 }
+
+
+/// 点「下一个动作」时该往哪走
+///
+/// 之前直接 `slotIndex+1 >= slots.length → isComplete`，把轮数吃掉了：
+/// 跟练计划第 1 轮走完 4 个动作就整场结束，用户明明写着"做 3 轮"。
+enum NextStep { nextSlot, nextRound, finish }
+
+NextStep decideNextStep({
+  required int slotIndex,
+  required int slotCount,
+  required int round,
+  required int totalRounds,
+}) {
+  if (slotIndex + 1 < slotCount) return NextStep.nextSlot;
+  if (round >= totalRounds) return NextStep.finish;
+  return NextStep.nextRound;
+}
