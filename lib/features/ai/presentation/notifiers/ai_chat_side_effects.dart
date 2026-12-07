@@ -23,7 +23,7 @@ void applyAiToolSideEffects(Ref ref, AiToolCall call) {
   ref.invalidate(exerciseRepoProvider);
   ref.invalidate(bodyMetricRepoProvider);
   // 计划列表：教练能建 / 改 / 删计划，计划页必须跟着变
-  ref.invalidate(planListProvider);
+  invalidatePlanViews(ref.invalidate);
 
   // 提醒开关：内存态要跟设置页实时对齐（不只是重查）
   if (call.name == AiToolSpecs.setReminder) {

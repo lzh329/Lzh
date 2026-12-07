@@ -143,6 +143,7 @@ class AiToolLibraryWriters extends AiToolHandler {
       difficulty: command.difficulty,
       focus: command.focus,
       minutes: command.minutes,
+      rounds: command.rounds,
       description: command.description,
       items: items,
     );

@@ -6,6 +6,9 @@ class WorkoutTemplateEntity {
   final String focus; // 已废弃（界面不再展示/输入），保留字段仅为兼容旧库
   final String type; // strength（力量）/ cardio（有氧）
   final int minutes;
+
+  /// 整段动作做几轮（1 = 各按自己的组数走一遍）
+  final int rounds;
   final String? description;
   final String accentKey; // green / orange / red / cyan / purple
   final bool isRecommended;
@@ -18,6 +21,7 @@ class WorkoutTemplateEntity {
     required this.focus,
     this.type = 'strength',
     required this.minutes,
+    this.rounds = 1,
     this.description,
     this.accentKey = 'green',
     this.isRecommended = false,

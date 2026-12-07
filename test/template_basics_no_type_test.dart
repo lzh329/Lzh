@@ -15,6 +15,7 @@ void main() {
           minutes: 15,
           onDifficulty: (_) {},
           onMinutes: (_) {},
+        onRounds: (_) {},
         ),
       ),
     ));

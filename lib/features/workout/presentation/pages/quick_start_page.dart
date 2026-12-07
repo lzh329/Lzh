@@ -42,12 +42,15 @@ class _QuickStartPageState extends ConsumerState<QuickStartPage> {
     setState(() => _starting = true);
 
     try {
+      // 模板轮数：整段动作做几轮。引擎按"最大组数"决定轮数，
+      // 所以把每个动作的组数抬到 max(轮数, 原组数) —— 不改引擎口径。
+      final rounds = template.rounds < 1 ? 1 : template.rounds;
       final slots = template.items
           .map((i) => ExerciseSlot(
                 exerciseId: i.exerciseId,
                 exerciseName: i.exerciseName,
                 category: i.category,
-                targetSets: i.targetSets,
+                targetSets: i.targetSets > rounds ? i.targetSets : rounds,
                 targetReps: i.targetReps,
                 targetDurationSec: i.targetDurationSec,
               ))

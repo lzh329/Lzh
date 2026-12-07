@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:fittrack/core/providers.dart';
-import 'package:fittrack/features/plan/domain/entities/plan_entity.dart';
+import 'package:fittrack/features/plan/presentation/plan_providers.dart';
 
 import 'package:fittrack/core/theme/app_colors.dart';
 
-final _plansProvider = FutureProvider<List<PlanEntity>>(
-  (ref) => ref.watch(planRepoProvider).getAll(),
-);
+// 曾经这里是私有 provider：删除计划后只 invalidate 了 planListProvider，
+// 这个分段还拿着旧列表 —— 用户看到"删了没消失"。
+
 
 /// 训练页「计划」分段 —— 周排期训练计划
 class PlanSegment extends ConsumerWidget {
@@ -18,7 +17,7 @@ class PlanSegment extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final async = ref.watch(_plansProvider);
+    final async = ref.watch(planListProvider);
     final theme = Theme.of(context);
 
     return async.when(

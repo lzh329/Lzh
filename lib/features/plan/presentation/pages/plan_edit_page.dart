@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:fittrack/core/providers.dart';
+import 'package:fittrack/features/plan/presentation/plan_providers.dart';
 import 'package:fittrack/core/theme/app_theme.dart';
 import 'package:fittrack/features/exercise/domain/entities/exercise.dart';
 import 'package:fittrack/features/plan/domain/entities/plan_entity.dart';
@@ -747,7 +748,10 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
         await repo.saveDays(plan.id, days);
       }
 
-      if (mounted) Navigator.pop(context, true);
+      if (mounted) {
+        invalidatePlanViews(ref.invalidate);
+        Navigator.pop(context, true);
+      }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

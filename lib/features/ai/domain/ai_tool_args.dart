@@ -791,8 +791,16 @@ class AiToolArgs {
       minutes: templateMinutes(args),
       description: optionalTemplateDescription(args),
       items: templateItems(args),
+      rounds: templateRounds(args),
       createMissingExercises: createMissingExercises(args),
     );
+  }
+
+  /// 模板轮数（1~10，默认 1）
+  static int templateRounds(Map<String, dynamic> args) {
+    final raw = args['rounds'];
+    final v = raw is int ? raw : int.tryParse('${raw ?? ''}');
+    return v == null ? 1 : v.clamp(1, 10);
   }
 
   /// 一次最多新增的动作数（再多就该拆成两轮说；create_exercises 用）

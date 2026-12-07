@@ -182,7 +182,11 @@ const List<Map<String, dynamic>> mergedWriteDefs = [
     'type': 'function',
     'function': {
       'name': AiMergedTools.template,
-      'description': '训练模板：create 新建 / delete 删除。',
+      'description': '训练模板：create 新建 / delete 删除。'
+          '模板 = **只存一套动作**，不带星期几、不排周计划。'
+          '用户说"存成模板""这套动作""练一次"用这个；'
+          '说"计划""一周练几次""周几练什么"必须用 plan 工具，不要建模板。'
+          '如果用户只是想让你列一下动作、还没说要存，先别建，问一句。',
       'parameters': {
         'type': 'object',
         'properties': {
@@ -197,6 +201,11 @@ const List<Map<String, dynamic>> mergedWriteDefs = [
             'description': '难度（create 用，默认入门）',
           },
           'minutes': {'type': 'integer', 'description': '预计时长（分钟）'},
+          'rounds': {
+            'type': 'integer',
+            'description': '整段动作做几轮（1~10，默认 1）：'
+                '用户说"这套动作做 3 轮"就传 3',
+          },
           'items': {
             'type': 'array',
             'description': '动作清单（create 用，1~40 项）',
@@ -228,7 +237,8 @@ const List<Map<String, dynamic>> mergedWriteDefs = [
       'description': '训练计划（按周排期）：create 新建 / update 改某几天或改名 '
           '/ delete 删除 / activate 设为当前计划。'
           '「一周三练」「周一练胸周三练背」这类需求用 create；'
-          '只是想练一次不排期的用 workout；查现有计划用 query_plans。',
+          '只是想练一次不排期的用 workout；查现有计划用 query_plans。'
+          '**带星期几的一定用这个，不要用 template**（模板没有周排期）。',
       'parameters': {
         'type': 'object',
         'properties': {

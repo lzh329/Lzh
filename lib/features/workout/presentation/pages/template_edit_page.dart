@@ -27,6 +27,7 @@ class _TemplateEditPageState extends ConsumerState<TemplateEditPage> {
 
   String _existingFocus = '全身'; // focus 已不展示，编辑时沿用旧值
   int _minutes = 15;
+  int _rounds = 1;
   final List<EditItem> _items = [];
   bool _loading = false;
   bool _saving = false;
@@ -53,6 +54,7 @@ class _TemplateEditPageState extends ConsumerState<TemplateEditPage> {
         _difficulty = t.difficulty;
         _existingFocus = t.focus;
         _minutes = t.minutes;
+        _rounds = t.rounds;
         _items
           ..clear()
           ..addAll(t.items.map((i) => EditItem(
@@ -103,6 +105,7 @@ class _TemplateEditPageState extends ConsumerState<TemplateEditPage> {
           focus: _existingFocus,
           type: derivedType,
           minutes: _minutes,
+          rounds: _rounds,
           description: desc.isEmpty ? null : desc,
           items: inputs,
         );
@@ -114,6 +117,7 @@ class _TemplateEditPageState extends ConsumerState<TemplateEditPage> {
           focus: _existingFocus,
           type: derivedType,
           minutes: _minutes,
+          rounds: _rounds,
           description: desc.isEmpty ? null : desc,
           items: inputs,
         );
@@ -227,6 +231,8 @@ class _TemplateEditPageState extends ConsumerState<TemplateEditPage> {
             minutes: _minutes,
             onDifficulty: (d) => setState(() => _difficulty = d),
             onMinutes: (m) => setState(() => _minutes = m),
+            rounds: _rounds,
+            onRounds: (r) => setState(() => _rounds = r),
           ),
           const SizedBox(height: 10),
           TemplateItemsList(

@@ -175,7 +175,9 @@ void main() {
     expect(find.text('本周时长'), findsOneWidget);
     expect(find.text('连续训练'), findsOneWidget);
     expect(find.text('1'), findsWidgets);
-    expect(find.text('12'), findsOneWidget);
+    // 用 findsWidgets 而不是 findsOneWidget：日期条在"本周跨到 12 号"时
+    // 也会出现一个 12（今天=周一时必现），这是真机数据的正常情况
+    expect(find.text('12'), findsWidgets);
   });
 
   testWidgets('今天无记录、本周一有记录 → 首屏仍停在今天（不自动跳日期）', (tester) async {

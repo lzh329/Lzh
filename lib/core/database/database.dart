@@ -276,6 +276,9 @@ class WorkoutTemplates extends Table {
   /// `focus` 列保留不删（兼容风险），但代码不再读它。
   TextColumn get type => text().withDefault(const Constant('strength'))();
   IntColumn get minutes => integer().withDefault(const Constant(15))();
+
+  /// 整段动作做几轮（跟练式循环；1 = 每个动作按自己的组数做一遍）
+  IntColumn get rounds => integer().withDefault(const Constant(1))();
   TextColumn get description => text().nullable()();
   TextColumn get accentKey => text().withDefault(const Constant('green'))();
   BoolColumn get isRecommended =>
@@ -468,7 +471,7 @@ class CoachMemories extends Table {
 /// 单独提成常量是为了让启动期健探测（`database_health.dart` 读文件头
 /// `user_version` 判断 marker 是否僵尸）与真实版本**不可能不同步** ——
 /// 硬编码两份版本号迟早会漂，而漂了的后果是把健康库误判成失败库。
-const int kSchemaVersion = 34;
+const int kSchemaVersion = 35;
 
 /// 是否在建库/迁移时导入全量动作目录（1254 条）
 ///
@@ -868,6 +871,14 @@ class AppDatabase extends _$AppDatabase {
                 step = 'addColumn:countdown_voice_mode';
                 await addColumnIfNotExists(
                     m, userSettings, userSettings.countdownVoiceMode);
+              }
+            }
+
+            // v35：训练模板支持"整段做几轮"
+            if (from < 35) {
+              if (await _tableExists(this, 'workout_templates')) {
+                step = 'addColumn:workout_templates.rounds';
+                await addColumnIfNotExists(m, workoutTemplates, workoutTemplates.rounds);
               }
             }
 

@@ -24,8 +24,17 @@ class WorkoutTemplateRepositoryImpl implements WorkoutTemplateRepository {
         .get();
     if (templates.isEmpty) return const [];
 
-    final items = await db.select(db.workoutTemplateExercises).get();
-    final exercises = await db.select(db.exercises).get();
+    // 只取用到的那几行：之前 `select(exercises).get()` 会把 1200 多条目录
+    // 动作全查出来建实体，模板一多、每次刷新都在白跑
+    final ids = templates.map((t) => t.id).toSet();
+    final items = await (db.select(db.workoutTemplateExercises)
+          ..where((i) => i.templateId.isIn(ids)))
+        .get();
+    final exIds = items.map((i) => i.exerciseId).toSet();
+    final exercises = exIds.isEmpty
+        ? const <Exercise>[]
+        : await (db.select(db.exercises)..where((e) => e.id.isIn(exIds)))
+            .get();
     final exById = {for (final e in exercises) e.id: e};
 
     return templates.map((t) {
@@ -38,6 +47,7 @@ class WorkoutTemplateRepositoryImpl implements WorkoutTemplateRepository {
         focus: t.focus,
         type: t.type,
         minutes: t.minutes,
+        rounds: t.rounds,
         description: t.description,
         accentKey: t.accentKey,
         isRecommended: t.isRecommended,
@@ -73,6 +83,7 @@ class WorkoutTemplateRepositoryImpl implements WorkoutTemplateRepository {
     required String focus,
     String type = 'strength',
     required int minutes,
+    int rounds = 1,
     String? description,
     required List<TemplateItemInput> items,
   }) async {
@@ -84,6 +95,7 @@ class WorkoutTemplateRepositoryImpl implements WorkoutTemplateRepository {
               focus: focus,
               type: Value(type),
               minutes: Value(minutes),
+              rounds: Value(rounds),
               description: Value(description),
               isRecommended: const Value(false),
             ),
@@ -101,6 +113,7 @@ class WorkoutTemplateRepositoryImpl implements WorkoutTemplateRepository {
     required String focus,
     String type = 'strength',
     required int minutes,
+    int rounds = 1,
     String? description,
     required List<TemplateItemInput> items,
   }) async {
@@ -112,6 +125,7 @@ class WorkoutTemplateRepositoryImpl implements WorkoutTemplateRepository {
         focus: Value(focus),
         type: Value(type),
         minutes: Value(minutes),
+        rounds: Value(rounds),
         description: Value(description),
       ));
       await (db.delete(db.workoutTemplateExercises)

@@ -30,6 +30,11 @@ class MyTemplatesSectionState extends State<MyTemplatesSection> {
   /// 已收起的档位（默认全展开：用户来这里就是要点自己的模板）
   final Set<String> _collapsed = {};
 
+  /// 一档超过这个数就先只渲染这么多 —— 模板攒到几十个时，一次性 build
+  /// 全部卡片会明显卡顿（每张卡都带封面图/胶囊），先给 10 张，想看再展开。
+  static const _pageSize = 10;
+  final Set<String> _expandedGroups = {};
+
   @override
   Widget build(BuildContext context) {
     final list = widget.templates;
@@ -124,7 +129,28 @@ class MyTemplatesSectionState extends State<MyTemplatesSection> {
             }
           }),
         ),
-        if (!collapsed) ...list.map(_card),
+        if (!collapsed) ...[
+          ...(_expandedGroups.contains(difficulty)
+                  ? list
+                  : list.take(_pageSize))
+              .map(_card),
+          if (!_expandedGroups.contains(difficulty) && list.length > _pageSize)
+            Padding(
+              padding: const EdgeInsets.only(top: 4, bottom: 6),
+              child: Center(
+                child: TextButton(
+                  onPressed: () =>
+                      setState(() => _expandedGroups.add(difficulty)),
+                  style: TextButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    foregroundColor: AppColors.textSecondary,
+                    textStyle: const TextStyle(fontSize: 12),
+                  ),
+                  child: Text('还有 ${list.length - _pageSize} 个，展开全部'),
+                ),
+              ),
+            ),
+        ],
       ],
     );
   }

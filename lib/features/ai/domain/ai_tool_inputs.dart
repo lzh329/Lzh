@@ -356,6 +356,9 @@ class AiTemplateCommand {
   final String? description;
   final List<AiTemplateItemInput> items;
 
+  /// 整段动作做几轮（1 = 各按自己的组数走一遍）
+  final int rounds;
+
   /// 为 true 时，items 里库里没有的动作会在**同一次确认**里先创建再建模板
   ///
   /// 默认 false = 保持原行为（缺动作直接报错，让模型先 create_exercise）。
@@ -368,6 +371,7 @@ class AiTemplateCommand {
     required this.minutes,
     this.description,
     required this.items,
+    this.rounds = 1,
     this.createMissingExercises = false,
   });
 
@@ -420,7 +424,8 @@ class AiTemplateCommand {
       ];
 
   String detailWith({int missingCount = 0}) {
-    final base = '新建模板：$name · $difficulty · ${items.length} 个动作 · '
+    final roundsPart = rounds > 1 ? ' × $rounds 轮' : '';
+    final base = '新建模板：$name · $difficulty · ${items.length} 个动作$roundsPart · '
         '约 $minutes 分钟';
     return missingCount > 0 ? '$base（含新建 $missingCount 个动作）' : base;
   }

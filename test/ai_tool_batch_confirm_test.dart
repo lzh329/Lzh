@@ -603,6 +603,7 @@ class _MemoryTemplateRepo implements WorkoutTemplateRepository {
     required String focus,
     String type = 'strength',
     required int minutes,
+    int rounds = 1,
     String? description,
     required List<TemplateItemInput> items,
   }) async {
@@ -618,6 +619,7 @@ class _MemoryTemplateRepo implements WorkoutTemplateRepository {
     required String focus,
     String type = 'strength',
     required int minutes,
+    int rounds = 1,
     String? description,
     required List<TemplateItemInput> items,
   }) async {}

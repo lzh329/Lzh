@@ -60,7 +60,7 @@ class _PlanDetailPageState extends ConsumerState<PlanDetailPage> {
     if (ok != true || !mounted) return;
 
     await ref.read(planRepoProvider).delete(plan.id);
-    ref.invalidate(planListProvider);
+    invalidatePlanViews(ref.invalidate);
     if (!mounted) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()

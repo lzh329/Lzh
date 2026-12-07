@@ -33,7 +33,7 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
   /// 数据写完的重拉：FutureProvider 不会因为 setState 重新求值，
   /// 只 setState 的写法会让新建 / 删除后的列表停在旧数据上
   void _refresh() {
-    ref.invalidate(planListProvider);
+    invalidatePlanViews(ref.invalidate);
     if (mounted) setState(() {});
   }
 

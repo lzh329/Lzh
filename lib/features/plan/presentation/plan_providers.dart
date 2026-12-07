@@ -11,3 +11,15 @@ import 'package:fittrack/features/plan/domain/entities/plan_entity.dart';
 final planListProvider = FutureProvider<List<PlanEntity>>(
   (ref) => ref.watch(planRepoProvider).getAll(),
 );
+
+
+/// 计划被增删改后，把所有"看着计划"的界面一起失效
+///
+/// 只失效 [planListProvider] 是不够的：首页计划卡吃的是 dashboardDataProvider，
+/// 训练页的「计划」分段以前还有个私有 provider —— 结果是"删掉了但列表还在"。
+///
+/// 传 `ref.invalidate` 即可，WidgetRef / Ref / ProviderContainer 都能用。
+void invalidatePlanViews(void Function(ProviderOrFamily) invalidate) {
+  invalidate(planListProvider);
+  invalidate(dashboardDataProvider);
+}

@@ -18,6 +18,8 @@ class TemplateBasicsSection extends StatelessWidget {
 
   final ValueChanged<String> onDifficulty;
   final ValueChanged<int> onMinutes;
+  final int rounds;
+  final ValueChanged<int> onRounds;
 
   const TemplateBasicsSection({
     super.key,
@@ -27,6 +29,8 @@ class TemplateBasicsSection extends StatelessWidget {
     required this.minutes,
     required this.onDifficulty,
     required this.onMinutes,
+    this.rounds = 1,
+    required this.onRounds,
   });
 
   @override
@@ -71,6 +75,25 @@ class TemplateBasicsSection extends StatelessWidget {
             onChanged: (v) => onMinutes(v.round()),
           ),
         ],
+        Row(
+          children: [
+            const TemplateSectionLabel('整段做几轮'),
+            const Spacer(),
+            IconButton(
+              onPressed: rounds > 1 ? () => onRounds(rounds - 1) : null,
+              visualDensity: VisualDensity.compact,
+              icon: const Icon(Icons.remove_circle_outline, size: 20),
+            ),
+            Text('$rounds 轮',
+                style: const TextStyle(
+                    fontSize: 13, fontWeight: FontWeight.w600)),
+            IconButton(
+              onPressed: rounds < 10 ? () => onRounds(rounds + 1) : null,
+              visualDensity: VisualDensity.compact,
+              icon: const Icon(Icons.add_circle_outline, size: 20),
+            ),
+          ],
+        ),
         TextField(
           controller: descCtrl,
           maxLength: 40,
