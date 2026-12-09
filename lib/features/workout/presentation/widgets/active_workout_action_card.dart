@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'active_workout_style.dart';
 
 import 'package:fittrack/core/theme/app_colors.dart';
+import 'package:fittrack/features/exercise/presentation/widgets/exercise_move_demo.dart';
 
 /// 训练执行页中部主区大卡片（Keep「训练中」风格）。
 ///
@@ -39,6 +40,9 @@ class ActiveWorkoutActionCard extends StatelessWidget {
   /// 本次休息总时长（用于休息态环形进度）
   final int restTotalSec;
 
+  /// 动作演示资源目录（null = 这个动作没有配图，不显示演示位）
+  final String? demoAsset;
+
   /// 点击「跳过休息」
   final VoidCallback onSkipRest;
 
@@ -55,6 +59,7 @@ class ActiveWorkoutActionCard extends StatelessWidget {
     required this.targetReps,
     required this.displaySeconds,
     this.restTotalSec = 0,
+    this.demoAsset,
     required this.onSkipRest,
   });
 
@@ -75,6 +80,13 @@ class ActiveWorkoutActionCard extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
+          // 演示小窗：钉在右上角，不参与主内容的纵向排版
+          if (demoAsset != null)
+            Positioned(
+              top: 10,
+              right: 10,
+              child: ExerciseMoveDemo(assetDir: demoAsset!, size: 92),
+            ),
           Center(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),

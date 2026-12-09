@@ -6,6 +6,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:fittrack/features/workout/presentation/notifiers/workout_session_notifier.dart';
+import 'package:fittrack/features/exercise/data/exercise_demo_assets.dart';
 import 'package:fittrack/features/workout/presentation/widgets/active_workout_action_card.dart';
 import 'package:fittrack/features/workout/presentation/widgets/active_workout_complete_view.dart';
 import 'package:fittrack/features/workout/presentation/widgets/active_workout_entry_panel.dart';
@@ -232,6 +233,7 @@ class _WorkoutActivePageState extends ConsumerState<WorkoutActivePage>
                           displaySeconds:
                               _displaySeconds(sessionState, slot, isTimed),
                           restTotalSec: sessionState.restDurationSec,
+                          demoAsset: demoAssetFor(slot.exerciseName),
                           onSkipRest: () => notifier.stopRest(),
                         ),
                       ),

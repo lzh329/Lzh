@@ -1,7 +1,7 @@
 name: fittrack
 description: 简瘦 - 个人减肥锻炼记录 App
 publish_to: 'none'
-version: 2.8.0+2032
+version: 2.8.1+2033
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -70,6 +70,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/
+    - assets/exercise_demo/
     - assets/js.jpg
     - assets/planet/
     - assets/guga/
