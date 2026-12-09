@@ -5,7 +5,6 @@ import 'package:fittrack/core/widgets/shimmer.dart';
 import 'package:fittrack/core/theme/app_theme.dart';
 import 'package:fittrack/features/exercise/domain/entities/exercise.dart';
 import 'package:fittrack/features/exercise/domain/repositories/exercise_repository.dart';
-import 'package:fittrack/features/exercise/presentation/widgets/exercise_guide_sheet.dart';
 
 import 'package:fittrack/core/theme/app_colors.dart';
 
@@ -129,15 +128,11 @@ class _ExerciseManagePageState extends ConsumerState<ExerciseManagePage> {
                         style: theme.textTheme.bodySmall
                             ?.copyWith(color: AppColors.textTertiary),
                       ),
-                      onTap: () =>
-                          showExerciseGuide(context, exerciseName: ex.name),
                       // 所有动作都有菜单：分类是"我的动作库怎么归类"，
                       // 不该因为是内置动作就不让改
                       trailing: PopupMenuButton<String>(
                         onSelected: (action) {
                           switch (action) {
-                            case 'guide':
-                              showExerciseGuide(context, exerciseName: ex.name);
                             case 'category':
                               _showCategoryDialog(context, ex);
                             case 'edit':
@@ -147,8 +142,6 @@ class _ExerciseManagePageState extends ConsumerState<ExerciseManagePage> {
                           }
                         },
                         itemBuilder: (_) => [
-                          const PopupMenuItem(
-                              value: 'guide', child: Text('看示范/要点')),
                           const PopupMenuItem(
                               value: 'category', child: Text('改分类')),
                           if (ex.isCustom) ...[

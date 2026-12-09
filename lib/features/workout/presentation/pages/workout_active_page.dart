@@ -10,8 +10,6 @@ import 'package:fittrack/features/workout/presentation/widgets/active_workout_ac
 import 'package:fittrack/features/workout/presentation/widgets/active_workout_complete_view.dart';
 import 'package:fittrack/features/workout/presentation/widgets/active_workout_entry_panel.dart';
 import 'package:fittrack/features/workout/presentation/widgets/active_workout_footer.dart';
-import 'package:fittrack/features/exercise/presentation/widgets/exercise_demo_backdrop.dart';
-import 'package:fittrack/features/exercise/presentation/widgets/exercise_guide_sheet.dart';
 import 'package:fittrack/features/workout/presentation/widgets/active_workout_header.dart';
 import 'package:fittrack/features/workout/presentation/widgets/active_workout_placeholder.dart';
 import 'package:fittrack/features/workout/presentation/widgets/active_workout_style.dart';
@@ -235,13 +233,6 @@ class _WorkoutActivePageState extends ConsumerState<WorkoutActivePage>
                               _displaySeconds(sessionState, slot, isTimed),
                           restTotalSec: sessionState.restDurationSec,
                           onSkipRest: () => notifier.stopRest(),
-                          onShowDemo: () => showExerciseGuide(
-                            context,
-                            exerciseName: slot.exerciseName,
-                          ),
-                          backdrop: ExerciseDemoBackdrop(
-                            exerciseName: slot.exerciseName,
-                          ),
                         ),
                       ),
                       if (nextSlot != null) ...[

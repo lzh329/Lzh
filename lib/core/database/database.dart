@@ -5,7 +5,6 @@ import 'package:path/path.dart' as p;
 import 'dart:io';
 
 import 'migration_failure_marker.dart';
-import 'exercise_library.dart';
 import 'migration_helpers.dart';
 
 part 'database.g.dart';
@@ -471,14 +470,7 @@ class CoachMemories extends Table {
 /// 单独提成常量是为了让启动期健探测（`database_health.dart` 读文件头
 /// `user_version` 判断 marker 是否僵尸）与真实版本**不可能不同步** ——
 /// 硬编码两份版本号迟早会漂，而漂了的后果是把健康库误判成失败库。
-const int kSchemaVersion = 35;
-
-/// 是否在建库/迁移时导入全量动作目录（1254 条）
-///
-/// 生产恒为 true；测试里默认关掉 —— 每个用例建库都灌 1200 多条，
-/// 整个测试套会从 1 分钟涨到 4 分钟，还会把恢复类用例拖到超时。
-/// 需要验证目录本身的用例（动作数、名字）自己打开这个开关。
-bool importCatalogLibraryOnOpen = true;
+const int kSchemaVersion = 36;
 
 /// v21 新增的 9 条索引（迁移侧定义）。
 ///
@@ -585,7 +577,6 @@ class AppDatabase extends _$AppDatabase {
         onCreate: (m) async {
           await m.createAll();
           await _seedExercises(this);
-          if (importCatalogLibraryOnOpen) await _importCatalogLibrary(this);
           await _seedFoodLibrary(this);
           await seedBuiltInTemplates(this);
         },
@@ -874,6 +865,36 @@ class AppDatabase extends _$AppDatabase {
               }
             }
 
+            // v36：动作库瘦身 —— 演示下线后，随包导入的 1200 多条目录动作
+            // 只剩"搜的时候碍事"。删掉没被任何计划/模板/训练记录引用的那些；
+            // 被引用的保留（删了历史会挂空），它们从此就是普通动作。
+            if (from < 36) {
+              // 老库（v22 那种）可能还没有这些表，逐张确认再删
+              final canClean = await _tableExists(this, 'exercises') &&
+                  await _tableExists(this, 'workout_sets') &&
+                  await _tableExists(this, 'plan_days') &&
+                  await _tableExists(this, 'workout_template_exercises');
+              if (canClean) {
+                step = 'cleanup:catalog_exercises';
+                final placeholders =
+                    List.filled(kSeedExerciseRows.length, '?').join(',');
+                await customStatement(
+                  'DELETE FROM exercises '
+                  'WHERE is_custom = 0 '
+                  '  AND name NOT IN ($placeholders) '
+                  '  AND id NOT IN (SELECT exercise_id FROM workout_sets) '
+                  '  AND id NOT IN (SELECT exercise_id FROM plan_days) '
+                  '  AND id NOT IN '
+                  '      (SELECT exercise_id FROM workout_template_exercises)',
+                  [for (final r in kSeedExerciseRows) r.$1],
+                );
+              }
+              if (await _tableExists(this, 'exercises')) {
+                // 删完把"常用动作"补齐（这一版新增了 26 条）
+                await _seedMissingExercises(this);
+              }
+            }
+
             // v35：训练模板支持"整段做几轮"
             if (from < 35) {
               if (await _tableExists(this, 'workout_templates')) {
@@ -895,44 +916,6 @@ class AppDatabase extends _$AppDatabase {
               if (await _tableExists(this, 'plans')) {
                 step = 'addColumn:plans.plan_mode';
                 await addColumnIfNotExists(m, plans, plans.planMode);
-              }
-            }
-
-            // v32：重修目录动作的中文名（v31 只翻了 18%，拆词规则改进后重来一遍）
-            //
-            // 重建而不是改行：目录行不带 catalogId，改完名字就找不回原条目了。
-            // 只删"没被人引用"的行 —— 万一用户已经把这些动作排进计划 / 练过，
-            // 保留原行（名字维持旧的），宁可留个重名也不让历史挂空。
-            if (from < 32 && importCatalogLibraryOnOpen) {
-              if (await _tableExists(this, 'exercises') &&
-                  await _tableExists(this, 'workout_sets') &&
-                  await _tableExists(this, 'plan_days') &&
-                  await _tableExists(this, 'workout_template_exercises')) {
-                step = 'rebuildCatalog:v32';
-                final placeholders =
-                    List.filled(kSeedExerciseRows.length, '?').join(',');
-                await customStatement(
-                  'DELETE FROM exercises '
-                  'WHERE is_custom = 0 '
-                  '  AND name NOT IN ($placeholders) '
-                  '  AND id NOT IN (SELECT exercise_id FROM workout_sets) '
-                  '  AND id NOT IN (SELECT exercise_id FROM plan_days) '
-                  '  AND id NOT IN '
-                  '      (SELECT exercise_id FROM workout_template_exercises)',
-                  [for (final r in kSeedExerciseRows) r.$1],
-                );
-                await _importCatalogLibrary(this);
-              }
-            }
-
-            // v31：导入 ExerciseDB 全量动作库（1255 条，去掉与内置重复的）
-            //
-            // 只插不改：老动作 id 被计划/记录引用，改名删行会让历史挂空。
-            // 用批量插入，逐条 await 在低端机上要好几秒（白屏在启动期）。
-            if (from < 31 && importCatalogLibraryOnOpen) {
-              if (await _tableExists(this, 'exercises')) {
-                step = 'importCatalog:v31';
-                await _importCatalogLibrary(this);
               }
             }
 
@@ -1005,9 +988,8 @@ QueryExecutor _openConnection() {
 /// 内置动作种子数据
 /// 内置动作表：(中文名, 分类, 肌群)
 ///
-/// 每个名字都能在 `exercise_standards.dart` 里查到对应的 ExerciseDB 条目 ——
-/// 这是"动作标准化"的底线：库里任何一条都要能看示范、有要点。
-/// 新增动作必须同时补标准条目，否则 exercise_standards_test 会红。
+/// 动作库里只留这些"常用动作"：够排计划、够记组数，搜的时候也不会被
+/// 一千多条冷门动作淹没（演示下线后，目录动作只剩干扰）。
 const kSeedExerciseRows = <(String, String, String)>[
   // 徒手
   ('俯卧撑', 'strength', '胸部'),
@@ -1056,7 +1038,66 @@ const kSeedExerciseRows = <(String, String, String)>[
   ('肩背拉伸', 'stretch', '肩部'),
   ('全身拉伸', 'stretch', '全身'),
   ('站姿体侧拉伸', 'stretch', '核心'),
+
+  // ── 常见徒手 / 核心 ──
+  ('开合跳', 'cardio', '全身'),
+  ('登山跑', 'cardio', '核心'),
+  ('高抬腿', 'cardio', '腿部'),
+  ('死虫式', 'strength', '核心'),
+  ('鸟狗式', 'strength', '核心'),
+  ('保加利亚分腿蹲', 'strength', '腿部'),
+  ('相扑深蹲', 'strength', '腿部'),
+  ('靠墙静蹲', 'strength', '腿部'),
+  ('反向卷腹', 'strength', '腹部'),
+  ('俄罗斯转体', 'strength', '腹部'),
+
+  // ── 哑铃 / 器械（家用常见） ──
+  ('哑铃卧推', 'strength', '胸部'),
+  ('哑铃深蹲', 'strength', '腿部'),
+  ('哑铃硬拉', 'strength', '背部'),
+  ('哑铃划船', 'strength', '背部'),
+  ('锤式弯举', 'strength', '肱二头肌'),
+  ('仰卧臂屈伸', 'strength', '肱三头肌'),
+  ('面拉', 'strength', '肩部'),
+  ('直臂下压', 'strength', '背部'),
+  ('壶铃摇摆', 'strength', '全身'),
+
+  // ── 有氧 ──
+  ('快走', 'cardio', '全身'),
+  ('爬楼梯', 'cardio', '腿部'),
+  ('动感单车', 'cardio', '腿部'),
+
+  // ── 拉伸 ──
+  ('猫牛式', 'stretch', '背部'),
+  ('髋屈肌拉伸', 'stretch', '腿部'),
+  ('胸部拉伸', 'stretch', '胸部'),
+  ('腘绳肌拉伸', 'stretch', '腿部'),
 ];
+
+/// 补齐内置动作：按名字查重，只插缺的
+///
+/// 老库升级（v36）和"以后再加常用动作"都靠它 —— 不能用 [_seedExercises]，
+/// 那是给全新库用的，会把用户的动作库灌成两份。
+Future<void> _seedMissingExercises(AppDatabase db) async {
+  final existing = (await db.customSelect('SELECT name FROM exercises').get())
+      .map((r) => r.data['name'] as String)
+      .toSet();
+  final missing = kSeedExerciseRows.where((r) => !existing.contains(r.$1));
+  if (missing.isEmpty) return;
+  await db.batch((b) {
+    for (final r in missing) {
+      b.insert(
+        db.exercises,
+        ExercisesCompanion.insert(
+          name: r.$1,
+          category: r.$2,
+          muscleGroup: Value(r.$3),
+          isCustom: const Value(false),
+        ),
+      );
+    }
+  });
+}
 
 Future<void> _seedExercises(AppDatabase db) async {
   for (final e in kSeedExerciseRows) {
@@ -1073,39 +1114,6 @@ Future<void> _seedExercises(AppDatabase db) async {
     'UPDATE exercises SET default_duration_sec = 30 '
     "WHERE name = '平板支撑' AND default_duration_sec IS NULL",
   );
-}
-
-/// 把随包的全量动作目录灌进 `exercises`（按名字查重，可重复执行）
-///
-/// 内置那 43 条人工整理过（有中文要点、分类更细），所以已经在库里的名字跳过；
-/// 目录里跟内置重复的动作在建表时就已经被剔除（见生成脚本），不会出现两个"深蹲"。
-Future<void> _importCatalogLibrary(AppDatabase db) async {
-  final rows = await loadCatalogLibrary();
-  if (rows.isEmpty) return;
-
-  final existing = (await db.customSelect('SELECT name FROM exercises').get())
-      .map((r) => r.data['name'] as String)
-      .toSet();
-
-  final fresh = [
-    for (final r in rows)
-      if (!existing.contains(r.name)) r,
-  ];
-  if (fresh.isEmpty) return;
-
-  await db.batch((b) {
-    for (final r in fresh) {
-      b.insert(
-        db.exercises,
-        ExercisesCompanion.insert(
-          name: r.name,
-          category: r.category,
-          muscleGroup: Value(r.muscleGroup),
-          isCustom: const Value(false),
-        ),
-      );
-    }
-  });
 }
 
 /// 内置食物库种子数据（每100g热量kcal）

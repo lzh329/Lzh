@@ -43,13 +43,13 @@ class ActiveWorkoutActionCard extends StatelessWidget {
   final VoidCallback onSkipRest;
 
   /// 点击「看示范」；为 null 时不显示（没有标准内容的动作）
-  final VoidCallback? onShowDemo;
+
 
   /// 铺在整张卡片背后的动图（动作示范）
   ///
   /// 由页面传进来而不是卡片自己 watch：卡片保持纯展示，测试不必套 ProviderScope；
   /// 没有示范时传 null，卡片外观与以前完全一致。
-  final Widget? backdrop;
+
 
   const ActiveWorkoutActionCard({
     super.key,
@@ -64,8 +64,6 @@ class ActiveWorkoutActionCard extends StatelessWidget {
     required this.displaySeconds,
     this.restTotalSec = 0,
     required this.onSkipRest,
-    this.onShowDemo,
-    this.backdrop,
   });
 
   @override
@@ -85,24 +83,6 @@ class ActiveWorkoutActionCard extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          if (backdrop != null) Positioned.fill(child: backdrop!),
-          if (backdrop != null)
-            // 只在顶部盖一层很轻的白色渐变：动作名压在图的人头上时还要读得清，
-            // 中下部的倒计时区域保持通透（遮罩盖满会把动图洗没）
-            const Positioned.fill(
-              child: IgnorePointer(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      stops: [0, 0.42],
-                      colors: [Color(0xCCFFFFFF), Color(0x00FFFFFF)],
-                    ),
-                  ),
-                ),
-              ),
-            ),
           Center(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -130,21 +110,6 @@ class ActiveWorkoutActionCard extends StatelessWidget {
                       color: ActiveWorkoutStyle.textSecondary,
                     ),
                   ),
-                  if (onShowDemo != null) ...[
-                    const SizedBox(height: 2),
-                    TextButton.icon(
-                      onPressed: onShowDemo,
-                      icon: const Icon(Icons.play_circle_outline, size: 15),
-                      label: const Text('看示范'),
-                      style: TextButton.styleFrom(
-                        foregroundColor: ActiveWorkoutStyle.textSecondary,
-                        textStyle: const TextStyle(fontSize: 12),
-                        minimumSize: const Size(0, 30),
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      ),
-                    ),
-                  ],
                   const SizedBox(height: 18),
                   Text(
                     statusText,
