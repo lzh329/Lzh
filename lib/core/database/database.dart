@@ -1074,6 +1074,27 @@ const kSeedExerciseRows = <(String, String, String)>[
   ('腘绳肌拉伸', 'stretch', '腿部'),
 ];
 
+/// 清掉没被任何计划 / 模板 / 训练记录引用的目录动作
+///
+/// v36 迁移里跑过一次，但真机上出现过"迁移没生效、列表还是 1200 条"，
+/// 所以启动时再幂等跑一次（一条 DELETE，毫秒级）。
+Future<int> pruneUnusedCatalogExercises(AppDatabase db) async {
+  final placeholders = List.filled(kSeedExerciseRows.length, '?').join(',');
+  return db.customUpdate(
+    'DELETE FROM exercises '
+    'WHERE is_custom = 0 '
+    '  AND name NOT IN ($placeholders) '
+    '  AND NOT EXISTS (SELECT 1 FROM workout_sets s '
+    '       WHERE s.exercise_id = exercises.id) '
+    '  AND NOT EXISTS (SELECT 1 FROM plan_days p '
+    '       WHERE p.exercise_id = exercises.id) '
+    '  AND NOT EXISTS (SELECT 1 FROM workout_template_exercises t '
+    '       WHERE t.exercise_id = exercises.id)',
+    variables: [for (final r in kSeedExerciseRows) Variable.withString(r.$1)],
+    updates: {db.exercises},
+  );
+}
+
 /// 补齐内置动作：按名字查重，只插缺的
 ///
 /// 老库升级（v36）和"以后再加常用动作"都靠它 —— 不能用 [_seedExercises]，

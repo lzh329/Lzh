@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/widgets/shimmer.dart';
 import 'package:fittrack/core/theme/app_theme.dart';
+import 'package:fittrack/features/exercise/data/exercise_demo_assets.dart';
+import 'package:fittrack/features/exercise/presentation/widgets/exercise_move_demo.dart';
 import 'package:fittrack/features/exercise/domain/entities/exercise.dart';
 import 'package:fittrack/features/exercise/domain/repositories/exercise_repository.dart';
 
@@ -106,22 +108,29 @@ class _ExerciseManagePageState extends ConsumerState<ExerciseManagePage> {
                     final ex = exercises[index];
                     final catColor = AppTheme.categoryColors[ex.category] ??
                         AppColors.textTertiary;
+                    // 有演示的动作：左侧直接放循环动图，点行看大图
+                    final demo = demoAssetFor(ex.name);
                     return ListTile(
                       contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-                      leading: Container(
-                        width: 36,
-                        height: 36,
-                        decoration: BoxDecoration(
-                          color: catColor.withAlpha(32),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Icon(
-                          AppTheme.categoryIcons[ex.category] ??
-                              Icons.fitness_center,
-                          color: catColor,
-                          size: 18,
-                        ),
-                      ),
+                      leading: demo != null
+                          ? ExerciseMoveDemo(assetDir: demo, size: 44)
+                          : Container(
+                              width: 36,
+                              height: 36,
+                              decoration: BoxDecoration(
+                                color: catColor.withAlpha(32),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Icon(
+                                AppTheme.categoryIcons[ex.category] ??
+                                    Icons.fitness_center,
+                                color: catColor,
+                                size: 18,
+                              ),
+                            ),
+                      onTap: demo == null
+                          ? null
+                          : () => _showDemoDialog(context, ex.name, demo),
                       title: Text(ex.name, style: theme.textTheme.bodyLarge),
                       subtitle: Text(
                         '${AppTheme.categoryLabels[ex.category] ?? ex.category}${ex.muscleGroup != null ? ' · ${ex.muscleGroup}' : ''}',
@@ -133,6 +142,8 @@ class _ExerciseManagePageState extends ConsumerState<ExerciseManagePage> {
                       trailing: PopupMenuButton<String>(
                         onSelected: (action) {
                           switch (action) {
+                            case 'demo':
+                              _showDemoDialog(context, ex.name, demo!);
                             case 'category':
                               _showCategoryDialog(context, ex);
                             case 'edit':
@@ -142,6 +153,9 @@ class _ExerciseManagePageState extends ConsumerState<ExerciseManagePage> {
                           }
                         },
                         itemBuilder: (_) => [
+                          if (demo != null)
+                            const PopupMenuItem(
+                                value: 'demo', child: Text('看动作')),
                           const PopupMenuItem(
                               value: 'category', child: Text('改分类')),
                           if (ex.isCustom) ...[
@@ -241,6 +255,30 @@ class _ExerciseManagePageState extends ConsumerState<ExerciseManagePage> {
   ///
   /// 分类是 JOIN 动作表取的，模板条目本身不存 category —— 所以**不需要**
   /// 同步改模板数据，但用户要知道这件事会影响到哪些模板。
+  /// 大图看动作：两帧循环，便于快速确认"这个动作长什么样"
+  void _showDemoDialog(BuildContext context, String name, String assetDir) {
+    showDialog<void>(
+      context: context,
+      builder: (_) => AlertDialog(
+        contentPadding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ExerciseMoveDemo(assetDir: assetDir, size: 220),
+            const SizedBox(height: 10),
+            Text(name, style: Theme.of(context).textTheme.titleMedium),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('知道了'),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _showCategoryDialog(BuildContext context, ExerciseEntity ex) {
     var category = ex.category;
     showDialog(

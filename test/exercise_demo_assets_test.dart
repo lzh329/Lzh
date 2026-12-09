@@ -14,9 +14,13 @@ void main() {
     expect(demoAssetFor('哑铃弯举'), 'assets/exercise_demo/curl');
   });
 
-  test('带前后缀的名字按包含匹配兜底', () {
+  test('只有"后缀加料"能命中，前缀不同算另一个动作', () {
+    // 同一个动作的补充说明 / 左右手
     expect(demoAssetFor('哑铃弯举（左）'), 'assets/exercise_demo/curl');
-    expect(demoAssetFor('徒手深蹲 3 组'), 'assets/exercise_demo/squat');
+    expect(demoAssetFor('深蹲 3 组'), 'assets/exercise_demo/squat');
+    // 前缀不同 = 另一个动作，不能套用演示
+    expect(demoAssetFor('交叉开合跳'), isNull);
+    expect(demoAssetFor('单臂哑铃弯举'), isNull);
   });
 
   test('没配图的动作返回 null（界面不显示演示位）', () {

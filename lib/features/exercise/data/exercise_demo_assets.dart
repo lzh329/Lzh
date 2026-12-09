@@ -16,9 +16,16 @@ const kExerciseDemoAssets = <String, String>{
 String? demoAssetFor(String exerciseName) {
   final exact = kExerciseDemoAssets[exerciseName];
   if (exact != null) return exact;
-  // 名字带前缀/后缀的（「哑铃弯举（左）」之类）按包含匹配兜底
+  // 只允许「后缀加料」：哑铃弯举（左）/ 深蹲 3 组 能命中，
+  // 交叉开合跳、单臂哑铃弯举这种"前缀不同 = 另一个动作"不能命中
+  // （之前用 contains，结果「交叉开合跳」被当成「开合跳」）
+  String? best;
   for (final entry in kExerciseDemoAssets.entries) {
-    if (exerciseName.contains(entry.key)) return entry.value;
+    if (exerciseName.startsWith(entry.key)) {
+      if (best == null || entry.key.length > best.length) {
+        best = entry.key;
+      }
+    }
   }
-  return null;
+  return best == null ? null : kExerciseDemoAssets[best];
 }

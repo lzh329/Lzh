@@ -54,6 +54,11 @@ Future<void> _defaultOpenDatabase() async {
   final db = AppDatabase();
   try {
     await db.customSelect('SELECT 1').get();
+    // 动作库瘦身的兜底：迁移块在真机上出现过"没生效"，这里每次启动
+    // 幂等跑一遍（一条 DELETE）。失败不影响启动 —— 动作多几条总比白屏好。
+    try {
+      await pruneUnusedCatalogExercises(db);
+    } catch (_) {}
   } finally {
     await db.close();
   }
