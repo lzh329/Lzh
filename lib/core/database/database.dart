@@ -919,7 +919,7 @@ class AppDatabase extends _$AppDatabase {
               }
             }
 
-            // v30：动作库补齐标准动作（新增的 11 条都能看示范）
+            // v30：动作库补齐标准动作（历史迁移，标准条目已随演示一起下线）
             //
             // 只插不改：老动作的 id 被 plan_days / workout_sets 引用，
             // 改名或删行都会让历史记录挂空。

@@ -42,14 +42,6 @@ class ActiveWorkoutActionCard extends StatelessWidget {
   /// 点击「跳过休息」
   final VoidCallback onSkipRest;
 
-  /// 点击「看示范」；为 null 时不显示（没有标准内容的动作）
-
-
-  /// 铺在整张卡片背后的动图（动作示范）
-  ///
-  /// 由页面传进来而不是卡片自己 watch：卡片保持纯展示，测试不必套 ProviderScope；
-  /// 没有示范时传 null，卡片外观与以前完全一致。
-
 
   const ActiveWorkoutActionCard({
     super.key,
