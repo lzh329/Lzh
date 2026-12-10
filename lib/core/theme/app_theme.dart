@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'app_colors.dart';
+import 'app_radius.dart';
 
 class AppTheme {
   /// 全站唯一主题：浅色。
+  ///
+  /// 圆角一律走 [AppRadius]（卡片 16 / 按钮 12 / 弹层 24）——不要再写裸数值。
   static ThemeData get light => ThemeData(
         useMaterial3: true,
         brightness: Brightness.light,
@@ -47,13 +50,13 @@ class AppTheme {
           ),
           iconTheme: IconThemeData(color: AppColors.textPrimary),
         ),
-        cardTheme: CardThemeData(
+        cardTheme: const CardThemeData(
           elevation: 0,
           color: AppColors.surface,
           surfaceTintColor: Colors.transparent,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-            side: const BorderSide(color: AppColors.border),
+            borderRadius: AppRadius.rLg,
+            side: BorderSide(color: AppColors.border),
           ),
         ),
         floatingActionButtonTheme: const FloatingActionButtonThemeData(
@@ -61,28 +64,28 @@ class AppTheme {
           backgroundColor: AppColors.primary,
           foregroundColor: AppColors.onPrimary,
         ),
-        inputDecorationTheme: InputDecorationTheme(
+        inputDecorationTheme: const InputDecorationTheme(
           filled: true,
           fillColor: AppColors.surfaceAlt,
-          hintStyle: const TextStyle(color: AppColors.textTertiary),
-          labelStyle: const TextStyle(color: AppColors.textSecondary),
+          hintStyle: TextStyle(color: AppColors.textTertiary),
+          labelStyle: TextStyle(color: AppColors.textSecondary),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: AppColors.border),
+            borderRadius: AppRadius.rMd,
+            borderSide: BorderSide(color: AppColors.border),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: AppColors.border),
+            borderRadius: AppRadius.rMd,
+            borderSide: BorderSide(color: AppColors.border),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+            borderRadius: AppRadius.rMd,
+            borderSide: BorderSide(color: AppColors.primary, width: 1.5),
           ),
           errorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: AppColors.danger),
+            borderRadius: AppRadius.rMd,
+            borderSide: BorderSide(color: AppColors.danger),
           ),
-          contentPadding: const EdgeInsets.symmetric(
+          contentPadding: EdgeInsets.symmetric(
             horizontal: 16,
             vertical: 12,
           ),
@@ -117,48 +120,50 @@ class AppTheme {
           elevation: 0,
           modalElevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(AppRadius.xl),
+            ),
           ),
         ),
-        dialogTheme: DialogThemeData(
+        dialogTheme: const DialogThemeData(
           backgroundColor: AppColors.surface,
           surfaceTintColor: Colors.transparent,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: AppRadius.rXl,
           ),
           elevation: 8,
-          titleTextStyle: const TextStyle(
+          titleTextStyle: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w600,
             color: AppColors.textPrimary,
           ),
-          contentTextStyle: const TextStyle(
+          contentTextStyle: TextStyle(
             fontSize: 14,
             color: AppColors.textSecondary,
           ),
         ),
-        popupMenuTheme: PopupMenuThemeData(
+        popupMenuTheme: const PopupMenuThemeData(
           color: AppColors.surface,
           surfaceTintColor: Colors.transparent,
           elevation: 6,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-            side: const BorderSide(color: AppColors.border),
+            borderRadius: AppRadius.rLg,
+            side: BorderSide(color: AppColors.border),
           ),
-          textStyle: const TextStyle(
+          textStyle: TextStyle(
             fontSize: 14,
             color: AppColors.textPrimary,
           ),
         ),
-        chipTheme: ChipThemeData(
+        chipTheme: const ChipThemeData(
           backgroundColor: AppColors.surfaceAlt,
           selectedColor: AppColors.primary,
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: AppColors.border),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: AppRadius.rSm,
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          labelStyle: const TextStyle(
+          padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          labelStyle: TextStyle(
             fontSize: 12,
             color: AppColors.textPrimary,
           ),
@@ -174,12 +179,12 @@ class AppTheme {
           thickness: 1,
           space: 1,
         ),
-        snackBarTheme: SnackBarThemeData(
+        snackBarTheme: const SnackBarThemeData(
           behavior: SnackBarBehavior.floating,
           backgroundColor: AppColors.textPrimary,
-          contentTextStyle: const TextStyle(color: Colors.white),
+          contentTextStyle: TextStyle(color: Colors.white),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: AppRadius.rMd,
           ),
         ),
         listTileTheme: const ListTileThemeData(
