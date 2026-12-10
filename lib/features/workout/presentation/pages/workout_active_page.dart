@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:fittrack/features/workout/presentation/notifiers/workout_session_notifier.dart';
 import 'package:fittrack/features/exercise/data/exercise_demo_assets.dart';
+import 'package:fittrack/features/exercise/presentation/widgets/exercise_move_demo.dart';
 import 'package:fittrack/features/workout/presentation/widgets/active_workout_action_card.dart';
 import 'package:fittrack/features/workout/presentation/widgets/active_workout_complete_view.dart';
 import 'package:fittrack/features/workout/presentation/widgets/active_workout_entry_panel.dart';
@@ -139,6 +140,53 @@ class _WorkoutActivePageState extends ConsumerState<WorkoutActivePage>
 
   // ──────────────────────────── 构建 ────────────────────────────
 
+  /// 放大看动作：打开时暂停计时，关掉自动继续
+  ///
+  /// 训练中盯着倒计时的人不该被"点了图计时还在跑"坑到 ——
+  /// 暂停/恢复都只在原来确实在跑的时候做，避免把人工暂停的状态改掉。
+  Future<void> _openDemo(
+    BuildContext context,
+    String name,
+    String assetDir,
+  ) async {
+    final st = ref.read(workoutSessionProvider);
+    final wasTraining = st.isTraining && !st.isResting;
+    final wasResting = st.isResting;
+    if (wasTraining) _notifier.pauseTraining();
+    if (wasResting) _notifier.pauseRest();
+
+    await showDialog<void>(
+      context: context,
+      builder: (_) => AlertDialog(
+        contentPadding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ExerciseMoveDemo(assetDir: assetDir, size: 220),
+            const SizedBox(height: 10),
+            Text(name, style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 4),
+            Text(
+              '关闭后自动继续计时',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AppColors.textTertiary,
+                  ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('继续'),
+          ),
+        ],
+      ),
+    );
+
+    if (wasTraining) _notifier.resumeTraining();
+    if (wasResting) _notifier.resumeRest();
+  }
+
   @override
   Widget build(BuildContext context) {
     final sessionState = ref.watch(workoutSessionProvider);
@@ -234,6 +282,11 @@ class _WorkoutActivePageState extends ConsumerState<WorkoutActivePage>
                               _displaySeconds(sessionState, slot, isTimed),
                           restTotalSec: sessionState.restDurationSec,
                           demoAsset: demoAssetFor(slot.exerciseName),
+                          onOpenDemo: () => _openDemo(
+                            context,
+                            slot.exerciseName,
+                            demoAssetFor(slot.exerciseName)!,
+                          ),
                           onSkipRest: () => notifier.stopRest(),
                         ),
                       ),

@@ -10,7 +10,6 @@ void main() {
   test('内置动作名能取到资源目录', () {
     expect(demoAssetFor('深蹲'), 'assets/exercise_demo/squat');
     expect(demoAssetFor('开合跳'), 'assets/exercise_demo/jack');
-    expect(demoAssetFor('俯卧撑'), 'assets/exercise_demo/pushup');
     expect(demoAssetFor('哑铃弯举'), 'assets/exercise_demo/curl');
   });
 
@@ -25,7 +24,8 @@ void main() {
 
   test('没配图的动作返回 null（界面不显示演示位）', () {
     expect(demoAssetFor('杠铃卧推'), isNull);
-    expect(demoAssetFor('胯下击掌'), isNull);
+    // 俯卧撑三版都读不出来，已下线
+    expect(demoAssetFor('俯卧撑'), isNull);
   });
 
   test('资源目录都指向 assets/exercise_demo 下', () {

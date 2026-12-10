@@ -73,7 +73,6 @@ flutter:
     # ⚠️ 目录声明只收该目录「直接的文件」，子目录必须逐条写
     - assets/exercise_demo/squat/
     - assets/exercise_demo/jack/
-    - assets/exercise_demo/pushup/
     - assets/exercise_demo/curl/
     - assets/js.jpg
     - assets/planet/

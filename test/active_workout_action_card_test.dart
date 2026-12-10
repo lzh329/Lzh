@@ -9,6 +9,7 @@ import 'package:fittrack/features/workout/presentation/widgets/active_workout_ac
 /// 这里只锁"动作名、目标、状态、主数字"四件事还在原位。
 void main() {
   Widget wrap({
+    String? demoAsset,
     bool isResting = false,
     bool isTimed = false,
     int displaySeconds = 0,
@@ -29,6 +30,7 @@ void main() {
               isTimed: isTimed,
               targetReps: 12,
               displaySeconds: displaySeconds,
+              demoAsset: demoAsset,
               onSkipRest: onSkipRest ?? () {},
             ),
           ),
@@ -53,6 +55,16 @@ void main() {
     await tester.tap(find.text('跳过休息'));
     await tester.pump();
     expect(skipped, 1);
+  });
+
+  testWidgets('有演示时：动作名左对齐、演示在右边，不再是浮层', (tester) async {
+    await tester.pumpWidget(wrap(demoAsset: 'assets/exercise_demo/squat'));
+    await tester.pump();
+
+    // 名字还在，但改成左对齐（进入"动作条"布局）
+    final name = tester.widget<Text>(find.text('深蹲'));
+    expect(name.textAlign, TextAlign.start);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('计时动作的主数字是 mm:ss', (tester) async {

@@ -43,6 +43,9 @@ class ActiveWorkoutActionCard extends StatelessWidget {
   /// 动作演示资源目录（null = 这个动作没有配图，不显示演示位）
   final String? demoAsset;
 
+  /// 点演示缩略图（页面负责放大展示，并顺手暂停计时）
+  final VoidCallback? onOpenDemo;
+
   /// 点击「跳过休息」
   final VoidCallback onSkipRest;
 
@@ -60,6 +63,7 @@ class ActiveWorkoutActionCard extends StatelessWidget {
     required this.displaySeconds,
     this.restTotalSec = 0,
     this.demoAsset,
+    this.onOpenDemo,
     required this.onSkipRest,
   });
 
@@ -80,40 +84,19 @@ class ActiveWorkoutActionCard extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          // 演示小窗：钉在右上角，不参与主内容的纵向排版
-          if (demoAsset != null)
-            Positioned(
-              top: 10,
-              right: 10,
-              child: ExerciseMoveDemo(assetDir: demoAsset!, size: 92),
-            ),
           Center(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    exerciseName,
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 25,
-                      fontWeight: FontWeight.w700,
-                      height: 1.2,
-                      color: ActiveWorkoutStyle.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    targetText,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      color: ActiveWorkoutStyle.textSecondary,
-                    ),
-                  ),
+                  if (demoAsset != null)
+                    _buildDemoHeader()
+                  else ...[
+                    _buildNameText(TextAlign.center),
+                    const SizedBox(height: 8),
+                    _buildTargetText(TextAlign.center),
+                  ],
                   const SizedBox(height: 18),
                   Text(
                     statusText,
@@ -149,6 +132,67 @@ class ActiveWorkoutActionCard extends StatelessWidget {
       ),
     );
   }
+
+  /// 顶部"动作条"：左边演示缩略，右边动作名与目标（左对齐）
+  ///
+  /// 为什么要分区而不是浮一张图在角落：
+  /// 1. 倒计时是训练中唯一要读的信息，动图浮在旁边会抢注意力；
+  /// 2. 浮层在窄屏上会压到居中排版的动作名；
+  /// 3. 休息态（大圆环 + 跳动数字）本来就够热闹，再加一张动图就乱了。
+  /// 分区之后两者物理上不重叠，"冲突"从布局层面消失。
+  Widget _buildDemoHeader() {
+    // 训练中（倒计时在跑）缩小并降透明度，把注意力让给数字
+    final compact = isTraining && !isResting;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        GestureDetector(
+          onTap: onOpenDemo,
+          behavior: HitTestBehavior.opaque,
+          child: Opacity(
+            opacity: compact ? 0.85 : 1,
+            child: ExerciseMoveDemo(
+              assetDir: demoAsset!,
+              size: compact ? 48 : 64,
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildNameText(TextAlign.start),
+              const SizedBox(height: 4),
+              _buildTargetText(TextAlign.start),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildNameText(TextAlign align) => Text(
+        exerciseName,
+        textAlign: align,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(
+          fontSize: 25,
+          fontWeight: FontWeight.w700,
+          height: 1.2,
+          color: ActiveWorkoutStyle.textPrimary,
+        ),
+      );
+
+  Widget _buildTargetText(TextAlign align) => Text(
+        targetText,
+        textAlign: align,
+        style: const TextStyle(
+          fontSize: 13,
+          color: ActiveWorkoutStyle.textSecondary,
+        ),
+      );
 
   /// 大字区域：休息（环形 + 跳动数字）/ 计时倒计时 / 目标次数 / 已完成
   Widget _buildMainValue() {
