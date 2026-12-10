@@ -98,16 +98,19 @@ class ActiveWorkoutActionCard extends StatelessWidget {
                     _buildTargetText(TextAlign.center),
                   ],
                   const SizedBox(height: 18),
-                  Text(
-                    statusText,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: isResting
-                          ? ActiveWorkoutStyle.orange
-                          : ActiveWorkoutStyle.textSecondary,
+                  // 休息时标题已经是「休息中」，这里不再重复；
+                  // 但「休息已暂停」这类提示要留着（否则用户不知道能继续）
+                  if (!isResting || statusText.contains('暂停'))
+                    Text(
+                      statusText,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: isResting
+                            ? ActiveWorkoutStyle.orange
+                            : ActiveWorkoutStyle.textSecondary,
+                      ),
                     ),
-                  ),
                   const SizedBox(height: 6),
                   _buildMainValue(),
                   if (isResting) ...[
@@ -172,8 +175,13 @@ class ActiveWorkoutActionCard extends StatelessWidget {
     );
   }
 
+  /// 休息态标题让位给"休息中"，动作名改成小字预告
+  ///
+  /// 原因：completeCurrentSet 会先把 currentSlotIndex 推进到下一个动作，
+  /// 再 _startRest()。于是休息页拿到的是"下一个动作"，看起来像"没休息就开练"。
+  /// 状态机不动（改了会牵动计时/播报），只在展示层把主次分开。
   Widget _buildNameText(TextAlign align) => Text(
-        exerciseName,
+        isResting ? '休息中' : exerciseName,
         textAlign: align,
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
@@ -186,7 +194,7 @@ class ActiveWorkoutActionCard extends StatelessWidget {
       );
 
   Widget _buildTargetText(TextAlign align) => Text(
-        targetText,
+        isResting ? '下一个 · $exerciseName  $targetText' : targetText,
         textAlign: align,
         style: const TextStyle(
           fontSize: 13,

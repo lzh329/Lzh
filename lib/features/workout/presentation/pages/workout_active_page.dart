@@ -290,7 +290,9 @@ class _WorkoutActivePageState extends ConsumerState<WorkoutActivePage>
                           onSkipRest: () => notifier.stopRest(),
                         ),
                       ),
-                      if (nextSlot != null) ...[
+                      // 休息态不显示"下一个"：此刻 currentSlot 已经推进到下一个，
+                      // 这里再提示就变成"再下一个"，跟卡片里的预告打架
+                      if (nextSlot != null && !sessionState.isResting) ...[
                         const SizedBox(height: 8),
                         _buildNextHint(nextSlot.exerciseName),
                       ],
