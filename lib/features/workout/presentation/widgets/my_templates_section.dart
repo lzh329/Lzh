@@ -158,7 +158,7 @@ class MyTemplatesSectionState extends State<MyTemplatesSection> {
   Widget _card(WorkoutTemplateEntity t) => TemplateCard(
         template: t,
         starting: widget.starting,
-        coverHeight: 92,
+        coverHeight: 120,
         onStart: () => widget.onStart(t),
         onEdit: () => widget.onEdit(t),
       );

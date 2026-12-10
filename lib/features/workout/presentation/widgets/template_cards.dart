@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_spacing.dart';
+import 'package:fittrack/core/theme/app_typography.dart';
 import 'package:fittrack/features/workout/domain/entities/workout_template_entity.dart';
 
 /// 模板卡的配色 —— 由「类型（力量/有氧）× 难度（入门/中阶/高阶）」决定。
@@ -147,8 +148,6 @@ class TemplateCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Card(
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),
       clipBehavior: Clip.antiAlias,
@@ -164,89 +163,69 @@ class TemplateCard extends StatelessWidget {
               onEdit: onEdit,
               onDelete: onDelete,
             ),
+            // 信息行：左「时长 + 动作数」，右「开始」窄按钮。
+            // 标题与类型角标已经上移到封面，这里不再重复 ——
+            // 旧版是「类型角标 + 标题 + 废弃的 focus 字段 + 整宽按钮」四层堆叠，
+            // 卡片高 214px，首屏只能露 1 张半。
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md, AppSpacing.sm, AppSpacing.md, AppSpacing.sm),
+              child: Row(
                 children: [
-                  Row(
-                    children: [
-                      // 类型角标：语义软底 + 深字
-                      //
-                      // 旧实现是 accent.withAlpha(36) 底 + accent 9px 字，白底上
-                      // #FF8A00 只有 2.2:1、#00897B 是 4.0:1 —— 9px 小字等于没写。
-                      Container(
-                        margin: const EdgeInsets.only(right: AppSpacing.xs),
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: AppSpacing.xs, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: template.isCardio
-                              ? AppColors.infoSoft
-                              : AppColors.primarySoft,
-                          borderRadius: AppRadius.rXs,
-                        ),
-                        child: Text(
-                          template.typeLabel,
-                          style: TextStyle(
-                            fontSize: 12,
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${template.minutes} 分钟',
+                          style: const TextStyle(
+                            fontSize: 15,
+                            height: 1.3,
                             fontWeight: FontWeight.w600,
-                            color: template.isCardio
-                                ? AppColors.infoStrong
-                                : AppColors.primaryText,
+                            color: AppColors.textPrimary,
                           ),
                         ),
-                      ),
-                      Expanded(
-                        child: Text(
-                          template.name,
-                          style: theme.textTheme.titleMedium
-                              ?.copyWith(fontWeight: FontWeight.w600),
+                        const SizedBox(height: 2),
+                        Text(
+                          '${template.items.length} 个动作'
+                          '${template.rounds > 1 ? ' · ${template.rounds} 轮' : ''}',
+                          style: AppText.caption,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${template.items.length} 个动作 · ${template.focus}',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: AppColors.textTertiary,
-                      fontSize: 12,
+                      ],
                     ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  SizedBox(
+                    width: 104,
+                    height: AppSpacing.minTapTarget,
+                    child: FilledButton(
+                      style: FilledButton.styleFrom(
+                        // 按钮统一品牌主色 + 深字。
+                        // 旧实现跟着封面 accent 走、配白字：#EF6C00 上白字 3.1:1、
+                        // #00897B 上 3.4:1，都不达标；也让"全站只有一种主 CTA"失效。
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: AppColors.onPrimary,
+                        disabledBackgroundColor: AppColors.surfaceMuted,
+                        disabledForegroundColor: AppColors.textTertiary,
+                        elevation: 0,
+                        minimumSize: Size.zero,
+                        padding: EdgeInsets.zero,
+                        shape: const RoundedRectangleBorder(
+                          borderRadius: AppRadius.rMd,
+                        ),
+                        textStyle: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      onPressed: starting ? null : onStart,
+                      child: const Text('开始'),
+                    ),
                   ),
                 ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(AppSpacing.sm),
-              child: SizedBox(
-                height: AppSpacing.minTapTarget,
-                child: FilledButton(
-                  style: FilledButton.styleFrom(
-                    // 按钮统一品牌主色 + 深字。
-                    // 旧实现跟着封面 accent 走、配白字：#EF6C00 上白字 3.1:1、
-                    // #00897B 上 3.4:1，都不达标；也让"全站只有一种主 CTA"失效。
-                    backgroundColor: AppColors.primary,
-                    foregroundColor: AppColors.onPrimary,
-                    disabledBackgroundColor: AppColors.surfaceMuted,
-                    disabledForegroundColor: AppColors.textTertiary,
-                    elevation: 0,
-                    minimumSize: Size.zero,
-                    padding: EdgeInsets.zero,
-                    shape: const RoundedRectangleBorder(
-                      borderRadius: AppRadius.rMd,
-                    ),
-                    textStyle: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  onPressed: starting ? null : onStart,
-                  child: const Text('开始训练'),
-                ),
               ),
             ),
           ],
@@ -327,7 +306,11 @@ class TemplateCover extends StatelessWidget {
             child: DecorCircle(size: compact ? 24 : 34),
           ),
           // 中央动作图标
-          Center(
+          //
+          // 上移而不是垂直居中：底部要留给模板名（17px + 12px 两行），
+          // 居中会让图标压到标题上。
+          Align(
+            alignment: const Alignment(0, -0.42),
             child: Icon(
               icon,
               size: iconSize,
@@ -387,34 +370,41 @@ class TemplateCover extends StatelessWidget {
                   ),
                 ),
               ),
-            )
-          else
-            Positioned(
-              right: 10,
-              top: 11,
-              child: Text(
-                '${template.minutes} 分钟',
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w500,
-                  color: Colors.white.withAlpha(230),
-                ),
-              ),
             ),
-          // 按钮占用了右上角时，时长落到封面右下
-          if (onEdit != null || onDelete != null)
-            Positioned(
-              right: 12,
-              bottom: 8,
-              child: Text(
-                '${template.minutes} 分钟',
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w500,
-                  color: Colors.white.withAlpha(230),
+          // 左下：模板名 + 一行摘要（信息上封面 —— 卡片因此矮 30px，
+          // 首屏能多露一张；封面上有底部压暗层保证白字可读）
+          Positioned(
+            left: AppSpacing.sm,
+            right: AppSpacing.sm,
+            bottom: AppSpacing.sm,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  template.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 17,
+                    height: 1.25,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                  ),
                 ),
-              ),
+                const SizedBox(height: 2),
+                Text(
+                  '${template.items.length} 个动作 · ${template.typeLabel} · ${template.difficulty}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.white.withAlpha(220),
+                  ),
+                ),
+              ],
             ),
+          ),
         ],
       ),
     );
