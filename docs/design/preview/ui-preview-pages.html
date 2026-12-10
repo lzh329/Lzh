@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>减肥嘎 · 各页面优化预览</title>
+<style>
+:root{
+  --bg:#F7F4F0; --surface:#FFFFFF; --surface-alt:#F1ECE6; --surface-muted:#EAE3DA;
+  --border:#E3D9CE; --border-strong:#D5C8BA;
+  --text:#1B1613; --text-2:#6B6158; --text-3:#7A6F65;
+  --primary:#FF8A00; --primary-text:#C2410C; --on-primary:#1B1613;
+  --success:#16A34A; --danger:#DC2626; --info:#0284C7; --analysis:#7C3AED; --warning:#D97706;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;padding:56px 32px 96px;
+}
+main{max-width:1080px;margin:0 auto}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--primary-text);
+  background:#FFF1E0;border:1px solid rgba(255,138,0,.28);padding:6px 12px;border-radius:999px;
+}
+h1{font-size:32px;line-height:1.25;font-weight:700;letter-spacing:-.02em;margin:20px 0 12px}
+.lead{font-size:15px;line-height:1.75;color:var(--text-2);max-width:760px}
+.lead b{color:var(--text);font-weight:600}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.toc a{
+  font-size:12px;font-weight:600;color:var(--text-2);text-decoration:none;
+  padding:7px 13px;border:1px solid var(--border);border-radius:999px;background:var(--surface);
+}
+.toc a:hover{border-color:var(--primary);color:var(--primary-text)}
+
+section{margin-top:72px;scroll-margin-top:24px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sec-head h2{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.sec-head span{font-size:12px;color:var(--text-3)}
+.sec-sub{font-size:13px;line-height:1.75;color:var(--text-2);margin-bottom:8px;max-width:800px}
+.sec-sub b{color:var(--text);font-weight:600}
+.issues{
+  display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 28px;
+}
+.issue{
+  font-size:11.5px;line-height:1.5;color:var(--text-2);
+  background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  padding:6px 10px;
+}
+.issue b{color:var(--danger);font-weight:600;margin-right:4px}
+
+.compare{display:flex;gap:56px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.unit{width:375px}
+.tag{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;margin-bottom:14px;color:var(--text-2)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.dot.bad{background:var(--danger)}
+.dot.good{background:var(--success)}
+.tag em{font-style:normal;margin-left:auto;font-weight:500;color:var(--text-3);font-size:11px}
+
+.phone{
+  position:relative;width:375px;height:667px;overflow:hidden;
+  background:var(--bg);border-radius:26px;border:1px solid var(--border-strong);
+  box-shadow:0 1px 2px rgba(27,22,19,.05),0 18px 40px -24px rgba(27,22,19,.28);
+}
+.sb{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:12px;font-weight:600}
+.sb i{font-style:normal;letter-spacing:1px;font-size:10px;color:var(--text-2)}
+.appbar{
+  height:56px;display:flex;align-items:center;padding:0 8px 0 16px;
+}
+.appbar h4{font-size:17px;font-weight:600;letter-spacing:-.01em;flex:1}
+.appbar .acts{display:flex;gap:2px}
+.ico{width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--text)}
+.ico svg{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* 底部导航 */
+.tabbar{
+  position:absolute;left:0;right:0;bottom:0;height:80px;display:flex;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(14px);
+  border-top:1px solid var(--border);
+}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--text-2);position:relative}
+.tab.on{color:var(--text);font-weight:600}
+.tab.on::before{content:"";position:absolute;top:9px;width:56px;height:30px;border-radius:999px;background:var(--primary)}
+.tab svg,.tab span{position:relative}
+.tab svg{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:22px;height:22px}
+.tab.on svg{stroke:var(--on-primary)}
+
+.card{background:var(--surface);border:1px solid var(--border)}
+.card-r14{border-radius:14px}
+.card-r16{border-radius:16px}
+.card-r18{border-radius:18px}
+.card-r20{border-radius:20px}
+
+/* 训练页 */
+.segwrap{padding:8px 16px 6px}
+.segbtn{
+  display:flex;background:var(--surface-alt);border:1px solid var(--border);
+  border-radius:9px;padding:3px;height:40px;
+}
+.segbtn div{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  font-size:12px;color:var(--text-2);
+}
+.segbtn div.on{background:var(--surface);border-radius:7px;color:var(--text);font-weight:600;box-shadow:0 1px 3px rgba(27,22,19,.08)}
+
+.frow{display:flex;align-items:center;gap:8px;padding:0 16px;height:31px}
+.frow+.frow{margin-top:8px}
+.frow .flabel{font-size:12px;font-weight:600;color:var(--text-2);flex:none}
+.segrow{
+  display:flex;border:1px solid var(--border);border-radius:9px;overflow:hidden;
+  height:31px;flex:1;
+}
+.segrow span{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  font-size:12px;color:var(--text-2);border-right:1px solid var(--border);
+}
+.segrow span:last-child{border-right:none}
+.segrow span.on{background:var(--primary);color:var(--on-primary);font-weight:600}
+.segrow span.off{color:var(--text-3);opacity:.55}
+.custombtn{
+  height:34px;display:flex;align-items:center;gap:4px;padding:0 10px;
+  border:1px solid var(--border-strong);border-radius:17px;
+  font-size:12px;font-weight:600;color:var(--text-2);
+  position:absolute;right:16px;
+}
+.customwrap{position:relative;margin-top:8px;height:34px}
+
+.secttl{display:flex;align-items:center;padding:0 16px;height:24px;margin-top:14px}
+.secttl b{font-size:13px;font-weight:600}
+.secttl i{font-style:normal;margin-left:auto;font-size:11px;color:var(--text-3)}
+
+.tplwrap{padding:0 16px;margin-top:8px}
+.tpl{overflow:hidden;margin-bottom:14px}
+.cover{position:relative;height:140px;display:flex;flex-direction:column;justify-content:flex-end;padding:12px}
+.cover.rb-teal{background:linear-gradient(135deg,#4DD0E1,#00838F)}
+.cover.rb-blue{background:linear-gradient(135deg,#29B6F6,#01579B)}
+.cover.br-strength{background:linear-gradient(160deg,#FFB74D,#C95D05)}
+.cover.br-cardio{background:linear-gradient(160deg,#4FC3E8,#075985)}
+.cover .cname{font-size:15px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.25)}
+.cover .cmeta{font-size:11px;color:rgba(255,255,255,.82);margin-top:3px}
+.cover .cbadge{
+  position:absolute;top:10px;left:10px;font-size:9px;font-weight:700;
+  padding:2px 6px;border-radius:4px;background:rgba(255,255,255,.95);
+}
+.cover .cedit{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center}
+.cover .cedit svg{stroke:#1B1613;fill:none;stroke-width:1.8;width:13px;height:13px;stroke-linecap:round}
+.cinfo{padding:12px 12px 0}
+.crow{display:flex;align-items:center;gap:6px}
+.cbadge2{font-size:9px;font-weight:600;padding:1px 5px;border-radius:4px}
+.cname2{font-size:15px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmeta2{font-size:11px;color:var(--text-3);margin-top:4px}
+.cstart{
+  margin:10px 12px 12px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:14px;font-weight:700;
+}
+.cstart.teal{background:#00897B;color:#fff}
+.cstart.blue{background:#0277BD;color:#fff}
+.cstart.brand{background:var(--primary);color:var(--on-primary)}
+
+/* 趋势页 */
+.trend-pad{padding:0 16px}
+.comp-card{display:flex;align-items:center;gap:12px;padding:16px 14px;margin-bottom:12px}
+.comp-ava{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3A302A,#1B1613);flex:none;display:flex;align-items:center;justify-content:center;gap:6px}
+.comp-ava .e{width:8px;height:8px;border-radius:50%;background:#fff;position:relative}
+.comp-ava .e::after{content:"";position:absolute;inset:30%;border-radius:50%;background:#1B1613}
+.comp-t{flex:1;min-width:0}
+.comp-t b{font-size:13px;font-weight:600;display:block}
+.comp-t span{font-size:11px;color:var(--text-3);display:block;margin-top:2px}
+.bar{height:6px;border-radius:3px;background:var(--surface-muted);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--primary);border-radius:3px}
+
+.goal{padding:16px;margin-bottom:12px}
+.goal-h{display:flex;align-items:center;gap:10px}
+.flagbox{width:28px;height:28px;border-radius:8px;background:rgba(255,138,0,.16);display:flex;align-items:center;justify-content:center;flex:none}
+.flagbox svg{stroke:var(--primary);fill:none;stroke-width:1.8;width:16px;height:16px}
+.goal-h b{font-size:15px;font-weight:700}
+.goal-d{font-size:11px;color:var(--text-3);margin:6px 0 0 38px;line-height:1.5}
+.goal hr{border:none;border-top:1px solid var(--border);margin:12px 0}
+.stat3{display:flex}
+.stat3 div{flex:1;text-align:center}
+.stat3 b{font-size:17px;font-weight:700;display:block;font-variant-numeric:tabular-nums}
+.stat3 span{font-size:11px;color:var(--text-3);display:block;margin-top:2px}
+.stat3 .vd{border-left:1px solid var(--border);border-right:1px solid var(--border)}
+
+.chart-card{padding:16px 16px 12px;margin-bottom:12px}
+.chart-h{display:flex;align-items:baseline;margin-bottom:14px}
+.chart-h b{font-size:13px;font-weight:600}
+.chart-h span{margin-left:auto;font-size:11px;color:var(--text-3)}
+.plot{position:relative;height:130px}
+
+/* 我的 */
+.prof{padding:18px;position:relative;overflow:hidden;margin-bottom:18px}
+.prof .glow{position:absolute;right:-46px;top:-56px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,0,.18),transparent 70%)}
+.prof-h{display:flex;align-items:center;gap:12px;position:relative}
+.prof-ava{width:52px;height:52px;border-radius:50%;background:var(--surface-alt);border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.prof-h b{font-size:17px;font-weight:600;display:block}
+.prof-h span{font-size:11.5px;color:var(--text-3);display:block;margin-top:3px}
+.sec-label{font-size:12px;letter-spacing:.8px;color:var(--text-3);font-weight:500;padding:4px 0 8px 6px}
+.tile{display:flex;align-items:center;gap:12px;height:60px;padding:0 16px}
+.tile-ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.tile-ico svg{stroke:currentColor;fill:none;stroke-width:1.8;width:17px;height:17px;stroke-linecap:round;stroke-linejoin:round}
+.tile-t{flex:1;min-width:0}
+.tile-t b{font-size:15px;font-weight:400;display:block}
+.tile-t span{font-size:11.5px;color:var(--text-3);display:block;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.divline{height:1px;background:var(--border);margin-left:62px;margin-right:16px}
+.chev{color:var(--text-3);flex:none}
+
+/* 饮食 */
+.date-row{display:flex;align-items:center;justify-content:center;gap:4px;height:48px}
+.date-row b{font-size:15px;font-weight:600}
+.cal-card{padding:16px;margin-bottom:12px}
+.cal-num{font-size:32px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.cal-num small{font-size:13px;font-weight:500;color:var(--text-3);margin-left:4px}
+.cal-bar{height:8px;border-radius:4px;background:var(--surface-muted);margin-top:12px;overflow:hidden;display:flex}
+.cal-bar i{height:100%}
+.macros{display:flex;gap:14px;margin-top:14px}
+.macros div{flex:1}
+.macros span{font-size:11px;color:var(--text-3);display:flex;justify-content:space-between}
+.macros .mb{height:5px;border-radius:3px;background:var(--surface-muted);margin-top:5px;overflow:hidden}
+.macros .mb i{display:block;height:100%;border-radius:3px}
+.addbtn{margin:0 16px;height:46px;border-radius:12px;background:var(--primary);color:var(--on-primary);display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600}
+.mealchips{display:flex;gap:8px;padding:16px}
+.mealchips span{font-size:12px;padding:5px 12px;border-radius:17px;background:var(--surface-alt);border:1px solid var(--border);color:var(--text-2)}
+.mealchips span.on{background:var(--primary);border-color:var(--primary);color:var(--on-primary);font-weight:600}
+.meal-empty{margin:0 16px 12px;padding:16px;border:1px dashed var(--border-strong);border-radius:14px;display:flex;align-items:center;gap:10px;color:var(--text-3);font-size:12.5px}
+
+.notes{margin-top:18px;display:flex;flex-direction:column;gap:9px}
+.note{display:flex;gap:9px;font-size:12px;line-height:1.65;color:var(--text-2)}
+.note b{color:var(--text);font-weight:600}
+.nb{flex:none;width:16px;height:16px;border-radius:50%;margin-top:1px;font-size:10px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center}
+.nb.bad{background:var(--danger)}
+.nb.good{background:var(--success)}
+
+/* 跨页一致性 */
+.radius-grid{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+.rcard{flex:1;min-width:150px;background:var(--surface);border:1px solid var(--border);padding:16px 14px}
+.rcard .box{height:40px;background:var(--surface-alt);border:1px solid var(--border-strong);margin-bottom:10px}
+.rcard b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;display:block}
+.rcard span{font-size:11.5px;color:var(--text-3);display:block;margin-top:3px;line-height:1.5}
+
+.rainbow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.sw{width:64px}
+.sw .chip{height:44px;border-radius:8px;margin-bottom:6px}
+.sw span{font-size:10.5px;color:var(--text-3);display:block;text-align:center;line-height:1.4}
+
+table.t{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:22px}
+table.t th{text-align:left;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--text-3);padding:13px 18px;background:var(--surface-alt);border-bottom:1px solid var(--border)}
+table.t td{padding:14px 18px;font-size:13px;line-height:1.55;border-bottom:1px solid var(--surface-alt);vertical-align:top}
+table.t tr:last-child td{border-bottom:none}
+table.t td:first-child{font-weight:600;width:160px}
+.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.bad-txt{color:var(--danger)}
+.good-txt{color:var(--primary-text);font-weight:600}
+
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--border);font-size:12px;color:var(--text-3);line-height:1.8}
+
+@media (max-width:900px){
+  body{padding:36px 20px 64px}
+  h1{font-size:26px}
+  .compare{gap:40px}
+}
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">UI Audit · 分页预览</div>
+    <h1>其余三页 + 两个核心子页</h1>
+    <p class="lead">
+      首页那张对比只解决了一个问题。剩下四个页面各有各的病灶：训练页混用了 <b>6 组外来色相</b>，
+      我的页出现<b>第 3 种卡片圆角</b>，趋势页把 8 张卡平铺没有结论，饮食页用 <b>FutureBuilder + 全屏转圈</b>。
+      下面逐页对照，数值同样取自源码。
+    </p>
+    <div class="toc">
+      <a href="#train">训练页</a>
+      <a href="#trends">趋势页</a>
+      <a href="#mine">我的</a>
+      <a href="#diet">饮食页</a>
+      <a href="#cross">跨页一致性</a>
+    </div>
+  </header>
+
+  <!-- ══════════ 训练页 ══════════ -->
+  <section id="train">
+    <div class="sec-head"><h2>一、训练页</h2><span>quick_start_page.dart + template_cards.dart</span></div>
+    <div class="sec-sub">
+      这是用户"开练"的入口，也是全站唯一允许出现多主色的地方。原设计的意图是对的 ——
+      <b>类型分色相、难度分明度</b>，但实现用了 6 组 Material 700 系原色，渐变还跨色相（<span class="mono">#4DD0E1 → #00838F</span> 是两种色），
+      在暖白 + 单一橙的基底上直接炸开。
+    </div>
+    <div class="issues">
+      <div class="issue"><b>①</b>两行筛选吃掉 90px</div>
+      <div class="issue"><b>②</b>封面 6 组彩虹渐变</div>
+      <div class="issue"><b>③</b>类型角标 9px</div>
+      <div class="issue"><b>④</b>分段控件段高 31px</div>
+      <div class="issue"><b>⑤</b>「自定义」34px + shrinkWrap</div>
+    </div>
+
+    <div class="compare">
+      <div class="unit">
+        <div class="tag"><span class="dot bad"></span>当前实现<em>v2.8.1</em></div>
+        <div class="phone">
+          <div class="sb"><span>21:00</span><i>◾◾◾ ⌁ ▮</i></div>
+          <div class="appbar">
+            <h4>训练</h4>
+            <div class="acts">
+              <div class="ico"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/><path d="M12 8v4l3 2"/></svg></div>
+              <div class="ico"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 5v14M5 12h14"/></svg></div>
+            </div>
+          </div>
+
+          <div class="segwrap">
+            <div class="segbtn"><div>计划</div><div class="on">模板</div></div>
+          </div>
+
+          <div class="frow" style="position:relative">
+            <span class="flabel">类型</span>
+            <div class="segrow">
+              <span class="on">全部</span><span>力量</span><span>有氧</span>
+            </div>
+          </div>
+          <div class="customwrap"><div class="custombtn">⚙ 自定义</div></div>
+
+          <div class="frow">
+            <span class="flabel" style="color:var(--text-2)">难度</span>
+            <div class="segrow">
+              <span class="on">全部</span><span>入门</span><span>中阶</span><span class="off">高阶</span>
+            </div>
+          </div>
+
+          <div class="secttl"><b>我的模板</b><i>3 个</i></div>
+
+          <div class="tplwrap">
+            <div class="card card-r14 tpl">
+              <div class="cover rb-teal">
+                <span class="cbadge" style="color:#00897B">有氧</span>
+                <div class="cedit"><svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z"/></svg></div>
+                <div class="cname">午间燃脂 12 分钟</div>
+                <div class="cmeta">5 个动作 · 全身循环 · 入门</div>
+              </div>
+              <div class="cinfo">
+                <div class="crow">
+                  <span class="cbadge2" style="background:rgba(0,137,123,.14);color:#00897B">有氧</span>
+                  <span class="cname2">午间燃脂 12 分钟</span>
+                </div>
+                <div class="cmeta2">5 个动作 · 全身循环</div>
+              </div>
+              <div class="cstart teal">开始训练</div>
+            </div>
+
+            <div class="card card-r14 tpl">
+              <div class="cover rb-blue">
+                <span class="cbadge" style="color:#0277BD">有氧</span>
+                <div class="cname">爬坡走 20 分钟</div>
+                <div class="cmeta">2 个动作 · 有氧 · 中阶</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabbar">
+            <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>今日</span></div>
+            <div class="tab on"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg><span>训练</span></div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 6-8"/></svg><span>趋势</span></div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><span>我的</span></div>
+          </div>
+        </div>
+
+        <div class="notes">
+          <div class="note"><span class="nb bad">1</span><span><b>顶到导航只剩一张半卡。</b>AppBar 56 + 分段 54 + 筛选 70 + 标题 24 = 204px 的“控件区”，第一张模板卡封面只能露出 140。</span></div>
+          <div class="note"><span class="nb bad">2</span><span><b>同一张卡三种颜色。</b>封面青绿、角标青绿、按钮 <span class="mono">#00897B</span>，而页面主色是<span class="mono"> #FF8A00</span> —— 用户会以为这是另一个 App 的功能页。</span></div>
+          <div class="note"><span class="nb bad">3</span><span><b>类型角标 9px。</b>「有氧」两个字在 9px 下几乎是墨点，等于没写。</span></div>
+        </div>
+      </div>
+
+      <div class="unit">
+        <div class="tag"><span class="dot good"></span>优化后<em>建议方案</em></div>
+        <div class="phone">
+          <div class="sb"><span>21:00</span><i>◾◾◾ ⌁ ▮</i></div>
+          <div class="appbar">
+            <h4>训练</h4>
+            <div class="acts">
+              <div class="ico"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/><path d="M12 8v4l3 2"/></svg></div>
+              <div class="ico"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 5v14M5 12h14"/></svg></div>
+            </div>
+          </div>
+
+          <div class="segwrap" style="padding:8px 16px 0">
+            <div class="segbtn" style="height:44px;border-radius:12px;padding:4px">
+              <div>跟计划</div><div class="on" style="border-radius:9px;font-size:13px">我的模板</div>
+            </div>
+          </div>
+
+          <!-- 筛选收成一行 chips -->
+          <div style="display:flex;align-items:center;gap:8px;padding:12px 16px 0;height:44px">
+            <div style="display:flex;gap:6px">
+              <span style="font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--primary);color:var(--on-primary)">全部</span>
+              <span style="font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid var(--border);color:var(--text-2);background:var(--surface)">力量</span>
+              <span style="font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid var(--border);color:var(--text-2);background:var(--surface)">有氧</span>
+            </div>
+            <div style="margin-left:auto;width:34px;height:34px;border-radius:10px;border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;color:var(--text-2)">
+              <svg viewBox="0 0 24 24" width="16" height="16" style="stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+            </div>
+          </div>
+
+          <div class="secttl" style="height:28px;margin-top:10px"><b style="font-size:15px">我的模板</b><i style="font-size:12px">3 个</i></div>
+
+          <div class="tplwrap" style="margin-top:6px">
+            <div class="card card-r16 tpl" style="margin-bottom:12px">
+              <div class="cover br-cardio" style="height:120px;border-radius:16px 16px 0 0">
+                <span class="cbadge" style="color:#075985;font-size:12px">有氧</span>
+                <div class="cedit"><svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z"/></svg></div>
+                <div class="cname" style="font-size:17px">午间燃脂 12 分钟</div>
+                <div class="cmeta" style="font-size:12px">5 个动作 · 全身循环 · 入门</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:12px 16px">
+                <div class="tile-t">
+                  <b style="font-size:13px;font-weight:600;color:var(--text-2)">12 分钟 · 5 个动作</b>
+                  <span style="font-size:12px">上次 11月28日 · 完成 5/5</span>
+                </div>
+                <div class="cstart brand" style="margin:0;height:44px;width:112px;font-size:15px">开始</div>
+              </div>
+            </div>
+
+            <div class="card card-r16 tpl" style="margin-bottom:12px">
+              <div class="cover br-strength" style="height:120px;border-radius:16px 16px 0 0">
+                <span class="cbadge" style="color:#C95D05;font-size:12px">力量</span>
+                <div class="cname" style="font-size:17px">上肢推力 20 分钟</div>
+                <div class="cmeta" style="font-size:12px">4 个动作 · 胸肩 · 中阶</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabbar">
+            <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>今日</span></div>
+            <div class="tab on"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg><span>训练</span></div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 6-8"/></svg><span>趋势</span></div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><span>我的</span></div>
+          </div>
+        </div>
+
+        <div class="notes">
+          <div class="note"><span class="nb good">✓</span><span><b>控件区从 204 降到 152。</b>两行分段筛选 → 一行 chips + 一个「筛选」按钮（展开才显示难度），第一张卡完整可见。</span></div>
+          <div class="note"><span class="nb good">✓</span><span><b>色相收到两个，且都来自 AppColors。</b>力量 = <span class="mono">primary</span> 橙系，有氧 = <span class="mono">info</span> 蓝系；渐变改为同色相明度递进，不再跨色相跳变。类型仍一眼可分，难度仍靠深浅。</span></div>
+          <div class="note"><span class="nb good">✓</span><span><b>角标 9 → 12；段高 31 → 44；</b>「自定义」并入筛选按钮，不再单独占一行 34px 的窄条。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 趋势页 ══════════ -->
+  <section id="trends">
+    <div class="sec-head"><h2>二、趋势页</h2><span>trends_page.dart + 6 个卡片组件</span></div>
+    <div class="sec-sub">
+      8 张卡片连续排列，每张都有标题、都有数字、都在讲一件事的局部。用户滚到底得到的是<b>一堆事实，没有一个结论</b>。
+      而这张页面的价值恰恰是"我到底在不在正确的路上"。
+    </div>
+    <div class="issues">
+      <div class="issue"><b>①</b>8 张卡平铺，无主次</div>
+      <div class="issue"><b>②</b>曲线 y 轴截断放大波动</div>
+      <div class="issue"><b>③</b>「减脂战报」是死入口</div>
+      <div class="issue"><b>④</b>卡片圆角 14 ≠ 首页 16</div>
+      <div class="issue"><b>⑤</b>三宫格用 Container 分隔线</div>
+    </div>
+
+    <div class="compare">
+      <div class="unit">
+        <div class="tag"><span class="dot bad"></span>当前实现<em>8 张卡</em></div>
+        <div class="phone">
+          <div class="sb"><span>21:00</span><i>◾◾◾ ⌁ ▮</i></div>
+          <div class="appbar"><h4>趋势</h4></div>
+
+          <div class="trend-pad">
+            <div class="card card-r14 comp-card">
+              <div class="comp-ava"><span class="e"></span><span class="e"></span></div>
+              <div class="comp-t">
+                <b>我的咕嘎</b>
+                <span>累计减重 4.2 斤 · 再减 1.8 斤换下一个样子</span>
+                <div class="bar"><i style="width:72%"></i></div>
+              </div>
+            </div>
+
+            <div class="card card-r14 goal">
+              <div class="goal-h">
+                <div class="flagbox"><svg viewBox="0 0 24 24"><path d="M5 21V4h13l-3 5 3 5H5"/></svg></div>
+                <b>距离目标还差 3.8 斤</b>
+              </div>
+              <div class="goal-d">以 11月2日 的 72.4 斤为起始基准，已记录 36 天</div>
+              <hr>
+              <div class="stat3">
+                <div><b>68.2<span style="font-size:11px;font-weight:500">斤</span></b><span>当前</span></div>
+                <div class="vd"><b>24<span style="font-size:11px;font-weight:500">天</span></b><span>锻炼日</span></div>
+                <div><b>4.2<span style="font-size:11px;font-weight:500">斤</span></b><span>累计减重</span></div>
+              </div>
+            </div>
+
+            <div class="card card-r14 chart-card">
+              <div class="chart-h"><b>体重趋势</b><span>10/20 - 12/10</span></div>
+              <svg viewBox="0 0 330 130" width="100%" height="130" style="display:block">
+                <line x1="0" y1="34" x2="330" y2="34" stroke="#E3D9CE"/>
+                <line x1="0" y1="72" x2="330" y2="72" stroke="#E3D9CE"/>
+                <line x1="0" y1="110" x2="330" y2="110" stroke="#E3D9CE"/>
+                <path d="M4 96 L46 88 L88 104 L130 72 L172 96 L214 52 L256 78 L298 26 L326 44"
+                      fill="none" stroke="#FF8A00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 96 L46 88 L88 104 L130 72 L172 96 L214 52 L256 78 L298 26 L326 44 L326 130 L4 130 Z"
+                      fill="url(#g1)" opacity=".18"/>
+                <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FF8A00"/><stop offset="1" stop-color="#FF8A00" stop-opacity="0"/>
+                </linearGradient></defs>
+                <circle cx="298" cy="26" r="3.5" fill="#FF8A00"/>
+              </svg>
+              <div style="font-size:10.5px;color:var(--danger);margin-top:6px">y 轴范围 = 数据范围 ±2kg —— 1.5kg 的水分波动被拉满整张图</div>
+            </div>
+
+            <div class="card card-r14" style="padding:16px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:6px">
+                <svg viewBox="0 0 24 24" width="16" height="16" style="stroke:var(--primary);fill:none;stroke-width:1.8"><path d="M12 3l2.2 5.6 6 .4-4.6 3.9 1.5 5.9L12 15.6 6.9 18.8l1.5-5.9L3.8 9l6-.4z"/></svg>
+                <span style="font-size:13px;color:var(--primary-text);font-weight:600">你的变化故事</span>
+              </div>
+              <div style="font-size:15px;font-weight:700;margin-top:10px">你已经坚持 36 天</div>
+              <div style="font-size:14px;font-weight:600;color:var(--success);margin-top:4px">累计减重 4.2 斤</div>
+            </div>
+          </div>
+
+          <div class="tabbar">
+            <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>今日</span></div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg><span>训练</span></div>
+            <div class="tab on"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 6-8"/></svg><span>趋势</span></div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><span>我的</span></div>
+          </div>
+        </div>
+
+        <div class="notes">
+          <div class="note"><span class="nb bad">1</span><span><b>曲线在骗人。</b>相邻两点差 0.4 斤，画出来是 26px 的垂直落差（整图 130 高）。用户看到的是“体重在剧烈波动”。</span></div>
+          <div class="note"><span class="nb bad">2</span><span><b>四个区块说同一件事。</b>CompanionCard / GoalProgressCard / StoryCard / EffectAnalysisCard 都在讲“你减了多少、还剩多少”，四套措辞。</span></div>
+          <div class="note"><span class="nb bad">3</span><span><b>下滑到第 8 张卡才是「减脂战报」——点开是 SnackBar 提示即将上线。</b></span></div>
+        </div>
+      </div>
+
+      <div class="unit">
+        <div class="tag"><span class="dot good"></span>优化后<em>3 张卡 + 1 个结论</em></div>
+        <div class="phone">
+          <div class="sb"><span>21:00</span><i>◾◾◾ ⌁ ▮</i></div>
+          <div class="appbar"><h4>趋势</h4></div>
+
+          <div class="trend-pad">
+            <!-- 结论卡：目标 + 曲线合一 -->
+            <div class="card card-r16" style="padding:16px;margin-bottom:12px">
+              <div style="display:flex;align-items:baseline;gap:8px">
+                <span style="font-size:13px;color:var(--text-2)">距离目标还差</span>
+                <b style="font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em">3.8</b>
+                <span style="font-size:13px;color:var(--text-2)">斤</span>
+                <span style="margin-left:auto;font-size:12px;font-weight:600;color:var(--success)">−4.2 已减</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-3);margin-top:4px">按最近 4 周速度，约 12 天后达成</div>
+
+              <svg viewBox="0 0 330 132" width="100%" height="132" style="display:block;margin-top:14px">
+                <!-- y 轴固定 5kg 跨度：目标线与起始线都在画面内 -->
+                <line x1="0" y1="22" x2="330" y2="22" stroke="#16A34A" stroke-dasharray="5 4" stroke-width="1.2"/>
+                <text x="0" y="16" font-size="10" fill="#16A34A">目标 64.4</text>
+                <line x1="0" y1="112" x2="330" y2="112" stroke="#D5C8BA" stroke-dasharray="3 4" stroke-width="1"/>
+                <text x="0" y="126" font-size="10" fill="#7A6F65">起始 72.4</text>
+
+                <path d="M4 60 L46 54 L88 66 L130 46 L172 60 L214 36 L256 50 L298 26 L326 34"
+                      fill="none" stroke="#FF8A00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="298" cy="26" r="3.5" fill="#FF8A00"/>
+                <circle cx="298" cy="26" r="7" fill="#FF8A00" opacity=".18"/>
+              </svg>
+              <div style="display:flex;gap:10px;font-size:11px;color:var(--text-3);margin-top:4px">
+                <span>当前 68.2 斤</span><span style="margin-left:auto">y 轴固定 5kg 跨度，波动不再被放大</span>
+              </div>
+            </div>
+
+            <div class="card card-r16 comp-card">
+              <div class="comp-ava" style="width:44px;height:44px"><span class="e"></span><span class="e"></span></div>
+              <div class="comp-t">
+                <b style="font-size:15px">我的咕嘎 · 蓝发版</b>
+                <span style="font-size:12px">再减 1.8 斤，换下一个样子</span>
+                <div class="bar" style="margin-top:6px"><i style="width:72%"></i></div>
+              </div>
+            </div>
+
+            <div class="card card-r16" style="padding:16px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <b style="font-size:17px;font-weight:600">本周</b>
+                <span style="font-size:12px;color:var(--text-3)">12/4 - 12/10</span>
+              </div>
+              <div class="stat3" style="margin-top:12px">
+                <div><b style="font-size:20px">4<span style="font-size:12px;font-weight:500">天</span></b><span>训练</span></div>
+                <div class="vd"><b style="font-size:20px">−1.2<span style="font-size:12px;font-weight:500">斤</span></b><span>体重</span></div>
+                <div><b style="font-size:20px">86<span style="font-size:12px;font-weight:500">%</span></b><span>饮食达标</span></div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px">
+              <div class="card card-r16" style="flex:1;padding:14px">
+                <div style="font-size:13px;font-weight:600">周报</div>
+                <div style="font-size:11px;color:var(--text-3);margin-top:3px">本周小结</div>
+              </div>
+              <div class="card card-r16" style="flex:1;padding:14px">
+                <div style="font-size:13px;font-weight:600">月度对比</div>
+                <div style="font-size:11px;color:var(--text-3);margin-top:3px">体重 · 训练</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabbar">
+            <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>今日</span></div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg><span>训练</span></div>
+            <div class="tab on"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 6-8"/></svg><span>趋势</span></div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><span>我的</span></div>
+          </div>
+        </div>
+
+        <div class="notes">
+          <div class="note"><span class="nb good">✓</span><span><b>首屏给一个结论：</b>「还差 3.8 斤」26px 主数字 + 预计达成时间 + 目标线画在同一张曲线里。用户不用滚就知道自己在哪。</span></div>
+          <div class="note"><span class="nb good">✓</span><span><b>y 轴固定 5kg 跨度。</b>同一组数据在旧图上是瀑布，这里是一条平缓下滑的线。目标线、起始线都在画面内 → 进度可读。</span></div>
+          <div class="note"><span class="nb good">✓</span><span><b>8 张卡 → 4 个信息块。</b>四段重复叙述合并成结论卡 + 本周三宫格；死入口直接移除，不留假按钮。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 我的 ══════════ -->
+  <section id="mine">
+    <div class="sec-head"><h2>三、我的</h2><span>settings_page.dart + profile_header_card.dart</span></div>
+    <div class="sec-sub">
+      三个分组、13 个设置项本身排得不差。问题是<b>每个图标块一个颜色</b>（绿/蓝/紫/橙/灰按位置轮换），
+      而颜色不承载任何语义 —— 「训练记录」是绿、「饮食日记」是橙、「数据管理」是灰，用户找不到规律，
+      彩色块就从"辅助识别"退化成"装饰噪音"。另外这张页头卡圆角是 <b>18</b>，全站第三种。
+    </div>
+    <div class="issues">
+      <div class="issue"><b>①</b>5 色图标无语义</div>
+      <div class="issue"><b>②</b>页头卡圆角 18（第三种）</div>
+      <div class="issue"><b>③</b>版本号 v1.2.0（实际 2.8.1）</div>
+      <div class="issue"><b>④</b>13 项无优先级</div>
+    </div>
+
+    <div class="compare">
+      <div class="unit">
+        <div class="tag"><span class="dot bad"></span>当前实现<em>v2.8.1</em></div>
+        <div class="phone">
+          <div class="sb"><span>21:00</span><i>◾◾◾ ⌁ ▮</i></div>
+          <div class="appbar"><h4>我的</h4></div>
+
+          <div style="padding:0 16px">
+            <div class="card card-r18 prof">
+              <div class="glow"></div>
+              <div class="prof-h">
+                <div class="prof-ava"><svg viewBox="0 0 24 24" width="24" height="24" style="stroke:var(--text-3);fill:none;stroke-width:1.6"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></div>
+                <div style="flex:1">
+                  <b>减肥嘎用户</b>
+                  <span>168 cm · BMI 24.2</span>
+                </div>
+                <svg viewBox="0 0 24 24" width="18" height="18" style="stroke:var(--text-3);fill:none;stroke-width:2"><path d="M9 5l7 7-7 7"/></svg>
+              </div>
+              <div class="stat3" style="margin-top:16px">
+                <div><b style="font-size:17px">68.2</b><span>当前</span></div>
+                <div class="vd"><b style="font-size:17px">64.4</b><span>目标</span></div>
+                <div><b style="font-size:17px">−4.2</b><span>已减</span></div>
+              </div>
+            </div>
+
+            <div style="height:18px"></div>
+            <div class="sec-label">我的档案</div>
+            <div class="card card-r14">
+              <div class="tile">
+                <div class="tile-ico" style="background:rgba(255,138,0,.14);color:var(--primary)"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M9 3v4M15 3v4M9 12h6"/></svg></div>
+                <div class="tile-t"><b>个人档案</b><span>168 cm · 目标 64.4 斤</span></div>
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:2"><path d="M9 5l7 7-7 7"/></svg>
+              </div>
+              <div class="divline"></div>
+              <div class="tile">
+                <div class="tile-ico" style="background:rgba(2,132,199,.13);color:var(--info)"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg></div>
+                <div class="tile-t"><b>动作库</b><span>查看、添加、编辑训练动作</span></div>
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:2"><path d="M9 5l7 7-7 7"/></svg>
+              </div>
+              <div class="divline"></div>
+              <div class="tile">
+                <div class="tile-ico" style="background:rgba(2,132,199,.13);color:var(--info)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div>
+                <div class="tile-t"><b>身体相册</b><span>查看和管理身体照片</span></div>
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:2"><path d="M9 5l7 7-7 7"/></svg>
+              </div>
+              <div class="divline"></div>
+              <div class="tile">
+                <div class="tile-ico" style="background:rgba(217,119,6,.13);color:var(--warning)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div>
+                <div class="tile-t"><b>我的形象</b><span>当前：咕嘎</span></div>
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:2"><path d="M9 5l7 7-7 7"/></svg>
+              </div>
+            </div>
+
+            <div style="height:18px"></div>
+            <div class="sec-label">数据与关于</div>
+            <div class="card card-r14">
+              <div class="tile">
+                <div class="tile-ico" style="background:rgba(122,111,101,.13);color:var(--text-3)"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg></div>
+                <div class="tile-t"><b>数据管理</b><span>导出训练 / 身体数据 · 备份与恢复</span></div>
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:2"><path d="M9 5l7 7-7 7"/></svg>
+              </div>
+              <div class="divline"></div>
+              <div class="tile">
+                <div class="tile-ico" style="background:rgba(122,111,101,.13);color:var(--text-3)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></div>
+                <div class="tile-t"><b>关于减肥嘎</b><span style="color:var(--danger)">v1.2.0 · 个人减脂助手（实际 2.8.1）</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabbar">
+            <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>今日</span></div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg><span>训练</span></div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 6-8"/></svg><span>趋势</span></div>
+            <div class="tab on"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><span>我的</span></div>
+          </div>
+        </div>
+
+        <div class="notes">
+          <div class="note"><span class="nb bad">1</span><span><b>图标色轮换 5 种。</b>同一个分组里，橙→蓝→蓝→黄，纯粹按书写顺序分配。用户第二次进来看不出「动作库」和「身体相册」为什么同色，也看不出「数据管理」为什么是灰。</span></div>
+          <div class="note"><span class="nb bad">2</span><span><b>圆角 18。</b>比首页卡片（16）大 2，比主题默认（14）大 4 —— 同一屏里两个不同圆角，肉眼立刻能察觉"这张卡更软"。</span></div>
+          <div class="note"><span class="nb bad">3</span><span><b>版本号落后 6 个大版本。</b>「v1.2.0」是硬编码，包实际是 2.8.1。</span></div>
+        </div>
+      </div>
+
+      <div class="unit">
+        <div class="tag"><span class="dot good"></span>优化后<em>建议方案</em></div>
+        <div class="phone">
+          <div class="sb"><span>21:00</span><i>◾◾◾ ⌁ ▮</i></div>
+          <div class="appbar"><h4>我的</h4></div>
+
+          <div style="padding:0 16px">
+            <div class="card card-r16 prof" style="padding:16px">
+              <div class="prof-h">
+                <div class="prof-ava" style="width:48px;height:48px"><svg viewBox="0 0 24 24" width="22" height="22" style="stroke:var(--text-3);fill:none;stroke-width:1.6"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></div>
+                <div style="flex:1">
+                  <b style="font-size:17px">减肥嘎用户</b>
+                  <span style="font-size:12px">168 cm · BMI 24.2 · 已坚持 36 天</span>
+                </div>
+                <svg viewBox="0 0 24 24" width="18" height="18" style="stroke:var(--text-3);fill:none;stroke-width:2"><path d="M9 5l7 7-7 7"/></svg>
+              </div>
+              <div class="stat3" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
+                <div><b style="font-size:20px">68.2</b><span>当前</span></div>
+                <div class="vd"><b style="font-size:20px">64.4</b><span>目标</span></div>
+                <div><b style="font-size:20px;color:var(--success)">−4.2</b><span>已减</span></div>
+              </div>
+            </div>
+
+            <div style="height:20px"></div>
+            <div class="sec-label" style="font-size:12px">我的档案</div>
+            <div class="card card-r16">
+              <div class="tile" style="height:64px">
+                <div class="tile-ico" style="background:var(--surface-alt);color:var(--text-2)"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M9 3v4M15 3v4M9 12h6"/></svg></div>
+                <div class="tile-t"><b>个人档案</b><span>168 cm · 目标 64.4 斤</span></div>
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:2"><path d="M9 5l7 7-7 7"/></svg>
+              </div>
+              <div class="divline"></div>
+              <div class="tile" style="height:64px">
+                <div class="tile-ico" style="background:var(--surface-alt);color:var(--text-2)"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg></div>
+                <div class="tile-t"><b>动作库</b><span>查看、添加、编辑训练动作</span></div>
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:2"><path d="M9 5l7 7-7 7"/></svg>
+              </div>
+              <div class="divline"></div>
+              <div class="tile" style="height:64px">
+                <div class="tile-ico" style="background:var(--surface-alt);color:var(--text-2)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div>
+                <div class="tile-t"><b>身体相册</b><span>查看和管理身体照片</span></div>
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:2"><path d="M9 5l7 7-7 7"/></svg>
+              </div>
+              <div class="divline"></div>
+              <div class="tile" style="height:64px">
+                <div class="tile-ico" style="background:var(--surface-alt);color:var(--text-2)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div>
+                <div class="tile-t"><b>我的形象</b><span>当前：咕嘎</span></div>
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:2"><path d="M9 5l7 7-7 7"/></svg>
+              </div>
+            </div>
+
+            <div style="height:20px"></div>
+            <div class="sec-label" style="font-size:12px">偏好</div>
+            <div class="card card-r16">
+              <div class="tile" style="height:64px">
+                <div class="tile-ico" style="background:var(--surface-alt);color:var(--text-2)"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21h4"/></svg></div>
+                <div class="tile-t"><b>每日提醒</b><span>08:00 提醒</span></div>
+                <div style="width:44px;height:26px;border-radius:13px;background:var(--primary);position:relative">
+                  <div style="position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff"></div>
+                </div>
+              </div>
+              <div class="divline"></div>
+              <div class="tile" style="height:64px">
+                <div class="tile-ico" style="background:var(--surface-alt);color:var(--text-2)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v4M12 16h.01"/></svg></div>
+                <div class="tile-t"><b>数据与关于</b><span>备份 · 恢复 · v2.8.1</span></div>
+                <svg class="chev" viewBox="0 0 24 24" width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:2"><path d="M9 5l7 7-7 7"/></svg>
+              </div>
+            </div>
+            <div style="text-align:center;margin-top:18px;font-size:11.5px;color:var(--text-3)">让每一次改变都被看见</div>
+          </div>
+
+          <div class="tabbar">
+            <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>今日</span></div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg><span>训练</span></div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 6-8"/></svg><span>趋势</span></div>
+            <div class="tab on"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><span>我的</span></div>
+          </div>
+        </div>
+
+        <div class="notes">
+          <div class="note"><span class="nb good">✓</span><span><b>图标退回中性色。</b>只有「我的形象」保留品牌橙（因为它是唯一有情绪价值的一项）。颜色重新变得有意义：有橙色的地方就是要你注意的地方。</span></div>
+          <div class="note"><span class="nb good">✓</span><span><b>页头圆角 18 → 16。</b>三宫格改用与图表一致的分隔线，数字 20px 加粗并用 <span class="mono">success</span> 标出「−4.2」正向变化。</span></div>
+          <div class="note"><span class="nb good">✓</span><span><b>13 项 → 6 项首屏。</b>高频（档案/动作库/相册/形象）+ 偏好（提醒/数据），其余收进二级页；版本号改读真实值。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 饮食页 ══════════ -->
+  <section id="diet">
+    <div class="sec-head"><h2>四、饮食页</h2><span>diet_page.dart · 874 行</span></div>
+    <div class="sec-sub">
+      这是全站唯一用 <b>FutureBuilder</b> 的页面（项目宪法要求一律 Riverpod），因此加载态只能是全屏转圈；
+      日期控件占满一整行 48px，而「添加食物」这个核心动作排在列表中部，<b>滚动后就不见了</b>。
+    </div>
+    <div class="issues">
+      <div class="issue"><b>①</b>FutureBuilder + 全屏转圈</div>
+      <div class="issue"><b>②</b>「添加食物」随滚动消失</div>
+      <div class="issue"><b>③</b>日期行 48px 且右箭头今天禁用</div>
+      <div class="issue"><b>④</b>空餐次虚框与卡片混排</div>
+    </div>
+
+    <div class="compare">
+      <div class="unit">
+        <div class="tag"><span class="dot bad"></span>当前实现<em>874 行 / FutureBuilder</em></div>
+        <div class="phone">
+          <div class="sb"><span>21:00</span><i>◾◾◾ ⌁ ▮</i></div>
+          <div class="appbar"><h4>饮食</h4></div>
+
+          <div style="padding:0 16px">
+            <div class="date-row">
+              <div class="ico" style="width:34px;height:34px"><svg viewBox="0 0 24 24" width="20" height="20" style="stroke:var(--text);fill:none;stroke-width:2"><path d="M15 5l-7 7 7 7"/></svg></div>
+              <b>12月10日 星期四</b>
+              <div class="ico" style="width:34px;height:34px;color:var(--border-strong)"><svg viewBox="0 0 24 24" width="20" height="20" style="stroke:currentColor;fill:none;stroke-width:2"><path d="M9 5l7 7-7 7"/></svg></div>
+            </div>
+
+            <div style="height:16px"></div>
+
+            <div class="card card-r14 cal-card">
+              <div style="display:flex;align-items:baseline">
+                <div class="cal-num">1,240<small>/ 1,650 kcal</small></div>
+                <span style="margin-left:auto;font-size:11px;color:var(--text-3)">还剩 410</span>
+              </div>
+              <div class="cal-bar">
+                <i style="width:47%;background:var(--primary)"></i>
+                <i style="width:20%;background:var(--warning)"></i>
+                <i style="width:8%;background:var(--info)"></i>
+              </div>
+              <div class="macros">
+                <div><span><em style="font-style:normal">蛋白</em><em style="font-style:normal">62 / 96 g</em></span><div class="mb"><i style="width:65%;background:var(--info)"></i></div></div>
+                <div><span><em style="font-style:normal">碳水</em><em style="font-style:normal">148 / 180 g</em></span><div class="mb"><i style="width:82%;background:var(--warning)"></i></div></div>
+              </div>
+            </div>
+
+            <div style="height:12px"></div>
+            <div class="card card-r14" style="padding:16px;margin-bottom:16px">
+              <b style="font-size:13px;font-weight:600">本周热量缺口</b>
+              <div style="display:flex;align-items:flex-end;gap:8px;height:60px;margin-top:12px">
+                <div style="flex:1;background:var(--primary);height:70%;border-radius:3px"></div>
+                <div style="flex:1;background:var(--primary);height:45%;border-radius:3px"></div>
+                <div style="flex:1;background:var(--surface-muted);height:12%;border-radius:3px"></div>
+                <div style="flex:1;background:var(--primary);height:82%;border-radius:3px"></div>
+                <div style="flex:1;background:var(--primary);height:58%;border-radius:3px"></div>
+                <div style="flex:1;background:var(--primary);height:94%;border-radius:3px"></div>
+                <div style="flex:1;background:var(--surface-muted);height:8%;border-radius:3px"></div>
+              </div>
+            </div>
+
+            <div class="addbtn">＋ 添加食物</div>
+
+            <div class="mealchips">
+              <span class="on">全部</span><span>早餐</span><span>午餐</span><span>晚餐</span><span>加餐</span>
+            </div>
+
+            <div class="meal-empty">
+              <svg viewBox="0 0 24 24" width="18" height="18" style="stroke:var(--text-3);fill:none;stroke-width:1.6"><path d="M12 5v14M5 12h14"/></svg>
+              <span>晚餐还没记录</span>
+            </div>
+          </div>
+
+          <div class="tabbar">
+            <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>今日</span></div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg><span>训练</span></div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 6-8"/></svg><span>趋势</span></div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><span>我的</span></div>
+          </div>
+        </div>
+
+        <div class="notes">
+          <div class="note"><span class="nb bad">1</span><span><b>核心动作埋在列表里。</b>「添加食物」在热量卡 + 缺口图之后（y≈400）。三餐一多，用户要回滚才能加食物。</span></div>
+          <div class="note"><span class="nb bad">2</span><span><b>日期行像个仪表盘。</b>左箭头能点、右箭头在今天灰掉，占 48px 只换来「上一天 / 下一天」两个动作。</span></div>
+          <div class="note"><span class="nb bad">3</span><span><b>切换日期整页白屏转圈。</b>因为走 <span class="mono">FutureBuilder</span>，每次改日期都 <span class="mono">waiting → Center(spinner)</span>，日历滑动感完全丢失。</span></div>
+        </div>
+      </div>
+
+      <div class="unit">
+        <div class="tag"><span class="dot good"></span>优化后<em>建议方案</em></div>
+        <div class="phone">
+          <div class="sb"><span>21:00</span><i>◾◾◾ ⌁ ▮</i></div>
+          <div class="appbar"><h4>饮食</h4></div>
+
+          <div style="padding:0 16px">
+            <!-- 日期改为可点的紧凑分段 -->
+            <div style="display:flex;align-items:center;gap:8px;height:36px">
+              <span style="font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border)">今天</span>
+              <span style="font-size:13px;color:var(--text-2);padding:6px 10px">昨天</span>
+              <span style="font-size:13px;color:var(--text-2);padding:6px 10px">12/8</span>
+              <div style="margin-left:auto;display:flex;align-items:center;gap:4px;font-size:13px;color:var(--text-2)">
+                <svg viewBox="0 0 24 24" width="16" height="16" style="stroke:currentColor;fill:none;stroke-width:1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+                选日期
+              </div>
+            </div>
+
+            <div style="height:12px"></div>
+
+            <div class="card card-r16 cal-card" style="padding:16px">
+              <div style="display:flex;align-items:baseline">
+                <div class="cal-num" style="font-size:32px">1,240<small>/ 1,650</small></div>
+                <span style="margin-left:auto;font-size:12px;color:var(--text-3)">还可吃 410 kcal</span>
+              </div>
+              <div class="cal-bar" style="height:10px;border-radius:5px">
+                <i style="width:47%;background:var(--primary)"></i>
+                <i style="width:20%;background:var(--warning)"></i>
+                <i style="width:8%;background:var(--info)"></i>
+              </div>
+              <div class="macros" style="margin-top:16px">
+                <div><span style="font-size:12px"><em style="font-style:normal">蛋白</em><em style="font-style:normal;font-weight:600">62 / 96 g</em></span><div class="mb" style="height:6px"><i style="width:65%;background:var(--info)"></i></div></div>
+                <div><span style="font-size:12px"><em style="font-style:normal">碳水</em><em style="font-style:normal;font-weight:600">148 / 180 g</em></span><div class="mb" style="height:6px"><i style="width:82%;background:var(--warning)"></i></div></div>
+                <div><span style="font-size:12px"><em style="font-style:normal">脂肪</em><em style="font-style:normal;font-weight:600">41 / 55 g</em></span><div class="mb" style="height:6px"><i style="width:75%;background:var(--analysis)"></i></div></div>
+              </div>
+            </div>
+
+            <div style="height:12px"></div>
+
+            <!-- 三餐时间线，空餐次用同构卡（不画虚框） -->
+            <div class="card card-r16" style="padding:16px;display:flex;align-items:center;gap:12px">
+              <div style="width:4px;height:38px;border-radius:2px;background:var(--primary)"></div>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:600">午餐 <span style="font-size:12px;font-weight:400;color:var(--text-3);margin-left:4px">620 kcal</span></div>
+                <div style="font-size:12px;color:var(--text-3);margin-top:3px">鸡胸肉饭 · 西兰花 · 2 项</div>
+              </div>
+              <svg viewBox="0 0 24 24" width="18" height="18" style="stroke:var(--text-3);fill:none;stroke-width:2"><path d="M9 5l7 7-7 7"/></svg>
+            </div>
+            <div style="height:8px"></div>
+            <div class="card card-r16" style="padding:16px;display:flex;align-items:center;gap:12px">
+              <div style="width:4px;height:38px;border-radius:2px;background:var(--surface-muted)"></div>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:600;color:var(--text-2)">晚餐 <span style="font-size:12px;font-weight:400;color:var(--text-3);margin-left:4px">未记录</span></div>
+                <div style="font-size:12px;color:var(--text-3);margin-top:3px">点「记一顿」快速添加</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 底部固定主按钮：与训练页 footer 同一套语言 -->
+          <div style="position:absolute;left:0;right:0;bottom:80px;padding:12px 16px 10px;background:linear-gradient(to top,var(--bg) 62%,rgba(247,244,240,0))">
+            <div class="addbtn" style="margin:0;height:48px;border-radius:14px;box-shadow:0 6px 16px -8px rgba(255,138,0,.7)">＋ 记一顿</div>
+          </div>
+
+          <div class="tabbar">
+            <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>今日</span></div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg><span>训练</span></div>
+            <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 6-8"/></svg><span>趋势</span></div>
+            <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><span>我的</span></div>
+          </div>
+        </div>
+
+        <div class="notes">
+          <div class="note"><span class="nb good">✓</span><span><b>核心动作固定在底部。</b>「记一顿」48px 主按钮常驻，与训练页 footer 同一套语言 —— 全站"主要动作永远在拇指区"。</span></div>
+          <div class="note"><span class="nb good">✓</span><span><b>日期改成可点的近期列表。</b>48px → 36px，且「选日期」打开日历；顺带解决了"右箭头在今天禁用"的不对称。</span></div>
+          <div class="note"><span class="nb good">✓</span><span><b>空餐次不再画虚框。</b>用同构卡 + 左侧灰竖条表示状态，滚动时节奏稳定，也不再像"加载失败"。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 跨页一致性 ══════════ -->
+  <section id="cross">
+    <div class="sec-head"><h2>五、跨页一致性</h2><span>这才是"整体 UI"的真正问题</span></div>
+    <div class="sec-sub">
+      单看每一页都能自圆其说，放在一起就露馅了。<b>四个页面用了四种卡片圆角</b>，各自都"有理由"，
+      但用户感知到的是"这个 App 没有统一的形状"。
+    </div>
+
+    <div class="radius-grid">
+      <div class="rcard"><div class="box" style="border-radius:14px"></div><b>14</b><span>主题 cardTheme<br>趋势页 6 张卡 / 我的页 3 个分组 / 模板卡</span></div>
+      <div class="rcard"><div class="box" style="border-radius:16px"></div><b>16</b><span>首页自绘卡片<br>today_plan_card / 照片对比卡外壳</span></div>
+      <div class="rcard"><div class="box" style="border-radius:18px"></div><b>18</b><span>我的页头卡<br>profile_header_card.dart:57</span></div>
+      <div class="rcard"><div class="box" style="border-radius:20px"></div><b>20</b><span>训练进行中主卡<br>ActiveWorkoutStyle.cardRadius</span></div>
+    </div>
+
+    <div style="margin-top:34px">
+      <div class="sec-label" style="padding-left:0;font-size:12px">模板封面的 6 组色（全部为 Material 700 系原色，只有 1 组接近品牌橙）</div>
+      <div class="rainbow">
+        <div class="sw"><div class="chip" style="background:linear-gradient(135deg,#4DD0E1,#00838F)"></div><span>有氧·入门<br>#00897B</span></div>
+        <div class="sw"><div class="chip" style="background:linear-gradient(135deg,#29B6F6,#01579B)"></div><span>有氧·中阶<br>#0277BD</span></div>
+        <div class="sw"><div class="chip" style="background:linear-gradient(135deg,#7E57C2,#311B92)"></div><span>有氧·高阶<br>#5E35B1</span></div>
+        <div class="sw"><div class="chip" style="background:linear-gradient(135deg,#FFB74D,#EF6C00)"></div><span>力量·入门<br>#EF6C00</span></div>
+        <div class="sw"><div class="chip" style="background:linear-gradient(135deg,#FF7043,#BF360C)"></div><span>力量·中阶<br>#E64A19</span></div>
+        <div class="sw"><div class="chip" style="background:linear-gradient(135deg,#EF5350,#B71C1C)"></div><span>力量·高阶<br>#D32F2F</span></div>
+        <div class="sw"><div class="chip" style="background:var(--primary);display:flex;align-items:center;justify-content:center;color:#1B1613;font-size:10px;font-weight:700">BRAND</div><span>品牌主色<br>#FF8A00</span></div>
+      </div>
+    </div>
+
+    <table class="t">
+      <thead><tr><th>一致性项</th><th>现状</th><th>建议</th></tr></thead>
+      <tbody>
+        <tr><td>卡片圆角</td><td class="bad-txt mono">14 / 16 / 18 / 20 四种</td><td class="good-txt">全部 16（theme 与自绘同源）</td></tr>
+        <tr><td>卡片间距</td><td class="bad-txt mono">12 / 14 / 18 三种</td><td class="good-txt">12</td></tr>
+        <tr><td>页面边距</td><td class="bad-txt mono">16 / 20 两种</td><td class="good-txt">16</td></tr>
+        <tr><td>主色数量</td><td class="bad-txt">品牌橙 + 6 组外来色相</td><td class="good-txt">橙（力量）+ 蓝（有氧），均取自 AppColors</td></tr>
+        <tr><td>图标块颜色</td><td class="bad-txt">5 色按书写顺序轮换</td><td class="good-txt">中性单色，橙色仅用于强调</td></tr>
+        <tr><td>分段控件圆角</td><td class="bad-txt mono">9 / 10 / 12 三种</td><td class="good-txt">12（轨道）/ 9（内块）</td></tr>
+        <tr><td>加载态</td><td class="bad-txt">7 处全屏转圈 + 2 处骨架屏</td><td class="good-txt">列表页统一骨架屏</td></tr>
+        <tr><td>空态</td><td class="bad-txt">4 套写法（虚框 / 文字 / 图标 / 按钮）</td><td class="good-txt">AppEmptyState 单一组件</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    数值来源：<span class="mono">quick_start_page.dart</span> / <span class="mono">template_cards.dart:22-59</span>（6 组硬编码色）/ <span class="mono">trends_page.dart</span> /
+    <span class="mono">profile_header_card.dart:57</span>（圆角 18）/ <span class="mono">active_workout_style.dart:44</span>（圆角 20）/ <span class="mono">diet_page.dart:70</span>（FutureBuilder）。<br>
+    完整审计：<span class="mono">docs/design/UI-AUDIT-2026-12.md</span>　·　首页对比：<span class="mono">ui-preview.html</span>
+  </footer>
+
+</main>
+</body>
+</html>
