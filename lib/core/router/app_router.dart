@@ -414,14 +414,18 @@ class _ScaffoldWithNavState extends State<ScaffoldWithNav> {
           NavigationDestination(
               icon: Icon(Icons.today_outlined),
               selectedIcon: Icon(Icons.today),
-              label: '计划'),
+              // 「今日」而不是「计划」：点进去是问候 + 角色 + 今日训练，
+              // 而「计划」这个词在训练页的分段里已经占了一个含义。
+              label: '今日'),
           NavigationDestination(
               icon: Icon(Icons.fitness_center_outlined),
               selectedIcon: Icon(Icons.fitness_center),
               label: '训练'),
           NavigationDestination(
-              icon: Icon(Icons.show_chart),
-              selectedIcon: Icon(Icons.trending_up),
+              // 旧实现 icon/selectedIcon 是 show_chart → trending_up 两套形状，
+              // 与其它三个「线框→实心」不成对，切换时形变幅度明显更大。
+              icon: Icon(Icons.insights_outlined),
+              selectedIcon: Icon(Icons.insights),
               label: '趋势'),
           NavigationDestination(
               icon: Icon(Icons.person_outline),

@@ -281,17 +281,22 @@ class _DashboardBodyState extends ConsumerState<_DashboardBody> with RouteAware 
             ),
             onAskCoach: () => context.push('/ai/coach'),
           ),
-          const SizedBox(height: AppSpacing.sm),
-
           // 4) 身体变化对比（最早 vs 最新）
-          PhotoCompareCard(
-            firstPath: data.firstPhoto?.filePath,
-            firstDate: data.firstPhoto?.date,
-            latestPath: data.latestPhoto?.filePath,
-            latestDate: data.latestPhoto?.date,
-            lossJin: totalLossJin > 0 ? totalLossJin : null,
-            onTap: () => context.push('/body/compare'),
-          ),
+          //
+          // 一张照片都没有时整卡不渲染：空态下它只占半屏，画面里是两个虚线槽位，
+          // 看上去像"加载失败"而不是"待添加"。而「拍照」入口已经在今日卡的记录行里，
+          // 不缺引导。
+          if (data.firstPhoto != null || data.latestPhoto != null) ...[
+            const SizedBox(height: AppSpacing.sm),
+            PhotoCompareCard(
+              firstPath: data.firstPhoto?.filePath,
+              firstDate: data.firstPhoto?.date,
+              latestPath: data.latestPhoto?.filePath,
+              latestDate: data.latestPhoto?.date,
+              lossJin: totalLossJin > 0 ? totalLossJin : null,
+              onTap: () => context.push('/body/compare'),
+            ),
+          ],
         ],
       ),
     );

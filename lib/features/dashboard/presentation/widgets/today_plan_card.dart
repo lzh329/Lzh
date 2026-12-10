@@ -110,7 +110,7 @@ class _TodayPlanCardState extends State<TodayPlanCard> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text('查看计划', style: AppText.caption),
+                      Text('计划详情', style: AppText.caption),
                       Icon(Icons.chevron_right,
                           size: 16, color: AppColors.textTertiary),
                     ],
