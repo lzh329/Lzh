@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:fittrack/core/providers.dart';
+import 'package:fittrack/core/theme/app_spacing.dart';
 import 'package:fittrack/features/workout/domain/entities/workout_template_entity.dart';
 import 'package:fittrack/features/workout/domain/template_filter.dart';
 import 'package:fittrack/features/workout/presentation/notifiers/workout_session_notifier.dart';
@@ -104,24 +105,29 @@ class _QuickStartPageState extends ConsumerState<QuickStartPage> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.pageH, AppSpacing.xs, AppSpacing.pageH, AppSpacing.xxs),
             child: SizedBox(
               width: double.infinity,
               child: SegmentedButton<int>(
                 segments: const [
                   ButtonSegment(
                     value: 0,
-                    label: Text('计划', style: TextStyle(fontSize: 12)),
+                    label: Text('计划', style: TextStyle(fontSize: 13)),
                   ),
                   ButtonSegment(
                     value: 1,
-                    label: Text('模板', style: TextStyle(fontSize: 12)),
+                    label: Text('模板', style: TextStyle(fontSize: 13)),
                   ),
                 ],
                 selected: {_segment},
                 onSelectionChanged: (s) => setState(() => _segment = s.first),
                 showSelectedIcon: false,
-                style: const ButtonStyle(visualDensity: VisualDensity.compact),
+                // 44 高：原 visualDensity.compact 让整条只有 40，热区偏小
+                style: const ButtonStyle(
+                  minimumSize:
+                      WidgetStatePropertyAll(Size(0, AppSpacing.minTapTarget)),
+                ),
               ),
             ),
           ),

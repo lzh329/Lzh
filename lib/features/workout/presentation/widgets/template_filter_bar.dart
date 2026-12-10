@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
+import 'package:fittrack/core/theme/app_radius.dart';
+import 'package:fittrack/core/theme/app_spacing.dart';
 import 'package:fittrack/features/workout/domain/template_filter.dart';
 
 /// 训练页筛选栏：类型组（全部/力量/有氧）+ 难度组（全部/入门/中阶/高阶）
@@ -31,64 +33,99 @@ class TemplateFilterBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final difficulties = difficulty;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    // 一行放三件事：类型分段（横滚）· 难度（弹菜单）· 自定义。
+    //
+    // 旧实现是两组各占一整行（类型 31 + 8 + 难度 31 ≈ 90px），加上 AppBar 与
+    // 分段控件，模板卡被推到 y≈204 才开始。合并后控件区省 ~46px。
+    // 难度做成弹出菜单而不是第二行分段：它是低频筛选，不值得常驻一行。
+    return Row(
       children: [
-        // 「场景」维度已整组删除（产品决策）：现在两组都是分段控件，
-        // 第一组选类型、第二组选难度，形态统一、语义更清楚。
-        TemplateFilterRow(
-          label: '类型',
-          trailing: _customButton(context),
-          children: [
-            SegmentedRow(
+        Expanded(
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: SegmentedRow(
               options: const [kAllFilter, ...kTypeOrder],
               value: type,
               onSelect: onType,
             ),
-          ],
+          ),
         ),
         if (difficulties != null) ...[
-          const SizedBox(height: 8),
-          TemplateFilterRow(
-            label: '难度',
-            children: [
-              // 难度组用**分段控件**，不是又一排 chip：
-              // 两组都做成一排圆角 chip 时，深色底上只看得出实心/描边，
-              // 用户根本分不清这是两个不同维度。一个整体边框 + 内部分隔线
-              // 一眼就能看出"这是另一类选择"。
-              // 难度：空档置灰（当前类型下 0 个模板）
-              SegmentedRow(
-                options: const [kAllFilter, ...kDifficultyOrder],
-                value: difficulties,
-                disabled: (v) =>
-                    v != kAllFilter && (difficultyCounts?[v] ?? 0) == 0,
-                onSelect: (v) => onDifficulty?.call(v),
-              ),
-            ],
-          ),
+          const SizedBox(width: AppSpacing.xs),
+          _difficultyButton(context),
         ],
+        const SizedBox(width: AppSpacing.xs),
+        _customButton(context),
       ],
+    );
+  }
+
+  /// 难度筛选：折叠成一个按钮，点开是弹出菜单（空档位仍置灰）
+  Widget _difficultyButton(BuildContext context) {
+    final current = difficulty ?? kAllFilter;
+    final filtered = current != kAllFilter;
+    return PopupMenuButton<String>(
+      tooltip: '难度筛选',
+      initialValue: current,
+      onSelected: (v) => onDifficulty?.call(v),
+      itemBuilder: (_) => [
+        for (final d in [kAllFilter, ...kDifficultyOrder])
+          PopupMenuItem(
+            value: d,
+            enabled: d == kAllFilter || (difficultyCounts?[d] ?? 0) > 0,
+            child: Text(d == kAllFilter ? '全部难度' : d),
+          ),
+      ],
+      child: Container(
+        height: AppSpacing.minTapTarget,
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+        decoration: BoxDecoration(
+          color: filtered ? AppColors.primarySoft : Colors.transparent,
+          borderRadius: AppRadius.rSm,
+          border: Border.all(
+            color: filtered ? AppColors.primary : AppColors.border,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              filtered ? current : '难度',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: filtered ? FontWeight.w600 : FontWeight.w400,
+                color: filtered ? AppColors.primaryText : AppColors.textSecondary,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.xxs),
+            Icon(
+              Icons.expand_more,
+              size: 16,
+              color: filtered ? AppColors.primaryText : AppColors.textSecondary,
+            ),
+          ],
+        ),
+      ),
     );
   }
 
   /// 右侧「自定义」入口
   Widget _customButton(BuildContext context) {
     return SizedBox(
-      height: 34,
+      height: AppSpacing.minTapTarget,
       child: OutlinedButton.icon(
         onPressed: () => context.push('/workout/custom'),
-        icon: const Icon(Icons.tune, size: 14),
+        icon: const Icon(Icons.tune, size: 16),
         label: const Text('自定义',
             style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.textSecondary,
           padding: const EdgeInsets.symmetric(horizontal: 10),
           minimumSize: Size.zero,
-          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           visualDensity: VisualDensity.compact,
           side: const BorderSide(color: AppColors.borderStrong),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(17),
+            borderRadius: BorderRadius.circular(AppRadius.sm),
           ),
         ),
       ),
@@ -243,11 +280,11 @@ class SegmentedRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(9),
+        borderRadius: AppRadius.rSm,
         border: Border.all(color: AppColors.border),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(9),
+        borderRadius: AppRadius.rSm,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -273,7 +310,13 @@ class SegmentedRow extends StatelessWidget {
         GestureDetector(
           onTap: enabled ? () => onSelect(label) : null,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            // 段高 31 → 44：7px 垂直 padding 下实际热区只有 31，
+            // 是全站最难点准的三排控件之一。
+            constraints: const BoxConstraints(
+              minHeight: AppSpacing.minTapTarget,
+            ),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
             color: selected ? AppColors.primary : Colors.transparent,
             child: Text(
               label,

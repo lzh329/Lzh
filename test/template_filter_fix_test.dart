@@ -90,7 +90,12 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('入门').first);
+    // 难度已从"第二行分段"收进弹出菜单（控件区省 ~46px）：
+    // 先打开菜单，再点菜单项 —— 不能直接点屏幕上的「入门」，
+    // 那个字现在属于模板卡的难度角标。
+    await tester.tap(find.byType(PopupMenuButton<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(PopupMenuItem<String>, '入门'));
     await tester.pumpAndSettle();
 
     expect(find.text('入门力量'), findsOneWidget);
