@@ -782,9 +782,16 @@ class _MiniChip extends StatelessWidget {
       alignment: Alignment.center,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
       decoration: BoxDecoration(
-        color: tappable ? AppColors.primary : AppColors.primarySoft,
+        // 可点的 chip 用「软底 + 描边」，不用实心主色。
+        //
+        // 空态卡里曾出现「主 CTA + 记体重 + 拍照 + 自由练」四个实心橙块并列
+        // （真机 2026-12-10 截图确认）—— 一屏全在喊，主次全丢。
+        // 实心橙只留给每屏唯一的主 CTA。
+        color: tappable ? AppColors.primarySoft : AppColors.surfaceAlt,
         borderRadius: AppRadius.rMd,
-        border: tappable ? null : Border.all(color: AppColors.border),
+        border: Border.all(
+          color: tappable ? AppColors.primary : AppColors.border,
+        ),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -793,7 +800,7 @@ class _MiniChip extends StatelessWidget {
           Icon(
             done ? Icons.check_circle_outline : icon,
             size: 16,
-            color: tappable ? AppColors.onPrimary : AppColors.primaryText,
+            color: done ? AppColors.success : AppColors.primaryText,
           ),
           const SizedBox(width: AppSpacing.xxs),
           Flexible(
@@ -805,7 +812,7 @@ class _MiniChip extends StatelessWidget {
               style: TextStyle(
                 fontSize: 13,
                 height: 1.2,
-                color: tappable ? AppColors.onPrimary : AppColors.primaryText,
+                color: done ? AppColors.success : AppColors.primaryText,
                 fontWeight: FontWeight.w600,
               ),
             ),
