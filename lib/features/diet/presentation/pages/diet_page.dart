@@ -78,12 +78,16 @@ class _DietPageState extends ConsumerState<DietPage> {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              // 日期切换
+              // 日期切换（36 高：原 IconButton 默认 48，一行吃掉整条高度，
+              // 却只换来「前一天 / 后一天」两个动作）
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.chevron_left),
+                    icon: const Icon(Icons.chevron_left, size: 20),
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(
+                        minWidth: 36, minHeight: 36),
                     onPressed: () => setState(() => _selectedDate =
                         _selectedDate.subtract(const Duration(days: 1))),
                   ),
@@ -92,7 +96,10 @@ class _DietPageState extends ConsumerState<DietPage> {
                     style: theme.textTheme.titleMedium,
                   ),
                   IconButton(
-                    icon: const Icon(Icons.chevron_right),
+                    icon: const Icon(Icons.chevron_right, size: 20),
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(
+                        minWidth: 36, minHeight: 36),
                     onPressed: _selectedDate.day == DateTime.now().day
                         ? null
                         : () => setState(() => _selectedDate =
@@ -100,7 +107,7 @@ class _DietPageState extends ConsumerState<DietPage> {
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
 
               // 热量总卡
               _CalorieSummaryCard(
@@ -117,21 +124,8 @@ class _DietPageState extends ConsumerState<DietPage> {
 
               const SizedBox(height: 16),
 
-              // 添加食物（橙色主按钮）
-              SizedBox(
-                height: 46,
-                child: FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    foregroundColor: AppColors.onPrimary,
-                  ),
-                  onPressed: () => _showAddFoodDialog(context, ref),
-                  icon: const Icon(Icons.add, size: 18),
-                  label: const Text('添加食物',
-                      style: TextStyle(fontWeight: FontWeight.w600)),
-                ),
-              ),
-              const SizedBox(height: 18),
+              // 「记一顿」原来排在这里（热量卡 + 缺口图之后，y≈400），
+              // 三餐一多就要往上滚才能加饭。现在固定在底部栏，永远在拇指区。
 
               // 餐次筛选
               SingleChildScrollView(
@@ -151,6 +145,30 @@ class _DietPageState extends ConsumerState<DietPage> {
             ],
           );
         },
+      ),
+      // 「记一顿」固定在底部：核心动作永远在拇指区，不随内容滚动消失。
+      // 与训练页 footer 用同一套语言（主色实心 + 深字 + 44 以上）。
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+          child: SizedBox(
+            height: 48,
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.primary,
+                foregroundColor: AppColors.onPrimary,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(16)),
+                ),
+                textStyle: const TextStyle(
+                    fontSize: 15, fontWeight: FontWeight.w700),
+              ),
+              onPressed: () => _showAddFoodDialog(context, ref),
+              icon: const Icon(Icons.add, size: 20),
+              label: const Text('记一顿'),
+            ),
+          ),
+        ),
       ),
     );
   }

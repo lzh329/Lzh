@@ -19,11 +19,11 @@ import 'package:fittrack/core/theme/app_colors.dart';
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 
+  /// 图标色不再按书写顺序轮换彩虹（历史：绿/蓝/紫/橙/灰随机分配，
+  /// 颜色不承载任何语义，退化成装饰噪音）。
+  /// 规则：只有「我的形象」用品牌橙（唯一有情绪价值的一项），其余一律中性。
   static const _brand = AppColors.primary;
-  static const _blue = AppColors.info;
-  static const _purple = AppColors.analysis;
-  static const _orange = AppColors.warning;
-  static const _grey = AppColors.textTertiary;
+  static const _muted = AppColors.textSecondary;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -56,21 +56,21 @@ class SettingsPage extends ConsumerWidget {
             children: [
               SettingsTile(
                 icon: Icons.badge_outlined,
-                color: _brand,
+                color: _muted,
                 title: '个人档案',
                 subtitle: _bodyInfoSubtitle(ref),
                 onTap: () => context.push('/settings/profile'),
               ),
               SettingsTile(
                 icon: Icons.fitness_center,
-                color: _blue,
+                color: _muted,
                 title: '动作库',
                 subtitle: '查看、添加、编辑训练动作',
                 onTap: () => context.push('/settings/exercises'),
               ),
               SettingsTile(
                 icon: Icons.photo_library,
-                color: _blue,
+                color: _muted,
                 title: '身体相册',
                 subtitle: '查看和管理身体照片',
                 onTap: () => context.push('/body/album'),
@@ -80,7 +80,7 @@ class SettingsPage extends ConsumerWidget {
               // 点角色 → 进聊天 → 右上角设置 → 往下滚（3 层且语义错位）。
               SettingsTile(
                 icon: Icons.emoji_emotions_outlined,
-                color: _orange,
+                color: _brand,
                 title: '我的形象',
                 subtitle: _characterSubtitle(ref),
                 onTap: () => context.push('/settings/character'),
@@ -96,7 +96,7 @@ class SettingsPage extends ConsumerWidget {
               // 饮食日记入口：之前只在教练的「记饮食」芯片里能进，用户找不到
               SettingsTile(
                 icon: Icons.restaurant_outlined,
-                color: _orange,
+                color: _muted,
                 title: '饮食日记',
                 subtitle: '记录每天吃了什么、喝了多少水',
                 onTap: () => context.push('/diet'),
@@ -111,7 +111,7 @@ class SettingsPage extends ConsumerWidget {
             children: [
               SettingsTile(
                 icon: Icons.notifications,
-                color: _purple,
+                color: _muted,
                 title: '每日提醒',
                 subtitle: reminderEnabled
                     ? '${reminderHour.toString().padLeft(2, '0')}:${reminderMinute.toString().padLeft(2, '0')} 提醒（点击改时间）'
@@ -148,14 +148,14 @@ class SettingsPage extends ConsumerWidget {
               // 之前挪进教练设定导致找不到（实测反馈），这里放回原位。
               SettingsTile(
                 icon: Icons.record_voice_over_outlined,
-                color: _orange,
+                color: _muted,
                 title: '语音教练',
                 subtitle: '语速与音色可调',
                 onTap: () => context.push('/settings/voice'),
               ),
               SettingsTile(
                 icon: Icons.lock_outline,
-                color: _grey,
+                color: _muted,
                 title: '隐私锁',
                 subtitle: locked ? '已启用 · 进入后台需输入 PIN 码' : '关闭',
                 trailing: Switch(
@@ -189,14 +189,14 @@ class SettingsPage extends ConsumerWidget {
             children: [
               SettingsTile(
                 icon: Icons.storage_outlined,
-                color: _grey,
+                color: _muted,
                 title: '数据管理',
                 subtitle: '导出训练 / 身体数据 · 备份与恢复',
                 onTap: () => context.push('/settings/data'),
               ),
               const SettingsTile(
                 icon: Icons.info_outline,
-                color: _grey,
+                color: _muted,
                 title: '关于减肥嘎',
                 subtitle: '${AppInfo.displayVersion} · 个人减脂助手',
                 trailing: SizedBox.shrink(),
