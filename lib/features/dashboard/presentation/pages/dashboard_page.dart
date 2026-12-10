@@ -9,6 +9,7 @@ import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/router/app_router.dart' show appRouteObserver;
 import 'package:fittrack/core/services/character_catalog.dart';
 import 'package:fittrack/core/services/character_providers.dart';
+import 'package:fittrack/core/theme/app_spacing.dart';
 import 'package:fittrack/features/dashboard/domain/dashboard_timeline.dart' as timeline;
 import 'package:fittrack/features/dashboard/presentation/actions/capture_today_photo.dart';
 import 'package:fittrack/features/dashboard/presentation/widgets/character_mood.dart';
@@ -192,11 +193,16 @@ class _DashboardBodyState extends ConsumerState<_DashboardBody> with RouteAware 
     return SafeArea(
       bottom: false,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 14, 20, 120),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.pageH,
+          12,
+          AppSpacing.pageH,
+          AppSpacing.pageBottom,
+        ),
         children: [
           // 0) 生病模式横幅（不生效时自己渲染成 0 高度占位，不留空档）
           const SickDayBanner(),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacing.xs),
           // 1) 问候 + 连续打卡 + 角色小头像
           GreetingHeader(
             // 用户设了昵称就用昵称，没设回落到**角色名**（不带形态名，C19）
@@ -209,7 +215,7 @@ class _DashboardBodyState extends ConsumerState<_DashboardBody> with RouteAware 
                 ? '再 ${spec.remainToNextDays} 天解锁新样子'
                 : null,
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacing.xs),
 
           // 2) 角色区（首屏主角）
           //
@@ -220,13 +226,15 @@ class _DashboardBodyState extends ConsumerState<_DashboardBody> with RouteAware 
           Card(
             margin: EdgeInsets.zero,
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 18),
+              // 195 + 18×2 = 231 → 150 + 12×2 = 174。
+              // 省下的 57px 直接让「记体重 / 拍照」回到 667 机型的可见区。
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
               child: Center(
-                // 空舞台：尺寸与角色区一致（195 / 0.82），所以角色出现时不跳版
+                // 空舞台：尺寸与角色区一致（150 / 0.82），所以角色出现时不跳版
                 child: characterKnown
                     ? CharacterView(
                         spec: spec,
-                        height: 195,
+                        height: 150,
                         key: _characterKey,
                         line: _currentLine(spec),
                         // 阶段 A：首页固定 idle；训练态等训练页接进来再传 training
@@ -239,13 +247,13 @@ class _DashboardBodyState extends ConsumerState<_DashboardBody> with RouteAware 
                         // 长按换形象（保留）
                         onLongPress: () => context.push('/settings/character'),
                       )
-                    : const SizedBox(width: 195 * 0.82, height: 195),
+                    : const SizedBox(width: 150 * 0.82, height: 150),
               ),
             ),
           ),
           // 教练主动消息气泡（有未读才出现；一天最多 2 条）
           const CoachWeeklyBubble(),
-          const SizedBox(height: 14),
+          const SizedBox(height: AppSpacing.sm),
 
           // 3) 今日训练（计划为骨，体重/照片降为状态行）
           TodayPlanCard(
@@ -273,7 +281,7 @@ class _DashboardBodyState extends ConsumerState<_DashboardBody> with RouteAware 
             ),
             onAskCoach: () => context.push('/ai/coach'),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: AppSpacing.sm),
 
           // 4) 身体变化对比（最早 vs 最新）
           PhotoCompareCard(

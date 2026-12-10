@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'package:fittrack/core/theme/app_colors.dart';
+import 'package:fittrack/core/theme/app_radius.dart';
+import 'package:fittrack/core/theme/app_spacing.dart';
+import 'package:fittrack/core/theme/app_typography.dart';
 
 /// 首页问候区 —— 角色小头像 + 时间段问候 + 日期 + 连续打卡徽章（非卡片，直接排版）
 class GreetingHeader extends StatelessWidget {
@@ -50,7 +53,6 @@ class GreetingHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final now = DateTime.now();
     final dateLabel =
         '${now.month}月${now.day}日 · 周${_weekdays[now.weekday - 1]}';
@@ -60,8 +62,9 @@ class GreetingHeader extends StatelessWidget {
       children: [
         if (avatarAsset != null) ...[
           Container(
-            width: 46,
-            height: 46,
+            // 46 → 36：问候区整体从 64px 压到 48px，首屏把这 16px 让给记录行
+            width: 36,
+            height: 36,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: AppColors.surface,
@@ -74,7 +77,7 @@ class GreetingHeader extends StatelessWidget {
               alignment: Alignment.topCenter,
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSpacing.xs),
         ],
         Expanded(
           child: Column(
@@ -85,30 +88,25 @@ class GreetingHeader extends StatelessWidget {
                 // 三处都可能为空，所以拼之前必须过滤空串，
                 // 否则会出现「下午好，」这种空尾（或更糟的「下午好，null」）。
                 greetingWithName(greetingOf(now), nickname ?? characterName),
-                style: theme.textTheme.titleLarge
-                    ?.copyWith(fontWeight: FontWeight.w600),
+                style: AppText.subtitle,
                 // 带上角色名（「晚上好，糯糯」）一般一行够；昵称很长时放宽到
                 // 2 行：截断成"你好呀，小…"比换行更伤
                 maxLines: 2,
               ),
-              const SizedBox(height: 3),
+              const SizedBox(height: AppSpacing.xxs),
               Text(
                 // 日期行只放日期：原来「11月30日 · 周一 · 再打卡 8 天解锁下一个
                 // 样子」太长，末尾的"子"掉到第二行，看起来像没显示完。
                 dateLabel,
-                style: theme.textTheme.bodySmall
-                    ?.copyWith(color: AppColors.textTertiary),
+                style: AppText.caption,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
               if (upgradeHint != null) ...[
-                const SizedBox(height: 2),
+                const SizedBox(height: AppSpacing.xxs),
                 Text(
                   upgradeHint!,
-                  style: const TextStyle(
-                    fontSize: 10.5,
-                    color: AppColors.textTertiary,
-                  ),
+                  style: AppText.caption,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -118,22 +116,23 @@ class GreetingHeader extends StatelessWidget {
         ),
         if (streakDays > 0)
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.sm, vertical: 6),
             decoration: BoxDecoration(
-              color: _green.withAlpha(24),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: _green.withAlpha(110), width: 0.8),
+              color: AppColors.primarySoft,
+              borderRadius: AppRadius.rPill,
+              border: Border.all(color: _green.withAlpha(110), width: 1),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Icon(Icons.local_fire_department,
-                    size: 13, color: _green),
-                const SizedBox(width: 4),
+                    size: 14, color: _green),
+                const SizedBox(width: AppSpacing.xxs),
                 Text(
                   '连续 $streakDays 天',
                   style: const TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: AppColors.primaryText,
                   ),
