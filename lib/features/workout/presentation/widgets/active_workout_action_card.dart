@@ -90,12 +90,13 @@ class ActiveWorkoutActionCard extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (demoAsset != null)
-                    _buildDemoHeader()
-                  else ...[
-                    _buildNameText(TextAlign.center),
-                    const SizedBox(height: 8),
-                    _buildTargetText(TextAlign.center),
+                  _buildNameText(TextAlign.center),
+                  const SizedBox(height: 8),
+                  _buildTargetText(TextAlign.center),
+                  // 演示常驻：训练 / 休息都展示，放在卡片中部（不悬浮、不遮挡数字）
+                  if (demoAsset != null) ...[
+                    const SizedBox(height: 14),
+                    ExerciseMoveDemo(assetDir: demoAsset!, size: _demoSize),
                   ],
                   const SizedBox(height: 18),
                   // 休息时标题已经是「休息中」，这里不再重复；
@@ -136,50 +137,9 @@ class ActiveWorkoutActionCard extends StatelessWidget {
     );
   }
 
-  /// 顶部"动作条"：左边演示缩略，右边动作名与目标（左对齐）
-  ///
-  /// 为什么要分区而不是浮一张图在角落：
-  /// 1. 倒计时是训练中唯一要读的信息，动图浮在旁边会抢注意力；
-  /// 2. 浮层在窄屏上会压到居中排版的动作名；
-  /// 3. 休息态（大圆环 + 跳动数字）本来就够热闹，再加一张动图就乱了。
-  /// 分区之后两者物理上不重叠，"冲突"从布局层面消失。
-  Widget _buildDemoHeader() {
-    // 训练中（倒计时在跑）缩小并降透明度，把注意力让给数字
-    final compact = isTraining && !isResting;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        GestureDetector(
-          onTap: onOpenDemo,
-          behavior: HitTestBehavior.opaque,
-          child: Opacity(
-            opacity: compact ? 0.85 : 1,
-            child: ExerciseMoveDemo(
-              assetDir: demoAsset!,
-              size: compact ? 48 : 64,
-            ),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildNameText(TextAlign.start),
-              const SizedBox(height: 4),
-              _buildTargetText(TextAlign.start),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
+  /// 演示尺寸：训练中略小（给数字让点空间），休息/准备时略大
+  double get _demoSize => (isTraining && !isResting) ? 104 : 120;
 
-  /// 休息态标题让位给"休息中"，动作名改成小字预告
-  ///
-  /// 原因：completeCurrentSet 会先把 currentSlotIndex 推进到下一个动作，
-  /// 再 _startRest()。于是休息页拿到的是"下一个动作"，看起来像"没休息就开练"。
-  /// 状态机不动（改了会牵动计时/播报），只在展示层把主次分开。
   Widget _buildNameText(TextAlign align) => Text(
         isResting ? '休息中' : exerciseName,
         textAlign: align,

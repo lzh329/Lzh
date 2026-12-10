@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fittrack/features/exercise/presentation/widgets/exercise_move_demo.dart';
 import 'package:fittrack/features/workout/presentation/widgets/active_workout_action_card.dart';
 
 /// 训练大卡片的排版
@@ -13,6 +14,7 @@ void main() {
   Widget wrap({
     String? demoAsset,
     bool isResting = false,
+    bool isTraining = false,
     bool isTimed = false,
     int displaySeconds = 0,
     VoidCallback? onSkipRest,
@@ -27,7 +29,7 @@ void main() {
               targetText: '3 组 × 12 次',
               statusText: isResting ? '休息' : '第 2 组 / 共 3 组',
               isResting: isResting,
-              isTraining: false,
+              isTraining: isTraining,
               isLastSet: false,
               isTimed: isTimed,
               targetReps: 12,
@@ -70,14 +72,32 @@ void main() {
     expect(find.text('休息'), findsNothing);
   });
 
-  testWidgets('有演示时：动作名左对齐、演示在右边，不再是浮层', (tester) async {
+  testWidgets('演示常驻：训练中和休息时都展示，只是尺寸略不同', (tester) async {
+    // 准备 / 休息 → 120
     await tester.pumpWidget(wrap(demoAsset: 'assets/exercise_demo/squat'));
     await tester.pump();
+    expect(find.byType(ExerciseMoveDemo), findsOneWidget);
+    expect(
+      tester.widget<ExerciseMoveDemo>(find.byType(ExerciseMoveDemo)).size,
+      120,
+    );
 
-    // 名字还在，但改成左对齐（进入"动作条"布局）
-    final name = tester.widget<Text>(find.text('深蹲'));
-    expect(name.textAlign, TextAlign.start);
-    expect(tester.takeException(), isNull);
+    // 训练中 → 仍在，缩到 104 给数字让空间
+    await tester.pumpWidget(
+      wrap(demoAsset: 'assets/exercise_demo/squat', isTraining: true),
+    );
+    await tester.pump();
+    expect(find.byType(ExerciseMoveDemo), findsOneWidget);
+    expect(
+      tester.widget<ExerciseMoveDemo>(find.byType(ExerciseMoveDemo)).size,
+      104,
+    );
+  });
+
+  testWidgets('没有演示的动作不出现演示位', (tester) async {
+    await tester.pumpWidget(wrap(isTraining: true));
+    await tester.pump();
+    expect(find.byType(ExerciseMoveDemo), findsNothing);
   });
 
   testWidgets('计时动作的主数字是 mm:ss', (tester) async {
