@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'package:fittrack/core/theme/app_colors.dart';
+import 'package:fittrack/core/theme/app_radius.dart';
+import 'package:fittrack/core/theme/app_spacing.dart';
 import 'package:fittrack/features/workout/domain/entities/workout_template_entity.dart';
 
 /// 模板卡的配色 —— 由「类型（力量/有氧）× 难度（入门/中阶/高阶）」决定。
@@ -20,40 +22,49 @@ List<Color> templateGradient(WorkoutTemplateEntity t) => templatePalette(t).$2;
 
 /// 返回 (主色, 渐变)
 (Color, List<Color>) templatePalette(WorkoutTemplateEntity t) {
+  // 色相只有两个，且都取自品牌色板 —— 力量走 primary 橙系，有氧走 info 蓝系。
+  // 难度只控制**明度**（入门浅 → 高阶深），不换色相。
+  //
+  // 旧实现用了 6 组 Material 700 原色（青绿 #00897B / 蓝 #0277BD / 紫 #5E35B1
+  // / 橙 #EF6C00 / 深橙 #E64A19 / 红 #D32F2F），渐变还跨色相跳变（#4DD0E1 →
+  // #00838F 是两种色）。在一屏暖白 + 单一橙的基底上，那是视觉断裂而不只是"丰富"。
+  //
+  // 设计意图（类型分色相、难度分明度）被 test/template_filter_fix_test.dart
+  // 锁定，所以这里必须保持"同类型不同难度不同色、不同类同难度不同色"。
   if (t.isCardio) {
     switch (t.difficulty) {
       case '入门':
         return (
-          const Color(0xFF00897B),
-          const [Color(0xFF4DD0E1), Color(0xFF00838F)]
+          const Color(0xFF0284C7),
+          const [Color(0xFF7DD3F8), Color(0xFF0284C7)]
         );
       case '中阶':
         return (
-          const Color(0xFF0277BD),
-          const [Color(0xFF29B6F6), Color(0xFF01579B)]
+          const Color(0xFF0369A1),
+          const [Color(0xFF38BDF8), Color(0xFF0369A1)]
         );
       default:
         return (
-          const Color(0xFF5E35B1),
-          const [Color(0xFF7E57C2), Color(0xFF311B92)]
+          const Color(0xFF075985),
+          const [Color(0xFF0284C7), Color(0xFF075985)]
         );
     }
   }
   switch (t.difficulty) {
     case '入门':
       return (
-        const Color(0xFFEF6C00),
-        const [Color(0xFFFFB74D), Color(0xFFEF6C00)]
+        const Color(0xFFFF8A00),
+        const [Color(0xFFFFC46B), Color(0xFFFF8A00)]
       );
     case '中阶':
       return (
-        const Color(0xFFE64A19),
-        const [Color(0xFFFF7043), Color(0xFFBF360C)]
+        const Color(0xFFE07400),
+        const [Color(0xFFFF8A00), Color(0xFFD96A00)]
       );
     default:
       return (
-        const Color(0xFFD32F2F),
-        const [Color(0xFFEF5350), Color(0xFFB71C1C)]
+        const Color(0xFFA63C05),
+        const [Color(0xFFD96A00), Color(0xFF8F3204)]
       );
   }
 }
@@ -107,7 +118,7 @@ class TemplateSectionHeader extends StatelessWidget {
             child: Text(
               trailing!,
               style: theme.textTheme.bodySmall
-                  ?.copyWith(color: AppColors.textTertiary, fontSize: 11),
+                  ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
             ),
           ),
         if (trailingAction != null) trailingAction!,
@@ -139,7 +150,7 @@ class TemplateCard extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Card(
-      margin: const EdgeInsets.only(bottom: 14),
+      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: starting ? null : onStart,
@@ -160,21 +171,28 @@ class TemplateCard extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      // 类型角标：力量 / 有氧，颜色随卡片主色走（与封面/按钮同色）
+                      // 类型角标：语义软底 + 深字
+                      //
+                      // 旧实现是 accent.withAlpha(36) 底 + accent 9px 字，白底上
+                      // #FF8A00 只有 2.2:1、#00897B 是 4.0:1 —— 9px 小字等于没写。
                       Container(
-                        margin: const EdgeInsets.only(right: 6),
+                        margin: const EdgeInsets.only(right: AppSpacing.xs),
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 5, vertical: 1),
+                            horizontal: AppSpacing.xs, vertical: 2),
                         decoration: BoxDecoration(
-                          color: templateAccent(template).withAlpha(36),
-                          borderRadius: BorderRadius.circular(4),
+                          color: template.isCardio
+                              ? AppColors.infoSoft
+                              : AppColors.primarySoft,
+                          borderRadius: AppRadius.rXs,
                         ),
                         child: Text(
                           template.typeLabel,
                           style: TextStyle(
-                            fontSize: 9,
+                            fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: templateAccent(template),
+                            color: template.isCardio
+                                ? AppColors.infoStrong
+                                : AppColors.primaryText,
                           ),
                         ),
                       ),
@@ -194,7 +212,7 @@ class TemplateCard extends StatelessWidget {
                     '${template.items.length} 个动作 · ${template.focus}',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: AppColors.textTertiary,
-                      fontSize: 11,
+                      fontSize: 12,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -203,25 +221,27 @@ class TemplateCard extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+              padding: const EdgeInsets.all(AppSpacing.sm),
               child: SizedBox(
-                height: 40,
+                height: AppSpacing.minTapTarget,
                 child: FilledButton(
                   style: FilledButton.styleFrom(
-                    backgroundColor: templateAccent(template),
-                    foregroundColor: Colors.white,
-                    disabledBackgroundColor:
-                        templateAccent(template).withAlpha(60),
+                    // 按钮统一品牌主色 + 深字。
+                    // 旧实现跟着封面 accent 走、配白字：#EF6C00 上白字 3.1:1、
+                    // #00897B 上 3.4:1，都不达标；也让"全站只有一种主 CTA"失效。
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: AppColors.onPrimary,
+                    disabledBackgroundColor: AppColors.surfaceMuted,
                     disabledForegroundColor: AppColors.textTertiary,
                     elevation: 0,
                     minimumSize: Size.zero,
                     padding: EdgeInsets.zero,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: AppRadius.rMd,
                     ),
                     textStyle: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   onPressed: starting ? null : onStart,
@@ -274,6 +294,22 @@ class TemplateCover extends StatelessWidget {
               ),
             ),
           ),
+          // 底部压暗：封面文字是纯白，必须保证任何难度下都 ≥4.5:1。
+          // 旧实现只靠"渐变收深色"，入门档底部是 #FFB74D / #4DD0E1，
+          // 白字只有 1.8~2.1:1 —— 训练名基本糊在封面里。
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.bottomCenter,
+                end: Alignment.topCenter,
+                colors: [
+                  Colors.black.withAlpha(92),
+                  Colors.black.withAlpha(0),
+                ],
+                stops: const [0, 0.62],
+              ),
+            ),
+          ),
           // 装饰圆：制造层次，避免纯色块
           Positioned(
             right: -18,
@@ -300,18 +336,19 @@ class TemplateCover extends StatelessWidget {
           ),
           // 左上：难度
           Positioned(
-            left: 10,
-            top: 10,
+            left: AppSpacing.xs,
+            top: AppSpacing.xs,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-              decoration: BoxDecoration(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.xs, vertical: 3),
+              decoration: const BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(6),
+                borderRadius: AppRadius.rXs,
               ),
               child: Text(
                 template.difficulty,
                 style: const TextStyle(
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: AppColors.textPrimary,
                 ),
@@ -319,22 +356,33 @@ class TemplateCover extends StatelessWidget {
             ),
           ),
           // 右上：编辑按钮（我的模板）/ 删除按钮（推荐模板），否则显示时长
+          //
+          // 热区 44 × 44，但视觉圆仍是 32 —— 用外层 SizedBox 撑开热区，
+          // 避免为了达标把小圆放大到占封面 1/3。
           if (onEdit != null || onDelete != null)
             Positioned(
-              right: 8,
-              top: 8,
-              child: Material(
-                color: Colors.black.withAlpha(46),
-                shape: const CircleBorder(),
-                child: InkWell(
-                  customBorder: const CircleBorder(),
-                  onTap: onEdit ?? onDelete,
-                  child: Padding(
-                    padding: const EdgeInsets.all(6),
-                    child: Icon(
-                      onEdit != null ? Icons.edit_note : Icons.delete_outline,
-                      size: 18,
-                      color: Colors.white,
+              right: 2,
+              top: 2,
+              child: SizedBox(
+                width: AppSpacing.minTapTarget,
+                height: AppSpacing.minTapTarget,
+                child: Center(
+                  child: Material(
+                    color: Colors.black.withAlpha(46),
+                    shape: const CircleBorder(),
+                    child: InkWell(
+                      customBorder: const CircleBorder(),
+                      onTap: onEdit ?? onDelete,
+                      child: Padding(
+                        padding: const EdgeInsets.all(7),
+                        child: Icon(
+                          onEdit != null
+                              ? Icons.edit_note
+                              : Icons.delete_outline,
+                          size: 18,
+                          color: Colors.white,
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -401,7 +449,7 @@ class EmptyMineCard extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Card(
-      margin: const EdgeInsets.only(bottom: 14),
+      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onCreate,
@@ -436,7 +484,7 @@ class EmptyMineCard extends StatelessWidget {
                       '把常做的动作存成模板，一键开练',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: AppColors.textTertiary,
-                        fontSize: 11,
+                        fontSize: 12,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -483,7 +531,7 @@ class TemplateHintCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Card(
-      margin: const EdgeInsets.only(bottom: 14),
+      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 22),
         child: Center(

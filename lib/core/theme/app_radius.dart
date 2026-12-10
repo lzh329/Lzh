@@ -6,6 +6,9 @@ import 'package:flutter/material.dart';
 /// `Container + BoxDecoration` 的卡片。历史上并存过 14（主题）/ 16（首页自绘）
 /// / 18（我的页头）/ 20（训练进行中主卡）四种，同一屏里就能看出形状不一致。
 abstract final class AppRadius {
+  /// 4 — 微元素：角标、进度条、小标记
+  static const double xs = 4;
+
   /// 8 — chip、小标签
   static const double sm = 8;
 
@@ -21,6 +24,7 @@ abstract final class AppRadius {
   /// 999 — 徽章、胶囊
   static const double pill = 999;
 
+  static const BorderRadius rXs = BorderRadius.all(Radius.circular(xs));
   static const BorderRadius rSm = BorderRadius.all(Radius.circular(sm));
   static const BorderRadius rMd = BorderRadius.all(Radius.circular(md));
   static const BorderRadius rLg = BorderRadius.all(Radius.circular(lg));
