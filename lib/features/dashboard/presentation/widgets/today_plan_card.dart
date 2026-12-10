@@ -727,29 +727,34 @@ class _StatusFooter extends StatelessWidget {
         ),
         child: Row(
           children: [
-            _MiniChip(
-              label: weightLabel,
-              done: weightDone,
-              icon: Icons.monitor_weight_outlined,
-              onTap: onWeight,
+            Expanded(
+              child: _MiniChip(
+                label: weightLabel,
+                done: weightDone,
+                icon: Icons.monitor_weight_outlined,
+                onTap: onWeight,
+              ),
             ),
-            const SizedBox(width: 6),
-            _MiniChip(
-              label: photoDone ? '已拍' : '拍照',
-              done: photoDone,
-              icon: Icons.photo_camera_outlined,
-              onTap: onPhoto,
+            const SizedBox(width: AppSpacing.xs),
+            Expanded(
+              child: _MiniChip(
+                label: photoDone ? '已拍' : '拍照',
+                done: photoDone,
+                icon: Icons.photo_camera_outlined,
+                onTap: onPhoto,
+              ),
             ),
             if (workoutCount > 0) ...[
-              const SizedBox(width: 6),
-              _MiniChip(
-                label: '$workoutCount 次',
-                done: true,
-                icon: Icons.fitness_center,
-                onTap: null,
+              const SizedBox(width: AppSpacing.xs),
+              Expanded(
+                child: _MiniChip(
+                  label: '$workoutCount 次',
+                  done: true,
+                  icon: Icons.fitness_center,
+                  onTap: null,
+                ),
               ),
             ],
-            const Spacer(),
           ],
         ),
       ),
@@ -808,16 +813,22 @@ class _MiniChip extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.xxs),
           Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 13,
-                height: 1.2,
-                color: done ? AppColors.success : AppColors.primaryText,
-                fontWeight: FontWeight.w600,
+            // FittedBox 兜底：系统字体放大（用户开了大字号）时，等宽 chip 的
+            // 可用文字宽度会进一步缩水。靠 ellipsis 截断是最差的结果 ——
+            // 宁可整体缩小一点，也不要把「160.0 斤」显示成「160. …」。
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                label,
+                softWrap: false,
+                maxLines: 1,
+                style: TextStyle(
+                  fontSize: 13,
+                  height: 1.2,
+                  color: done ? AppColors.success : AppColors.primaryText,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ),
