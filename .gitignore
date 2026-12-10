@@ -45,3 +45,14 @@ generated-images/
 # 根目录调试截图（注意：site/ 下的 png 是站点资产，用 / 前缀只匹配根目录）
 /.shot-*.png
 /qa-*.png
+
+# 本地密钥，不要提交
+.ark_key
+inputs/*.mp4
+
+# 临时截图（调试时 adb 截的，别进仓库）
+/.p*.png
+/.s*.png
+/.t*.png
+/.q*.png
+/.r*.png

@@ -177,9 +177,9 @@ def lzw_encode(indices: bytes, min_code_size: int = 8) -> bytes:
     return bytes(blocks)
 
 
-def write_gif(path: str, frames: list[bytes], palette, delays: list[int]) -> None:
-    size = 512  # 由调用方保证
-    w = h = int(len(frames[0]) ** 0.5 / 1) if False else size
+def write_gif(path: str, frames: list[bytes], palette, delays: list[int],
+              size: int = 512) -> None:
+    w = h = size
     gif = bytearray()
     gif += b'GIF89a'
     gif += struct.pack('<HH', w, h)
@@ -250,7 +250,7 @@ def main() -> None:
     palette = median_cut(samples, 256)
 
     os.makedirs(os.path.dirname(args.out) or '.', exist_ok=True)
-    write_gif(args.out, frames, palette, delays)
+    write_gif(args.out, frames, palette, delays, args.size)
     kb = os.path.getsize(args.out) / 1024
     print(f'{args.out}: {len(frames)} 帧, {args.size}px, {kb:.0f} KB')
 
