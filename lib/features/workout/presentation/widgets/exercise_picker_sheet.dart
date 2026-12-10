@@ -29,6 +29,27 @@ class _ExercisePickerSheetState extends ConsumerState<ExercisePickerSheet> {
   /// null = 首次加载中（只在这一种情况下显示转圈）
   List<ExerciseEntity>? _exercises;
 
+  /// 分类筛选（'all' = 不筛）。与搜索是**叠加**关系：
+  /// 先按分类粗筛，再在结果里按名字搜。
+  String _category = 'all';
+
+  /// 分类筛选器：标签短、覆盖三种计量方式。
+  /// 「按次数 / 按时间」不单独做一档 —— 它与分类一一对应
+  /// （力量=次数，有氧/拉伸=时间），再列一行只会让用户多点一次。
+  static const _filters = <({String value, String label})>[
+    (value: 'all', label: '全部'),
+    (value: 'strength', label: '力量'),
+    (value: 'cardio', label: '有氧'),
+    (value: 'stretch', label: '拉伸'),
+  ];
+
+  /// 叠加筛选后的可见列表
+  List<ExerciseEntity> get _visible {
+    final all = _exercises ?? const <ExerciseEntity>[];
+    if (_category == 'all') return all;
+    return all.where((e) => e.category == _category).toList();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -97,62 +118,91 @@ class _ExercisePickerSheetState extends ConsumerState<ExercisePickerSheet> {
               onChanged: _load,
             ),
           ),
+          // 分类筛选：动作库一多，光靠搜索必须知道名字才能找到。
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: SizedBox(
+              height: 36,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: _filters.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 8),
+                itemBuilder: (_, i) {
+                  final f = _filters[i];
+                  final selected = _category == f.value;
+                  return FilterChip(
+                    label: Text(f.label,
+                        style: const TextStyle(fontSize: 12)),
+                    selected: selected,
+                    showCheckmark: false,
+                    onSelected: (_) => setState(() => _category = f.value),
+                    visualDensity: VisualDensity.compact,
+                  );
+                },
+              ),
+            ),
+          ),
           const Divider(height: 1),
           Expanded(
             child: exercises == null
                 ? const Center(child: CircularProgressIndicator())
-                : exercises.isEmpty
+                : _visible.isEmpty
                     ? Center(
                         child: Padding(
                           padding: const EdgeInsets.all(32),
                           child: Text(
-                            '没有叫这个的动作，可以回聊天页让嘎教练帮你建',
+                            // 区分"搜不到"和"这个分类下没有"，别让用户以为动作丢了
+                            _category == 'all'
+                                ? '没有叫这个的动作，可以回聊天页让嘎教练帮你建'
+                                : '这个分类下没有匹配的动作，换个分类或用名字搜',
                             textAlign: TextAlign.center,
                             style: theme.textTheme.bodySmall
                                 ?.copyWith(color: AppColors.textTertiary),
                           ),
                         ),
                       )
-                    : ListView.builder(
-                        itemCount: exercises.length,
-                        itemBuilder: (_, i) {
-                          final ex = exercises[i];
-                          // 分组标题：让用户点之前就知道这个动作要填什么
-                          final showGroup = i == 0 ||
-                              exercises[i - 1].category != ex.category;
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              if (showGroup)
-                                Padding(
-                                  padding:
-                                      const EdgeInsets.fromLTRB(16, 10, 16, 2),
-                                  child: Text(
-                                    categoryLabel(ex.category),
-                                    style: const TextStyle(
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.textSecondary),
-                                  ),
-                                ),
-                              ListTile(
-                                dense: true,
-                                title: Text(ex.name,
-                                    style: theme.textTheme.bodyMedium),
-                                subtitle: Text(ex.muscleGroup ?? '',
-                                    style: theme.textTheme.bodySmall?.copyWith(
-                                        color: AppColors.textTertiary)),
-                                trailing: const Icon(Icons.add_circle_outline,
-                                    size: 20),
-                                onTap: () => widget.onPick(ex),
-                              ),
-                            ],
-                          );
-                        },
-                      ),
+                    : _buildList(_visible),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildList(List<ExerciseEntity> list) {
+    return ListView.builder(
+      itemCount: list.length,
+      itemBuilder: (_, i) {
+        final ex = list[i];
+        // 分组标题：让用户点之前就知道这个动作要填什么
+        final showGroup = i == 0 || list[i - 1].category != ex.category;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (showGroup)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 2),
+                child: Text(
+                  categoryLabel(ex.category),
+                  style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textSecondary),
+                ),
+              ),
+            ListTile(
+              dense: true,
+              title: Text(ex.name),
+              subtitle: (ex.muscleGroup ?? '').isEmpty
+                  ? null
+                  : Text(ex.muscleGroup!,
+                      style: const TextStyle(
+                          fontSize: 12, color: AppColors.textTertiary)),
+              trailing: const Icon(Icons.add_circle_outline, size: 20),
+              onTap: () => widget.onPick(ex),
+            ),
+          ],
+        );
+      },
     );
   }
 }

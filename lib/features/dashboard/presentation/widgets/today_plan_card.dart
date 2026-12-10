@@ -294,8 +294,12 @@ class _TodayPlanCardState extends State<TodayPlanCard> {
             children: [
               Expanded(
                 child: _MiniChip(
+                  // 三个 chip 是等分的（375 屏下每个 ~114px，扣掉图标 16 与
+                  // padding 后文字只剩 ~70px ≈ 5 个 13px 字）。
+                  // 文案必须按"icon 已表意"来写，否则会在 done 态被 ellipsis 截成
+                  // 「体重 …」「照片 …」——真机上就是这么断的。
                   label: widget.todayWeightJin != null
-                      ? '体重 ${widget.todayWeightJin!.toStringAsFixed(1)}'
+                      ? '${widget.todayWeightJin!.toStringAsFixed(1)} 斤'
                       : '记体重',
                   done: widget.todayWeightJin != null,
                   icon: Icons.monitor_weight_outlined,
@@ -305,7 +309,7 @@ class _TodayPlanCardState extends State<TodayPlanCard> {
               const SizedBox(width: 8),
               Expanded(
                 child: _MiniChip(
-                  label: widget.photoDone ? '照片已记' : '拍照',
+                  label: widget.photoDone ? '已拍' : '拍照',
                   done: widget.photoDone,
                   icon: Icons.photo_camera_outlined,
                   onTap: widget.onPhoto,
@@ -315,7 +319,7 @@ class _TodayPlanCardState extends State<TodayPlanCard> {
               Expanded(
                 child: _MiniChip(
                   label: widget.workoutCount > 0
-                      ? '练过 ${widget.workoutCount} 次'
+                      ? '${widget.workoutCount} 次'
                       : '自由练',
                   done: widget.workoutCount > 0,
                   icon: Icons.fitness_center,
@@ -615,7 +619,7 @@ class _RecordRow extends StatelessWidget {
         Expanded(
           child: _RecordChip(
             icon: Icons.photo_camera_outlined,
-            label: photoDone ? '已拍照' : '拍照',
+            label: photoDone ? '已拍' : '拍照',
             done: photoDone,
             onTap: onPhoto,
           ),
@@ -731,7 +735,7 @@ class _StatusFooter extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             _MiniChip(
-              label: photoDone ? '照片已记' : '拍照',
+              label: photoDone ? '已拍' : '拍照',
               done: photoDone,
               icon: Icons.photo_camera_outlined,
               onTap: onPhoto,
@@ -739,7 +743,7 @@ class _StatusFooter extends StatelessWidget {
             if (workoutCount > 0) ...[
               const SizedBox(width: 6),
               _MiniChip(
-                label: '练过 $workoutCount 次',
+                label: '$workoutCount 次',
                 done: true,
                 icon: Icons.fitness_center,
                 onTap: null,
