@@ -10,7 +10,7 @@ import 'package:fittrack/features/plan/presentation/plan_providers.dart';
 
 import 'package:fittrack/core/theme/app_colors.dart';
 
-const _green = AppColors.primary;
+const _brand = AppColors.primary;
 
 class PlanDetailPage extends ConsumerStatefulWidget {
   final int planId;
@@ -120,11 +120,11 @@ class _PlanDetailPageState extends ConsumerState<PlanDetailPage> {
                             width: 34,
                             height: 34,
                             decoration: BoxDecoration(
-                              color: _green.withAlpha(32),
+                              color: _brand.withAlpha(32),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: const Icon(Icons.calendar_month,
-                                size: 18, color: _green),
+                                size: 18, color: _brand),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
@@ -157,7 +157,7 @@ class _PlanDetailPageState extends ConsumerState<PlanDetailPage> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: _green.withAlpha(28),
+                            color: _brand.withAlpha(28),
                             borderRadius: BorderRadius.circular(99),
                           ),
                           child: Text(
@@ -232,7 +232,7 @@ class _PlanDetailPageState extends ConsumerState<PlanDetailPage> {
 
                 return Card(
                   margin: const EdgeInsets.only(bottom: 10),
-                  color: isToday ? _green.withAlpha(14) : null,
+                  color: isToday ? _brand.withAlpha(14) : null,
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(14, 10, 8, 12),
                     child: Column(
@@ -246,7 +246,7 @@ class _PlanDetailPageState extends ConsumerState<PlanDetailPage> {
                                 height: 6,
                                 decoration: const BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: _green,
+                                  color: _brand,
                                 ),
                               ),
                               const SizedBox(width: 7),

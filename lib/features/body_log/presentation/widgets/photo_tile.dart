@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:fittrack/core/database/database.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
-const _green = AppColors.primary;
+const _brand = AppColors.primary;
 
 /// 相册单格：圆角封面 + 底部日期半透明条
 ///
@@ -96,7 +96,7 @@ class PhotoTile extends StatelessWidget {
                         height: 18,
                         alignment: Alignment.center,
                         decoration: const BoxDecoration(
-                          color: _green,
+                          color: _brand,
                           shape: BoxShape.circle,
                         ),
                         child: checked
@@ -116,7 +116,7 @@ class PhotoTile extends StatelessWidget {
                 child: IgnorePointer(
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      border: Border.all(color: _green, width: 2),
+                      border: Border.all(color: _brand, width: 2),
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),

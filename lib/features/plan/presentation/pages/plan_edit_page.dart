@@ -11,7 +11,7 @@ import 'package:fittrack/features/plan/domain/repositories/plan_repository.dart'
 
 import 'package:fittrack/core/theme/app_colors.dart';
 
-const _green = AppColors.primary;
+const _brand = AppColors.primary;
 const _blue = AppColors.info;
 
 /// 手动编辑计划（改名 / 加减动作 / 调组次）
@@ -118,7 +118,7 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
           _groupCard(
             theme,
             icon: Icons.edit_note,
-            color: _green,
+            color: _brand,
             title: '基本信息',
             children: [
               TextField(
@@ -292,11 +292,11 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
                               padding: const EdgeInsets.symmetric(vertical: 8),
                               decoration: BoxDecoration(
                                 color: isSelected
-                                    ? _green.withAlpha(26)
+                                    ? _brand.withAlpha(26)
                                     : Colors.transparent,
                                 borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
-                                  color: isSelected ? _green : AppColors.border,
+                                  color: isSelected ? _brand : AppColors.border,
                                   width: isSelected ? 1.4 : 1,
                                 ),
                               ),
@@ -307,7 +307,7 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
                                     style: TextStyle(
                                       fontSize: 11,
                                       color: isSelected
-                                          ? _green
+                                          ? _brand
                                           : AppColors.textSecondary,
                                     ),
                                   ),
@@ -358,7 +358,7 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
                           height: 6,
                           decoration: const BoxDecoration(
                             shape: BoxShape.circle,
-                            color: _green,
+                            color: _brand,
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -404,7 +404,7 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
                   label: Text('给${PlanDayEntity.dayLabels[_selectedDay]}添加动作'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.primaryText,
-                    side: BorderSide(color: _green.withAlpha(80)),
+                    side: BorderSide(color: _brand.withAlpha(80)),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -418,7 +418,7 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
             height: 48,
             child: FilledButton(
               style: FilledButton.styleFrom(
-                backgroundColor: _green,
+                backgroundColor: _brand,
                 foregroundColor: AppColors.onPrimary,
               ),
               onPressed: () => _save(),

@@ -11,7 +11,7 @@ import 'package:flutter/rendering.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/features/settings/domain/entities/user_settings_entity.dart';
 
-const _green = AppColors.primary;
+const _brand = AppColors.primary;
 const _amber = AppColors.warning;
 const _orange = AppColors.warning;
 const _purple = AppColors.analysis;
@@ -182,7 +182,7 @@ class MonthlyComparePage extends ConsumerWidget {
     final delta = data.thisMonthWorkoutDays - data.lastMonthWorkoutDays;
     return _CompareRow(
       icon: Icons.fitness_center,
-      color: _green,
+      color: _brand,
       label: '训练天数',
       lastValue: '${data.lastMonthWorkoutDays} 天',
       thisValue: '${data.thisMonthWorkoutDays} 天',

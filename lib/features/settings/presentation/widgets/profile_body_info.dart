@@ -6,7 +6,7 @@ import 'package:fittrack/features/settings/domain/entities/user_settings_entity.
 
 import 'package:fittrack/core/theme/app_colors.dart';
 
-const _green = AppColors.primary;
+const _brand = AppColors.primary;
 const _amber = AppColors.warning;
 const _blue = AppColors.info;
 const _purple = AppColors.analysis;
@@ -98,7 +98,7 @@ class _ProfileBodyInfoState extends ConsumerState<ProfileBodyInfo> {
         _group(
           theme,
           icon: Icons.person_outline,
-          color: _green,
+          color: _brand,
           title: '身体数据',
           children: [
             TextField(
@@ -222,10 +222,10 @@ class _ProfileBodyInfoState extends ConsumerState<ProfileBodyInfo> {
                         width: 30,
                         height: 30,
                         decoration: BoxDecoration(
-                          color: _green.withAlpha(32),
+                          color: _brand.withAlpha(32),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Icon(Icons.bolt, size: 16, color: _green),
+                        child: const Icon(Icons.bolt, size: 16, color: _brand),
                       ),
                       const SizedBox(width: 10),
                       Text('代谢与消耗', style: theme.textTheme.titleSmall),
@@ -293,7 +293,7 @@ class _ProfileBodyInfoState extends ConsumerState<ProfileBodyInfo> {
           height: 48,
           child: FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor: _green,
+              backgroundColor: _brand,
               foregroundColor: AppColors.onPrimary,
             ),
             onPressed: _save,

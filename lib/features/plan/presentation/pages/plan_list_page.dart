@@ -9,7 +9,7 @@ import 'package:fittrack/features/plan/presentation/plan_providers.dart';
 
 import 'package:fittrack/core/theme/app_colors.dart';
 
-const _green = AppColors.primary;
+const _brand = AppColors.primary;
 const _grey = AppColors.textTertiary;
 
 class PlanListPage extends ConsumerStatefulWidget {
@@ -105,11 +105,11 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
                         width: 84,
                         height: 84,
                         decoration: BoxDecoration(
-                          color: _green.withAlpha(26),
+                          color: _brand.withAlpha(26),
                           borderRadius: BorderRadius.circular(26),
                         ),
                         child: const Icon(Icons.calendar_month,
-                            size: 38, color: _green),
+                            size: 38, color: _brand),
                       ),
                       const SizedBox(height: 18),
                       Text('还没有训练计划', style: theme.textTheme.titleMedium),
@@ -122,7 +122,7 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
                       const SizedBox(height: 22),
                       FilledButton.icon(
                         style: FilledButton.styleFrom(
-                          backgroundColor: _green,
+                          backgroundColor: _brand,
                           foregroundColor: AppColors.onPrimary,
                         ),
                         onPressed: () => context.push('/ai/coach'),
@@ -143,7 +143,7 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
                   final dayCount =
                       plan.days.map((d) => d.dayOfWeek).toSet().length;
                   final isSelected = _selectedIds.contains(plan.id);
-                  final activeColor = plan.isActive ? _green : _grey;
+                  final activeColor = plan.isActive ? _brand : _grey;
 
                   return Card(
                     margin: const EdgeInsets.only(bottom: 10),
@@ -194,7 +194,7 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 6, vertical: 2),
                               decoration: BoxDecoration(
-                                color: _green.withAlpha(26),
+                                color: _brand.withAlpha(26),
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: const Text(
@@ -202,7 +202,7 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
                                 style: TextStyle(
                                     fontSize: 9,
                                     fontWeight: FontWeight.w600,
-                                    color: _green),
+                                    color: _brand),
                               ),
                             ),
                         ],

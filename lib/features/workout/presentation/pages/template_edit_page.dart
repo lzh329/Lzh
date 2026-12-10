@@ -32,7 +32,7 @@ class _TemplateEditPageState extends ConsumerState<TemplateEditPage> {
   bool _loading = false;
   bool _saving = false;
 
-  static const _green = AppColors.primary;
+  static const _brand = AppColors.primary;
 
   @override
   void initState() {
@@ -246,7 +246,7 @@ class _TemplateEditPageState extends ConsumerState<TemplateEditPage> {
             height: 48,
             child: FilledButton(
               style: FilledButton.styleFrom(
-                backgroundColor: _green,
+                backgroundColor: _brand,
                 foregroundColor: AppColors.onPrimary,
               ),
               onPressed: _saving ? null : _save,

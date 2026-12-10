@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/trends/presentation/trends_providers.dart';
 
-const _green = AppColors.primary;
+const _brand = AppColors.primary;
 const _amber = AppColors.warning;
 
 /// 你的变化故事卡 —— 情感化激励
@@ -28,7 +28,7 @@ class StoryCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Icon(Icons.auto_awesome, size: 16, color: _green),
+                const Icon(Icons.auto_awesome, size: 16, color: _brand),
                 const SizedBox(width: 6),
                 Text('你的变化故事',
                     style: theme.textTheme.titleSmall
@@ -106,7 +106,7 @@ class EffectAnalysisCard extends StatelessWidget {
                 Container(
                     width: 4,
                     height: 16,
-                    color: _green,
+                    color: _brand,
                     margin: const EdgeInsets.only(right: 8)),
                 Text('减脂效果分析', style: theme.textTheme.titleSmall),
               ],

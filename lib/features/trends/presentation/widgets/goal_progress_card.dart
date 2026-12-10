@@ -10,7 +10,7 @@ class GoalProgressCard extends StatelessWidget {
 
   const GoalProgressCard({super.key, required this.data});
 
-  static const _green = AppColors.primary;
+  static const _brand = AppColors.primary;
 
   @override
   Widget build(BuildContext context) {
@@ -46,10 +46,10 @@ class GoalProgressCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
-                    color: _green.withAlpha(40),
+                    color: _brand.withAlpha(40),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: const Icon(Icons.flag, size: 16, color: _green),
+                  child: const Icon(Icons.flag, size: 16, color: _brand),
                 ),
                 const SizedBox(width: 10),
                 Expanded(

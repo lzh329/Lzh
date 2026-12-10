@@ -75,17 +75,8 @@ class TrendsPage extends ConsumerWidget {
                 subtitle: '月度体重 · 训练 · 饮食变化对比',
                 onTap: () => context.push('/analysis/monthly'),
               ),
-              InfoLinkCard(
-                icon: Icons.ios_share,
-                iconColor: AppColors.warning,
-                title: '减脂战报',
-                subtitle: '生成包含体重变化和照片的分享卡片',
-                onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('减脂战报即将上线')),
-                  );
-                },
-              ),
+              // 「减脂战报」已下线：之前点开只会弹「即将上线」的 SnackBar，
+              // 在列表里却和真功能同权重 —— 假按钮比没有入口更伤人。
             ],
           ),
         ),

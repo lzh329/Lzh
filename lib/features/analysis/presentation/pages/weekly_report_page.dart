@@ -7,7 +7,7 @@ import 'package:fittrack/features/body_log/domain/entities/body_metric_entity.da
 import 'package:fittrack/features/workout/domain/entities/workout_entity.dart';
 import 'package:fittrack/features/settings/domain/entities/user_settings_entity.dart';
 
-const _green = AppColors.primary;
+const _brand = AppColors.primary;
 const _amber = AppColors.warning;
 const _orange = AppColors.warning;
 const _blue = AppColors.info;
@@ -128,7 +128,7 @@ class WeeklyReportPage extends ConsumerWidget {
 
               // ── 训练 ──
               const _SectionTitle(
-                  icon: Icons.fitness_center, title: '训练', color: _green),
+                  icon: Icons.fitness_center, title: '训练', color: _brand),
               const SizedBox(height: 8),
               _buildTrainingCard(theme, data),
               const SizedBox(height: 20),
@@ -153,28 +153,8 @@ class WeeklyReportPage extends ConsumerWidget {
               // ── 本周点评 ──
               _buildReviewCard(
                   theme, data, us, weekDelta, workoutDayCount, avgCal),
-              const SizedBox(height: 14),
-
-              // ── 分享 ──
-              SizedBox(
-                height: 44,
-                child: OutlinedButton.icon(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('减脂战报即将上线')),
-                    );
-                  },
-                  icon: const Icon(Icons.ios_share, size: 16),
-                  label: const Text('分享本周战报', style: TextStyle(fontSize: 12)),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.primaryText,
-                    side: BorderSide(color: _green.withAlpha(90)),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                ),
-              ),
+              // 「分享本周战报」已下线：原先只弹「即将上线」的 SnackBar，
+              // 是个点了没反应的死按钮。
             ],
           );
         },
@@ -569,7 +549,7 @@ class WeeklyReportPage extends ConsumerWidget {
                   width: 3,
                   height: 14,
                   decoration: BoxDecoration(
-                    color: _green,
+                    color: _brand,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),

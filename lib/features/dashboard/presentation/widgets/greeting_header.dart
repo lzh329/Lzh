@@ -31,7 +31,7 @@ class GreetingHeader extends StatelessWidget {
     this.upgradeHint,
   });
 
-  static const _green = AppColors.primary;
+  static const _brand = AppColors.primary;
 
   static const _weekdays = ['一', '二', '三', '四', '五', '六', '日'];
 
@@ -68,7 +68,7 @@ class GreetingHeader extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: AppColors.surface,
-              border: Border.all(color: _green.withAlpha(90), width: 1.5),
+              border: Border.all(color: _brand.withAlpha(90), width: 1.5),
             ),
             clipBehavior: Clip.antiAlias,
             child: Image.asset(
@@ -121,13 +121,13 @@ class GreetingHeader extends StatelessWidget {
             decoration: BoxDecoration(
               color: AppColors.primarySoft,
               borderRadius: AppRadius.rPill,
-              border: Border.all(color: _green.withAlpha(110), width: 1),
+              border: Border.all(color: _brand.withAlpha(110), width: 1),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Icon(Icons.local_fire_department,
-                    size: 14, color: _green),
+                    size: 14, color: _brand),
                 const SizedBox(width: AppSpacing.xxs),
                 Text(
                   '连续 $streakDays 天',

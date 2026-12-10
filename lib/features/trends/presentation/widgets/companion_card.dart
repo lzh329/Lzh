@@ -19,7 +19,7 @@ class CompanionCard extends ConsumerWidget {
 
   const CompanionCard({super.key, this.onTap});
 
-  static const _green = AppColors.primary;
+  static const _brand = AppColors.primary;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -46,7 +46,7 @@ class CompanionCard extends ConsumerWidget {
                     Row(
                       children: [
                         const Icon(Icons.sentiment_satisfied_alt,
-                            size: 15, color: _green),
+                            size: 15, color: _brand),
                         const SizedBox(width: 6),
                         // 「我的{角色名}」—— 名字只能来自注册表（C20）
                         Text('我的${spec.name}',

@@ -21,7 +21,7 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
   List<Map<String, String>> _voices = [];
   bool _voicesLoaded = false;
 
-  static const _green = AppColors.primary;
+  static const _brand = AppColors.primary;
 
   @override
   void initState() {
@@ -76,11 +76,11 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
                 width: 34,
                 height: 34,
                 decoration: BoxDecoration(
-                  color: _green.withAlpha(32),
+                  color: _brand.withAlpha(32),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Icon(Icons.record_voice_over,
-                    size: 18, color: _green),
+                    size: 18, color: _brand),
               ),
               title: const Text('启用语音播报'),
               subtitle: const Text('训练时朗读动作名称与倒计时'),
@@ -191,7 +191,7 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
             height: 48,
             child: FilledButton.icon(
               style: FilledButton.styleFrom(
-                backgroundColor: _green,
+                backgroundColor: _brand,
                 foregroundColor: AppColors.onPrimary,
               ),
               onPressed: _preview,

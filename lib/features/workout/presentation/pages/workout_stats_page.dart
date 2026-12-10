@@ -56,7 +56,7 @@ final _prListProvider = FutureProvider<List<_PrExercise>>((ref) async {
 
 // ── 页面 ──
 
-const _green = AppColors.primary;
+const _brand = AppColors.primary;
 const _amber = AppColors.warning;
 
 class WorkoutStatsPage extends ConsumerStatefulWidget {
@@ -120,11 +120,11 @@ class _WorkoutStatsPageState extends ConsumerState<WorkoutStatsPage>
                       width: 84,
                       height: 84,
                       decoration: BoxDecoration(
-                        color: _green.withAlpha(26),
+                        color: _brand.withAlpha(26),
                         borderRadius: BorderRadius.circular(26),
                       ),
                       child:
-                          const Icon(Icons.bar_chart, size: 38, color: _green),
+                          const Icon(Icons.bar_chart, size: 38, color: _brand),
                     ),
                     const SizedBox(height: 16),
                     Text('还没有训练数据', style: theme.textTheme.titleMedium),

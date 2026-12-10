@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fittrack/core/app_info.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/features/ai/data/coach_proactive_providers.dart';
 import 'package:fittrack/core/services/character_providers.dart';
@@ -18,7 +19,7 @@ import 'package:fittrack/core/theme/app_colors.dart';
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 
-  static const _green = AppColors.primary;
+  static const _brand = AppColors.primary;
   static const _blue = AppColors.info;
   static const _purple = AppColors.analysis;
   static const _orange = AppColors.warning;
@@ -55,7 +56,7 @@ class SettingsPage extends ConsumerWidget {
             children: [
               SettingsTile(
                 icon: Icons.badge_outlined,
-                color: _green,
+                color: _brand,
                 title: '个人档案',
                 subtitle: _bodyInfoSubtitle(ref),
                 onTap: () => context.push('/settings/profile'),
@@ -87,7 +88,7 @@ class SettingsPage extends ConsumerWidget {
               // 训练记录的第二个显性入口（另一个在训练页右上角），两个都 push
               SettingsTile(
                 icon: Icons.event_note,
-                color: _green,
+                color: _brand,
                 title: '训练记录',
                 subtitle: '练了几次、哪些天练的',
                 onTap: () => context.push('/workout/records'),
@@ -197,7 +198,7 @@ class SettingsPage extends ConsumerWidget {
                 icon: Icons.info_outline,
                 color: _grey,
                 title: '关于减肥嘎',
-                subtitle: 'v1.2.0 · 个人减脂助手',
+                subtitle: '${AppInfo.displayVersion} · 个人减脂助手',
                 trailing: SizedBox.shrink(),
               ),
             ],
@@ -206,7 +207,7 @@ class SettingsPage extends ConsumerWidget {
           const SizedBox(height: 28),
           Center(
             child: Text(
-              '让每一次改变都被看见',
+              AppInfo.tagline,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: AppColors.textTertiary,
                 fontSize: 11,

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/features/settings/domain/entities/user_settings_entity.dart';
 
 /// "我的"页顶部个人资料卡
@@ -19,7 +20,7 @@ class ProfileHeaderCard extends StatelessWidget {
     this.onTap,
   });
 
-  static const _green = AppColors.primary;
+  static const _brand = AppColors.primary;
 
   /// 默认称呼（用户没设昵称时用）
   static const defaultDisplayName = '减肥嘎用户';
@@ -51,9 +52,10 @@ class ProfileHeaderCard extends StatelessWidget {
 
     return Material(
       color: AppColors.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-        side: const BorderSide(color: AppColors.border),
+      shape: const RoundedRectangleBorder(
+        // 全站第三种卡片圆角（18）收回到 16
+        borderRadius: AppRadius.rLg,
+        side: BorderSide(color: AppColors.border),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -70,7 +72,7 @@ class ProfileHeaderCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
-                    colors: [_green.withAlpha(46), _green.withAlpha(0)],
+                    colors: [_brand.withAlpha(46), _brand.withAlpha(0)],
                   ),
                 ),
               ),
@@ -86,10 +88,10 @@ class ProfileHeaderCard extends StatelessWidget {
                         width: 44,
                         height: 44,
                         decoration: BoxDecoration(
-                          color: _green.withAlpha(36),
+                          color: _brand.withAlpha(36),
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: _green.withAlpha(90),
+                            color: _brand.withAlpha(90),
                             width: 1,
                           ),
                           image: avatarFile == null
@@ -103,7 +105,7 @@ class ProfileHeaderCard extends StatelessWidget {
                         ),
                         child: avatarFile == null
                             ? const Icon(Icons.person_outline,
-                                color: _green, size: 24)
+                                color: _brand, size: 24)
                             : null,
                       ),
                       const SizedBox(width: 12),

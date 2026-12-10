@@ -10,7 +10,7 @@ class WeightChartCard extends StatelessWidget {
 
   const WeightChartCard({super.key, required this.metrics});
 
-  static const _green = AppColors.primary;
+  static const _brand = AppColors.primary;
 
   @override
   Widget build(BuildContext context) {
@@ -129,12 +129,12 @@ class WeightChartCard extends StatelessWidget {
             ],
             isCurved: true,
             curveSmoothness: 0.3,
-            color: _green,
+            color: _brand,
             barWidth: 2.5,
             dotData: const FlDotData(show: false),
             belowBarData: BarAreaData(
               show: true,
-              color: _green.withAlpha(26),
+              color: _brand.withAlpha(26),
             ),
           ),
         ],

@@ -11,7 +11,7 @@ import 'package:fittrack/core/theme/app_colors.dart';
 
 const _orange = AppColors.warning;
 const _amber = AppColors.warning;
-const _green = AppColors.primary;
+const _brand = AppColors.primary;
 const _purple = AppColors.analysis;
 const _blue = AppColors.info;
 
@@ -314,7 +314,7 @@ class _DietPageState extends ConsumerState<DietPage> {
 
   Color _mealColor(String meal) => switch (meal) {
         'breakfast' => _amber,
-        'lunch' => _green,
+        'lunch' => _brand,
         'dinner' => _purple,
         _ => _blue,
       };

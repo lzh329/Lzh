@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:fittrack/core/theme/app_colors.dart';
+import 'package:fittrack/core/theme/app_radius.dart';
 
 /// 训练执行页（Keep 训练中风格）统一视觉常量。
 ///
@@ -40,8 +41,8 @@ class ActiveWorkoutStyle {
   /// 输入框底色
   static const Color inputFill = AppColors.surfaceAlt;
 
-  /// 主区大卡片圆角
-  static const double cardRadius = 20;
+  /// 主区大卡片圆角（原 20，全站第四种卡片圆角 → 收回令牌 lg=16）
+  static const double cardRadius = AppRadius.lg;
 
   /// 输入框 / 小控件圆角
   static const double controlRadius = 10;

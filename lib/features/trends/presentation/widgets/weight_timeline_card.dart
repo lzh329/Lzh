@@ -9,7 +9,7 @@ class WeightTimelineCard extends StatelessWidget {
 
   const WeightTimelineCard({super.key, required this.data});
 
-  static const _green = AppColors.primary;
+  static const _brand = AppColors.primary;
   static const _amber = AppColors.warning;
 
   @override
@@ -49,7 +49,7 @@ class WeightTimelineCard extends StatelessWidget {
                 _Node(
                   date: fmt.format(data.latestDate!),
                   value: data.currentJin!.toStringAsFixed(1),
-                  color: _green,
+                  color: _brand,
                   dotSize: 14,
                   highlight: true,
                 ),

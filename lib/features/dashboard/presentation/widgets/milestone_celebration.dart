@@ -32,7 +32,7 @@ class _MilestoneView extends StatelessWidget {
 
   const _MilestoneView({required this.milestoneJin});
 
-  static const _green = AppColors.primary;
+  static const _brand = AppColors.primary;
 
   @override
   Widget build(BuildContext context) {
@@ -60,9 +60,9 @@ class _MilestoneView extends StatelessWidget {
                     height: 112,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: _green.withAlpha(28),
+                      color: _brand.withAlpha(28),
                       border: Border.all(
-                        color: _green.withAlpha(160),
+                        color: _brand.withAlpha(160),
                         width: 1.5,
                       ),
                     ),
@@ -90,7 +90,7 @@ class _MilestoneView extends StatelessWidget {
                           '斤',
                           style: TextStyle(
                             fontSize: 14,
-                            color: _green,
+                            color: _brand,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -115,7 +115,7 @@ class _MilestoneView extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
-                color: _green,
+                color: _brand,
               ),
             ),
             const SizedBox(height: 6),
@@ -132,7 +132,7 @@ class _MilestoneView extends StatelessWidget {
               height: 46,
               child: FilledButton(
                 style: FilledButton.styleFrom(
-                  backgroundColor: _green,
+                  backgroundColor: _brand,
                   foregroundColor: AppColors.onPrimary,
                 ),
                 onPressed: () => Navigator.pop(context),
@@ -155,7 +155,7 @@ class _Glow extends StatelessWidget {
 
   const _Glow({required this.size, required this.alpha});
 
-  static const _green = AppColors.primary;
+  static const _brand = AppColors.primary;
 
   @override
   Widget build(BuildContext context) {
@@ -166,8 +166,8 @@ class _Glow extends StatelessWidget {
         shape: BoxShape.circle,
         gradient: RadialGradient(
           colors: [
-            _green.withAlpha(alpha),
-            _green.withAlpha(0),
+            _brand.withAlpha(alpha),
+            _brand.withAlpha(0),
           ],
         ),
       ),
