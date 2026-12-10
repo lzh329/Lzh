@@ -64,4 +64,30 @@ abstract final class AppColors {
 
   /// 上涨 / 删除
   static const Color danger = Color(0xFFDC2626);
+
+  // ── 语义软底（替代 141 处 withAlpha 临时调） ──
+  //
+  // 历史上淡色底靠在品牌色上叠 alpha 现算（withAlpha 值从 14 到 200 有 30 多档，
+  // 24/26/28/30/32 四种几乎相同的淡橙底色并存）。品牌色一动全部偏色，
+  // 而且没人知道每个 alpha 当初为什么这么定。
+  //
+  // 规矩：**只在这 6 个常量里挑**。alpha 只保留给 overlay 遮罩与图片渐变。
+
+  /// 品牌橙淡底（选中态、强调块）
+  static const Color primarySoft = Color(0xFFFFF3E0);
+
+  /// 成功淡底
+  static const Color successSoft = Color(0xFFE9F9EF);
+
+  /// 饮水 / 有氧淡底
+  static const Color infoSoft = Color(0xFFE6F4FE);
+
+  /// 热量 / 警示淡底
+  static const Color warningSoft = Color(0xFFFEF6E7);
+
+  /// 分析 / 报告淡底
+  static const Color analysisSoft = Color(0xFFF3ECFE);
+
+  /// 危险 / 删除淡底
+  static const Color dangerSoft = Color(0xFFFDECEC);
 }
