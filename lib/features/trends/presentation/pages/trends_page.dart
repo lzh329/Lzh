@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
 import 'package:fittrack/core/theme/app_colors.dart';
+import 'package:fittrack/core/theme/app_spacing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:fittrack/core/widgets/info_link_card.dart';
 import 'package:fittrack/features/trends/presentation/trends_providers.dart';
 import 'package:fittrack/features/trends/presentation/widgets/companion_card.dart';
-import 'package:fittrack/features/trends/presentation/widgets/goal_progress_card.dart';
 import 'package:fittrack/features/trends/presentation/widgets/story_cards.dart';
-import 'package:fittrack/features/trends/presentation/widgets/weight_chart_card.dart';
+import 'package:fittrack/features/trends/presentation/widgets/trend_summary_card.dart';
 import 'package:fittrack/features/trends/presentation/widgets/weight_timeline_card.dart';
 
 /// 趋势页 —— 减脂进程全景（v2）
@@ -42,21 +42,20 @@ class TrendsPage extends ConsumerWidget {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
             children: [
-              // 角色/形态由 `currentCharacterProvider` 提供（唯一渲染口径），
-              // 页面不再自己算累计减重 → 不会再出现"两套口径各算一遍"
+              // 一屏之内先给结论：还差多少 + 带目标线的曲线 + 三格事实。
+              // 原来是「咕嘎卡 → 目标卡 → 时间线 → 曲线 → 故事卡 → 效果分析」
+              // 六张卡各说一遍同一件事，滚到底才能自己拼出结论。
+              TrendSummaryCard(data: d),
+
+              // 角色成长（情绪价值，不抢结论的位置）
               const CompanionCard(),
-              GoalProgressCard(data: d),
+
+              // 里程碑与本周概览
               WeightTimelineCard(data: d),
-              WeightChartCard(metrics: d.metrics),
-
-              const SizedBox(height: 10),
-
-              // 情感化 + 分析
-              StoryCard(data: d),
-              EffectAnalysisCard(data: d),
               WeekOverviewCard(data: d),
+              EffectAnalysisCard(data: d),
 
-              const SizedBox(height: 10),
+              const SizedBox(height: AppSpacing.xs),
               Padding(
                 padding: const EdgeInsets.only(left: 4, bottom: 8),
                 child: Text('分析报告', style: theme.textTheme.titleMedium),

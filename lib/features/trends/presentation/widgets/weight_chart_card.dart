@@ -8,7 +8,18 @@ import 'package:fittrack/features/body_log/domain/entities/body_metric_entity.da
 class WeightChartCard extends StatelessWidget {
   final List<BodyMetricEntity> metrics; // 升序
 
-  const WeightChartCard({super.key, required this.metrics});
+  /// 目标体重（kg）：画一条虚线目标线，让"离目标多远"在图上可见
+  final double? targetKg;
+
+  /// true = 只画曲线（供结论卡内嵌，不带 Card 外壳与标题）
+  final bool bare;
+
+  const WeightChartCard({
+    super.key,
+    required this.metrics,
+    this.targetKg,
+    this.bare = false,
+  });
 
   static const _brand = AppColors.primary;
 
@@ -18,6 +29,24 @@ class WeightChartCard extends StatelessWidget {
     final recent =
         metrics.length > 30 ? metrics.sublist(metrics.length - 30) : metrics;
     final fmt = DateFormat('M/d');
+
+    // 裸图模式：只画曲线，不带 Card 外壳与标题 —— 供「趋势结论卡」内嵌，
+    // 避免卡片里再套一张卡片（双层边框）。
+    if (bare) {
+      if (recent.length < 2) {
+        return SizedBox(
+          height: 120,
+          child: Center(
+            child: Text(
+              '记录 2 条以上体重后显示曲线',
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(color: AppColors.textTertiary),
+            ),
+          ),
+        );
+      }
+      return SizedBox(height: 150, child: _chart(recent));
+    }
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -60,16 +89,29 @@ class WeightChartCard extends StatelessWidget {
 
   Widget _chart(List<BodyMetricEntity> recent) {
     final weights = recent.map((m) => m.weightKg).toList();
-    final minW = weights.reduce((a, b) => a < b ? a : b);
-    final maxW = weights.reduce((a, b) => a > b ? a : b);
-    final padding = ((maxW - minW) * 0.2).clamp(0.2, 2.0);
-    final interval = ((maxW - minW) / 3).clamp(0.5, 10.0).toDouble();
+    var minW = weights.reduce((a, b) => a < b ? a : b);
+    var maxW = weights.reduce((a, b) => a > b ? a : b);
+    // 目标线也要在画面里，否则"离目标多远"这件事在图上看不见
+    if (targetKg != null) {
+      if (targetKg! < minW) minW = targetKg!;
+      if (targetKg! > maxW) maxW = targetKg!;
+    }
+    // ── y 轴固定最小跨度 ──
+    // 旧实现 minY/maxY 贴住数据范围（padding 只给 0.2~2kg），
+    // 1.5kg 的水分波动会被拉满整张 180px 的图，看起来像瀑布式暴涨暴跌。
+    // 对一个减脂 App 来说这是心理误导：用户会为「昨天涨 0.4 斤」焦虑。
+    // 固定 4kg（8 斤）下限后，波动回归真实的平缓程度。
+    final span = (maxW - minW).clamp(4.0, 999.0);
+    final center = (maxW + minW) / 2;
+    final minY = center - span / 2 - 0.4;
+    final maxY = center + span / 2 + 0.4;
+    final interval = ((maxY - minY) / 4).clamp(0.5, 10.0).toDouble();
     final labelStep = (recent.length / 3).ceil();
 
     return LineChart(
       LineChartData(
-        minY: minW - padding,
-        maxY: maxW + padding,
+        minY: minY,
+        maxY: maxY,
         gridData: FlGridData(
           show: true,
           drawVerticalLine: false,
@@ -80,6 +122,26 @@ class WeightChartCard extends StatelessWidget {
           ),
         ),
         borderData: FlBorderData(show: false),
+        extraLinesData: ExtraLinesData(
+          horizontalLines: [
+            if (targetKg != null)
+              HorizontalLine(
+                y: targetKg!,
+                color: AppColors.success,
+                strokeWidth: 1.2,
+                dashArray: const [5, 4],
+                label: HorizontalLineLabel(
+                  show: true,
+                  alignment: Alignment.topRight,
+                  style: const TextStyle(
+                      fontSize: 10,
+                      color: AppColors.success,
+                      fontWeight: FontWeight.w600),
+                  labelResolver: (_) => '目标',
+                ),
+              ),
+          ],
+        ),
         titlesData: FlTitlesData(
           topTitles:
               const AxisTitles(sideTitles: SideTitles(showTitles: false)),
