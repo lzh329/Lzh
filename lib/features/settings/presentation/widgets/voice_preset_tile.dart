@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/services/voice_presets.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
@@ -59,7 +60,7 @@ class VoicePresetTile extends StatelessWidget {
                         if (selected) ...[
                           const SizedBox(width: 6),
                           const Icon(Icons.check_circle,
-                              size: 13, color: AppColors.primary),
+                              size: AppIcon.sm, color: AppColors.primary),
                         ],
                       ],
                     ),

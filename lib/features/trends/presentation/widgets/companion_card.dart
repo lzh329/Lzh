@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/services/character_catalog.dart';
 import 'package:fittrack/core/services/character_lines.dart';
@@ -47,7 +48,7 @@ class CompanionCard extends ConsumerWidget {
                     Row(
                       children: [
                         const Icon(Icons.sentiment_satisfied_alt,
-                            size: 15, color: _brand),
+                            size: AppIcon.sm, color: _brand),
                         const SizedBox(width: 6),
                         // 「我的{角色名}」—— 名字只能来自注册表（C20）
                         Text('我的${spec.name}',

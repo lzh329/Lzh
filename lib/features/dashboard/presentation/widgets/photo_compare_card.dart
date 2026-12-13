@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
@@ -66,7 +67,7 @@ class PhotoCompareCard extends StatelessWidget {
                   ),
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 8),
-                    child: Icon(Icons.compare_arrows, size: 18, color: _orange),
+                    child: Icon(Icons.compare_arrows, size: AppIcon.sm, color: _orange),
                   ),
                   Expanded(
                     child: _slot(theme,

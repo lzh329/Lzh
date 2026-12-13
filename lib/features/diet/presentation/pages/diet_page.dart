@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/router/route_query.dart';
 import 'package:intl/intl.dart';
@@ -317,7 +318,7 @@ class _DietPageState extends ConsumerState<DietPage> {
                         style: theme.textTheme.bodySmall
                             ?.copyWith(color: AppColors.textTertiary)),
                     trailing: IconButton(
-                      icon: const Icon(Icons.delete_outline, size: 18),
+                      icon: const Icon(Icons.delete_outline, size: AppIcon.sm),
                       onPressed: () async {
                         await dietRepo.deleteLog(l.id);
                         setState(() {});
@@ -754,7 +755,7 @@ class _MacroHint extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Icon(Icons.info_outline, size: 12, color: AppColors.textTertiary),
+        const Icon(Icons.info_outline, size: AppIcon.sm, color: AppColors.textTertiary),
         const SizedBox(width: 4),
         Expanded(
           child: Text(

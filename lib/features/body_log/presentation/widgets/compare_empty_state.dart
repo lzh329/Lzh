@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
 /// 对比页空态：不足两张照片时显示，并直接给「从相册导入」的动作
@@ -32,7 +33,7 @@ class CompareEmptyState extends StatelessWidget {
             const SizedBox(height: 16),
             FilledButton.icon(
               onPressed: onImport,
-              icon: const Icon(Icons.add_photo_alternate_outlined, size: 18),
+              icon: const Icon(Icons.add_photo_alternate_outlined, size: AppIcon.sm),
               label: const Text('从相册导入'),
             ),
           ],

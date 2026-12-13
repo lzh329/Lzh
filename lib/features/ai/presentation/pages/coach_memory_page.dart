@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/ai/domain/coach_memory.dart';
@@ -85,7 +86,7 @@ class CoachMemoryPage extends ConsumerWidget {
               child: TextButton.icon(
                 onPressed: () => _clearAll(context, ref),
                 icon: const Icon(Icons.delete_forever_outlined,
-                    size: 18, color: AppColors.danger),
+                    size: AppIcon.sm, color: AppColors.danger),
                 label: const Text('清除全部记忆',
                     style: TextStyle(fontSize: 13, color: AppColors.danger)),
               ),
@@ -222,7 +223,7 @@ class _MemoryRow extends ConsumerWidget {
       ),
       trailing: IconButton(
         tooltip: '删除',
-        icon: const Icon(Icons.close, size: 18, color: AppColors.textTertiary),
+        icon: const Icon(Icons.close, size: AppIcon.sm, color: AppColors.textTertiary),
         onPressed: () => _delete(context, ref),
       ),
     );

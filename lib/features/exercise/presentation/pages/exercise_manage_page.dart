@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/widgets/shimmer.dart';
@@ -126,7 +127,7 @@ class _ExerciseManagePageState extends ConsumerState<ExerciseManagePage> {
                                 AppTheme.categoryIcons[ex.category] ??
                                     Icons.fitness_center,
                                 color: catColor,
-                                size: 18,
+                                size: AppIcon.sm,
                               ),
                             ),
                       onTap: demo == null

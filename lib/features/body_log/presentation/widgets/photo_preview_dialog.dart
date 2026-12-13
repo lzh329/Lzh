@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:intl/intl.dart';
 import 'package:fittrack/core/database/database.dart';
@@ -43,7 +44,7 @@ Future<bool?> showPhotoPreview(BuildContext context, Photo photo) {
       Widget roundButton(IconData icon, Color color, VoidCallback onTap) =>
           IconButton(
             onPressed: onTap,
-            icon: Icon(icon, color: color, size: 22),
+            icon: Icon(icon, color: color, size: AppIcon.md),
             style: IconButton.styleFrom(backgroundColor: Colors.black45),
           );
 

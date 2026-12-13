@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
 /// 相册底部：对比选择条（选 2 张后开始对比）
@@ -42,7 +43,7 @@ class AlbumCompareBar extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
-            icon: const Icon(Icons.compare, size: 18),
+            icon: const Icon(Icons.compare, size: AppIcon.sm),
             label: const Text('开始对比',
                 style: TextStyle(fontWeight: FontWeight.w600)),
           ),
@@ -92,7 +93,7 @@ class AlbumSelectionBar extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
-            icon: const Icon(Icons.delete_outline, size: 18),
+            icon: const Icon(Icons.delete_outline, size: AppIcon.sm),
             label: const Text('删除',
                 style: TextStyle(fontWeight: FontWeight.w600)),
           ),

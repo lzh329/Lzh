@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/widgets/shimmer.dart';
@@ -127,7 +128,7 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
                           foregroundColor: AppColors.onPrimary,
                         ),
                         onPressed: () => context.push('/ai/coach'),
-                        icon: const Icon(Icons.auto_awesome, size: 18),
+                        icon: const Icon(Icons.auto_awesome, size: AppIcon.sm),
                         label: const Text('让嘎教练排一个',
                             style: TextStyle(fontWeight: FontWeight.w600)),
                       ),

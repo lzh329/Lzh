@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/database/database.dart';
 
 /// 叠加滑动对比：左侧旧照覆盖在右侧新照之上，中间可拖动分割线
@@ -74,7 +75,7 @@ class CompareOverlay extends StatelessWidget {
                   ],
                 ),
                 child: const Icon(Icons.drag_handle,
-                    size: 18, color: Colors.black87),
+                    size: AppIcon.sm, color: Colors.black87),
               ),
             ),
             // 角标

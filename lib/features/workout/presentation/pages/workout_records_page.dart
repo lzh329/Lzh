@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/workout/domain/week_summary.dart';
@@ -94,7 +95,7 @@ class _WorkoutRecordsPageState extends ConsumerState<WorkoutRecordsPage> {
             child: FilledButton.icon(
               onPressed: () => context.push(
                   '/workout/log/new?date=${DateFormat('yyyy-MM-dd').format(_selected)}'),
-              icon: const Icon(Icons.edit_note, size: 18),
+              icon: const Icon(Icons.edit_note, size: AppIcon.sm),
               label: const Text('记一笔'),
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.primary,
@@ -225,7 +226,7 @@ class _WorkoutRecordsPageState extends ConsumerState<WorkoutRecordsPage> {
                               return OutlinedButton.icon(
                                 onPressed: () => context.push(
                                     '/workout/log/new?date=${DateFormat('yyyy-MM-dd').format(_selected)}'),
-                                icon: const Icon(Icons.edit_note, size: 18),
+                                icon: const Icon(Icons.edit_note, size: AppIcon.sm),
                                 label: const Text('记录不全，再记一笔'),
                                 style: OutlinedButton.styleFrom(
                                   minimumSize: const Size.fromHeight(44),

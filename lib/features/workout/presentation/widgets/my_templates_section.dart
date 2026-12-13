@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/workout/domain/entities/workout_template_entity.dart';
 import 'package:fittrack/features/workout/domain/template_filter.dart';
@@ -211,7 +212,7 @@ class _GroupHeader extends StatelessWidget {
             const Spacer(),
             Icon(
               expanded ? Icons.expand_less : Icons.expand_more,
-              size: 18,
+              size: AppIcon.sm,
               color: AppColors.textTertiary,
             ),
           ],

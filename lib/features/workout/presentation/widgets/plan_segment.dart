@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/features/plan/presentation/plan_providers.dart';
 
@@ -55,7 +56,7 @@ class PlanSegment extends ConsumerWidget {
                     foregroundColor: AppColors.onPrimary,
                   ),
                   onPressed: () => context.push('/ai/coach'),
-                  icon: const Icon(Icons.auto_awesome, size: 18),
+                  icon: const Icon(Icons.auto_awesome, size: AppIcon.sm),
                   label: const Text('让嘎教练排一个'),
                 ),
               ],
@@ -135,14 +136,14 @@ class PlanSegment extends ConsumerWidget {
                             ),
                           const SizedBox(width: 2),
                           const Icon(Icons.chevron_right,
-                              size: 18, color: AppColors.textTertiary),
+                              size: AppIcon.sm, color: AppColors.textTertiary),
                         ],
                       ),
                       if (todayItems.isNotEmpty) ...[
                         const SizedBox(height: 8),
                         Row(
                           children: [
-                            const Icon(Icons.today, size: 13, color: _orange),
+                            const Icon(Icons.today, size: AppIcon.sm, color: _orange),
                             const SizedBox(width: 5),
                             Expanded(
                               child: Text(

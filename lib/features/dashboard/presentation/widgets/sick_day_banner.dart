@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/database/daily_override_repository.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
@@ -40,7 +41,7 @@ class SickDayBanner extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(7),
                   ),
                   child: const Icon(Icons.healing,
-                      size: 14, color: AppColors.warning),
+                      size: AppIcon.sm, color: AppColors.warning),
                 ),
                 const SizedBox(width: 8),
                 const Text(

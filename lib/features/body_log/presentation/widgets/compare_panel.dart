@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/database/database.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
@@ -95,7 +96,7 @@ class ComparePhotoPanel extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(Icons.swap_horiz,
-                                size: 13, color: Colors.white),
+                                size: AppIcon.sm, color: Colors.white),
                             SizedBox(width: 3),
                             Text('换一张',
                                 style: TextStyle(

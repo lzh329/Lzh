@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
 /// 台词气泡 —— 纯 Flutter widget，**不画进 Rive**（字体/字号/主题色/i18n 失控）
@@ -32,7 +33,7 @@ class CharacterBubble extends StatelessWidget {
         children: [
           if (isChatEntry) ...[
             const Icon(Icons.chat_bubble_outline,
-                size: 12, color: AppColors.primaryText),
+                size: AppIcon.sm, color: AppColors.primaryText),
             const SizedBox(width: 4),
           ],
           Flexible(

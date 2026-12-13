@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:flutter/services.dart';
@@ -328,7 +329,7 @@ class _WorkoutActivePageState extends ConsumerState<WorkoutActivePage>
                             children: [
                               const Icon(
                                 Icons.timer_outlined,
-                                size: 12,
+                                size: AppIcon.sm,
                                 color: ActiveWorkoutStyle.textTertiary,
                               ),
                               const SizedBox(width: 4),
@@ -988,7 +989,7 @@ class _TimeCard extends StatelessWidget {
                       fontSize: 12, color: AppColors.textSecondary),
                 ),
                 const Spacer(),
-                const Icon(Icons.edit, size: 14, color: _orange),
+                const Icon(Icons.edit, size: AppIcon.sm, color: _orange),
               ],
             ),
           ],

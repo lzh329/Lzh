@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -357,7 +358,7 @@ class _CompareRow extends StatelessWidget {
               color: color.withAlpha(30),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Icon(icon, size: 14, color: color),
+            child: Icon(icon, size: AppIcon.sm, color: color),
           ),
           const SizedBox(width: 10),
           Expanded(

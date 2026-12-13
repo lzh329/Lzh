@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_spacing.dart';
@@ -127,7 +128,7 @@ class GreetingHeader extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Icon(Icons.local_fire_department,
-                    size: 14, color: _brand),
+                    size: AppIcon.sm, color: _brand),
                 const SizedBox(width: AppSpacing.xxs),
                 Text(
                   '连续 $streakDays 天',

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/workout/domain/entities/workout_template_entity.dart';
@@ -115,7 +116,7 @@ class _TemplateTile extends StatelessWidget {
           style: const TextStyle(fontSize: 12, color: AppColors.textTertiary),
         ),
         trailing: const Icon(Icons.chevron_right,
-            size: 18, color: AppColors.textTertiary),
+            size: AppIcon.sm, color: AppColors.textTertiary),
         onTap: () => onPick(template),
       ),
     );

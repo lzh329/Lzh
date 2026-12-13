@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'active_workout_style.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
 /// 训练执行页工具行（横向滚动的紧凑胶囊按钮）。
@@ -191,7 +192,7 @@ class ActiveWorkoutToolRow extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 13, color: color),
+              Icon(icon, size: AppIcon.sm, color: color),
               const SizedBox(width: 4),
               Text(label, style: TextStyle(fontSize: 12, color: color)),
             ],

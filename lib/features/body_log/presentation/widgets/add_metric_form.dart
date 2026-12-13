@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/features/body_log/domain/entities/body_metric_entity.dart';
 
 import 'package:fittrack/core/theme/app_colors.dart';
@@ -170,7 +171,7 @@ class AddMetricFormState extends State<AddMetricForm> {
                             ?.copyWith(color: AppColors.textTertiary)),
                     const Padding(
                       padding: EdgeInsets.symmetric(horizontal: 12),
-                      child: Icon(Icons.arrow_forward, size: 18),
+                      child: Icon(Icons.arrow_forward, size: AppIcon.sm),
                     ),
                     Text('$currentWeightJin 斤',
                         style: theme.textTheme.titleMedium
@@ -219,7 +220,7 @@ class AddMetricFormState extends State<AddMetricForm> {
                 );
                 if (date != null) setState(() => _date = date);
               },
-              icon: const Icon(Icons.calendar_today, size: 15),
+              icon: const Icon(Icons.calendar_today, size: AppIcon.sm),
               label: Text(DateFormat('M月d日').format(_date),
                   style: const TextStyle(fontSize: 12)),
               style: TextButton.styleFrom(

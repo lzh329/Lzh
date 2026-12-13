@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
@@ -59,7 +60,7 @@ Future<String?> showAlbumCategorySheet(
           _categoryRow(ctx, PhotoCategories.back, Icons.airline_seat_recline_normal),
           ListTile(
             leading: const Icon(Icons.skip_next,
-                color: AppColors.textTertiary, size: 22),
+                color: AppColors.textTertiary, size: AppIcon.md),
             title: const Text('跳过分类'),
             onTap: () => Navigator.pop(ctx, PhotoCategories.skip),
           ),
@@ -71,7 +72,7 @@ Future<String?> showAlbumCategorySheet(
 
 Widget _categoryRow(BuildContext ctx, String value, IconData icon) {
   return ListTile(
-    leading: Icon(icon, color: AppColors.primary, size: 22),
+    leading: Icon(icon, color: AppColors.primary, size: AppIcon.md),
     title: Text(PhotoCategories.label(value)),
     onTap: () => Navigator.pop(ctx, value),
   );
@@ -109,7 +110,7 @@ Future<String?> showAlbumPhotoMenu(BuildContext context, String? current) {
           const Divider(height: 1),
           ListTile(
             leading: const Icon(Icons.delete_outline,
-                color: AppColors.danger, size: 22),
+                color: AppColors.danger, size: AppIcon.md),
             title: const Text('删除这张',
                 style: TextStyle(color: AppColors.danger)),
             onTap: () => Navigator.pop(ctx, 'delete'),
@@ -124,7 +125,7 @@ Widget _menuRow(BuildContext ctx, String label, String value, bool selected) {
   return ListTile(
     title: Text(label),
     trailing: selected
-        ? const Icon(Icons.check, size: 18, color: AppColors.primary)
+        ? const Icon(Icons.check, size: AppIcon.sm, color: AppColors.primary)
         : null,
     onTap: () => Navigator.pop(ctx, value),
   );

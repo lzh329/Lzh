@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/body_log/domain/entities/body_metric_entity.dart';
@@ -672,7 +673,7 @@ class _SectionTitle extends StatelessWidget {
             color: color.withAlpha(32),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(icon, size: 14, color: color),
+          child: Icon(icon, size: AppIcon.sm, color: color),
         ),
         const SizedBox(width: 10),
         Text(title,

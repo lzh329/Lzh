@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/features/settings/presentation/settings_actions.dart';
 import 'package:fittrack/features/settings/presentation/widgets/data_management_danger_section.dart';
 import 'package:fittrack/features/settings/presentation/widgets/database_restore_sheet.dart';
@@ -129,7 +130,7 @@ class _DataManagementPageState extends ConsumerState<DataManagementPage> {
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : const Icon(Icons.cloud_upload_outlined,
-                        size: 18, color: AppColors.textTertiary),
+                        size: AppIcon.sm, color: AppColors.textTertiary),
               ),
             ],
           ),

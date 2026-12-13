@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'template_edit_item.dart';
 
@@ -71,12 +72,12 @@ class TemplateItemsList extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     IconButton(
-                      icon: const Icon(Icons.tune, size: 18),
+                      icon: const Icon(Icons.tune, size: AppIcon.sm),
                       tooltip: '调整组数/次数',
                       onPressed: () => onEdit(e.key),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.close, size: 18),
+                      icon: const Icon(Icons.close, size: AppIcon.sm),
                       tooltip: '移除',
                       onPressed: () => onRemove(e.key),
                     ),

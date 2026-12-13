@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/services/cloud_voice_config.dart';
 import 'package:fittrack/core/services/cloud_voice_player.dart';
@@ -154,7 +155,7 @@ class _VoiceSourceCardState extends ConsumerState<VoiceSourceCard> {
             Row(
               children: [
                 const Icon(Icons.graphic_eq,
-                    size: 18, color: AppColors.primaryText),
+                    size: AppIcon.sm, color: AppColors.primaryText),
                 const SizedBox(width: 6),
                 Text('音色来源', style: theme.textTheme.titleSmall),
               ],
@@ -260,7 +261,7 @@ class _VoiceSourceCardState extends ConsumerState<VoiceSourceCard> {
           children: [
             Icon(
               selected ? Icons.radio_button_checked : Icons.radio_button_off,
-              size: 18,
+              size: AppIcon.sm,
               color: selected ? AppColors.primary : AppColors.textTertiary,
             ),
             const SizedBox(width: 8),

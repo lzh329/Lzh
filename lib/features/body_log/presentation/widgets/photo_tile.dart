@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/database/database.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
@@ -101,7 +102,7 @@ class PhotoTile extends StatelessWidget {
                         ),
                         child: checked
                             ? const Icon(Icons.check,
-                                size: 12, color: AppColors.onPrimary)
+                                size: AppIcon.sm, color: AppColors.onPrimary)
                             : Text('$order',
                                 style: const TextStyle(
                                     color: AppColors.onPrimary,
@@ -109,7 +110,7 @@ class PhotoTile extends StatelessWidget {
                                     fontWeight: FontWeight.w700)),
                       )
                     : const Icon(Icons.radio_button_unchecked,
-                        size: 18, color: Colors.white70),
+                        size: AppIcon.sm, color: Colors.white70),
               ),
             if (selected)
               Positioned.fill(

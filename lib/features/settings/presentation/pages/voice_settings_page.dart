@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/services/cloud_voice_config.dart';
 import 'package:fittrack/core/services/workout_coach.dart';
@@ -80,7 +81,7 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Icon(Icons.record_voice_over,
-                    size: 18, color: _brand),
+                    size: AppIcon.sm, color: _brand),
               ),
               title: const Text('启用语音播报'),
               subtitle: const Text('训练时朗读动作名称与倒计时'),
@@ -137,7 +138,7 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      const Icon(Icons.voice_chat, size: 18),
+                      const Icon(Icons.voice_chat, size: AppIcon.sm),
                       const SizedBox(width: 8),
                       Text('音色', style: theme.textTheme.bodySmall),
                       const SizedBox(width: 12),
@@ -216,7 +217,7 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
     final theme = Theme.of(context);
     return Row(
       children: [
-        Icon(icon, size: 18),
+        Icon(icon, size: AppIcon.sm),
         const SizedBox(width: 8),
         Text(label, style: theme.textTheme.bodySmall),
         Expanded(

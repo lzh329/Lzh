@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/ai/presentation/widgets/ai_chat_bubbles.dart';
@@ -137,7 +138,7 @@ class AiImageThumbnail extends StatelessWidget {
                 color: AppColors.textPrimary,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.close, size: 12, color: Colors.white),
+              child: const Icon(Icons.close, size: AppIcon.sm, color: Colors.white),
             ),
           ),
         ),

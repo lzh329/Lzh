@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
 /// 训练倒计时/休息倒计时卡片，支持编辑按钮
@@ -57,7 +58,7 @@ class TimerCard extends StatelessWidget {
                     child: const Padding(
                       padding: EdgeInsets.all(2),
                       child: Icon(Icons.edit,
-                          size: 14, color: AppColors.textTertiary),
+                          size: AppIcon.sm, color: AppColors.textTertiary),
                     ),
                   ),
                 ],

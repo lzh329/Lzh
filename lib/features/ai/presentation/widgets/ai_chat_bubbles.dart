@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:fittrack/features/ai/data/ai_service.dart' show AiMessage;
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/ai/domain/coach_chip.dart';
@@ -184,7 +185,7 @@ class _CopyButton extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(Icons.copy_rounded,
-                  size: 14, color: AppColors.textTertiary.withAlpha(160)),
+                  size: AppIcon.sm, color: AppColors.textTertiary.withAlpha(160)),
               const SizedBox(width: 3),
               Text('复制',
                   style: TextStyle(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/features/water/data/water_repository_impl.dart'
     show WaterLogEntry;
@@ -126,7 +127,7 @@ class WaterPage extends ConsumerWidget {
                             onPressed: todayCups > 0
                                 ? () => _adjustCup(ref, false)
                                 : null,
-                            icon: const Icon(Icons.remove, size: 18),
+                            icon: const Icon(Icons.remove, size: AppIcon.sm),
                             label: const Text('−1 杯'),
                             style: OutlinedButton.styleFrom(
                               side: const BorderSide(
@@ -147,7 +148,7 @@ class WaterPage extends ConsumerWidget {
                               foregroundColor: AppColors.surface,
                             ),
                             onPressed: () => _adjustCup(ref, true),
-                            icon: const Icon(Icons.add, size: 18),
+                            icon: const Icon(Icons.add, size: AppIcon.sm),
                             label: const Text('＋1 杯',
                                 style: TextStyle(fontWeight: FontWeight.w600)),
                           ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/features/ai/data/web_tools_service.dart';
 import 'package:flutter/services.dart';
@@ -137,7 +138,7 @@ class AiPersonaInfoCard extends StatelessWidget {
       child: const Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.info_outline, size: 18, color: AppColors.primaryText),
+          Icon(Icons.info_outline, size: AppIcon.sm, color: AppColors.primaryText),
           SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -331,7 +332,7 @@ class AiCoachNavTile extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(icon, size: 18, color: AppColors.primary),
+            Icon(icon, size: AppIcon.sm, color: AppColors.primary),
             const SizedBox(width: 10),
             Expanded(
               child: Column(
@@ -348,7 +349,7 @@ class AiCoachNavTile extends StatelessWidget {
               ),
             ),
             const Icon(Icons.chevron_right,
-                size: 18, color: AppColors.textTertiary),
+                size: AppIcon.sm, color: AppColors.textTertiary),
           ],
         ),
       ),

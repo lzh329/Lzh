@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/ai/domain/ai_tool.dart';
@@ -68,7 +69,7 @@ class AiToolConfirmCard extends StatelessWidget {
             children: [
               Icon(
                 destructive ? Icons.warning_amber_rounded : Icons.edit_note,
-                size: 18,
+                size: AppIcon.sm,
                 color: titleColor,
               ),
               const SizedBox(width: 6),

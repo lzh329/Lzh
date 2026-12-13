@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/database/coach_proactive_repository.dart';
 import 'package:fittrack/features/ai/data/coach_proactive_providers.dart';
 import 'package:fittrack/features/ai/data/coach_workout_recap.dart';
@@ -112,7 +113,7 @@ class _BubbleCard extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(icon, size: 18, color: AppColors.primary),
+              Icon(icon, size: AppIcon.sm, color: AppColors.primary),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(

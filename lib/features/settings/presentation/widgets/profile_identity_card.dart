@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/settings/data/avatar_storage.dart';
@@ -81,7 +82,7 @@ class ProfileIdentityCard extends ConsumerWidget {
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(Icons.camera_alt_outlined,
-                          size: 13, color: AppColors.textSecondary),
+                          size: AppIcon.sm, color: AppColors.textSecondary),
                     ),
                   ),
                 ],
@@ -105,7 +106,7 @@ class ProfileIdentityCard extends ConsumerWidget {
                         ),
                         const SizedBox(width: 4),
                         const Icon(Icons.edit_outlined,
-                            size: 13, color: AppColors.textTertiary),
+                            size: AppIcon.sm, color: AppColors.textTertiary),
                       ],
                     ),
                   ),

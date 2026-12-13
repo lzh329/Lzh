@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'active_workout_style.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
 /// 训练执行页下部紧凑输入区（Keep「训练中」风格）。
@@ -75,7 +76,7 @@ class ActiveWorkoutEntryPanel extends StatelessWidget {
             const Row(
               children: [
                 Icon(Icons.timer_outlined,
-                    size: 12, color: ActiveWorkoutStyle.green),
+                    size: AppIcon.sm, color: ActiveWorkoutStyle.green),
                 SizedBox(width: 4),
                 Text(
                   '休息中 · 可以先填下一组',

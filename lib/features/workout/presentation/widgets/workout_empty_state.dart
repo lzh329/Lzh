@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
 /// 两态合一的空状态（参数化文案，T16 / T17）。
@@ -66,7 +67,7 @@ class WorkoutEmptyState extends StatelessWidget {
                 side: const BorderSide(color: AppColors.border),
               ),
               onPressed: onSecondary,
-              icon: const Icon(Icons.edit_note, size: 18),
+              icon: const Icon(Icons.edit_note, size: AppIcon.sm),
               label: Text(secondaryLabel!),
             ),
           ],

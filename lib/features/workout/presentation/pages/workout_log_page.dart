@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/router/route_query.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
@@ -215,7 +216,7 @@ class _WorkoutLogPageState extends ConsumerState<WorkoutLogPage> {
         const SizedBox(height: 4),
         OutlinedButton.icon(
           onPressed: _addExercise,
-          icon: const Icon(Icons.add, size: 18),
+          icon: const Icon(Icons.add, size: AppIcon.sm),
           label: const Text('加动作'),
         ),
         if (_draft.isEmpty)

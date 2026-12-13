@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/services/backup_candidate.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
@@ -33,7 +34,7 @@ class RestoreConfirmDialog extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Icon(Icons.warning_amber_rounded,
-                        size: 18, color: AppColors.danger),
+                        size: AppIcon.sm, color: AppColors.danger),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(

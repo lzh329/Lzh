@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/features/settings/domain/entities/user_settings_entity.dart';
 
@@ -171,7 +172,7 @@ class _ProfileBodyInfoState extends ConsumerState<ProfileBodyInfo> {
                       ),
                     const Spacer(),
                     const Icon(Icons.chevron_right,
-                        size: 18, color: AppColors.textTertiary),
+                        size: AppIcon.sm, color: AppColors.textTertiary),
                   ],
                 ),
               ),

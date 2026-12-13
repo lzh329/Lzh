@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_spacing.dart';
@@ -212,7 +213,7 @@ class _TodayPlanCardState extends State<TodayPlanCard> {
                   borderRadius: AppRadius.rMd,
                 ),
                 child: const Icon(Icons.bedtime_outlined,
-                    size: 18, color: AppColors.info),
+                    size: AppIcon.sm, color: AppColors.info),
               ),
               const SizedBox(width: AppSpacing.xs),
               Expanded(
@@ -566,7 +567,7 @@ class _PreviewBlock extends StatelessWidget {
                     ),
                     Icon(
                       expanded ? Icons.expand_less : Icons.expand_more,
-                      size: 15,
+                      size: AppIcon.sm,
                       color: AppColors.textTertiary,
                     ),
                   ],

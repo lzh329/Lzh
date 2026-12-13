@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/features/plan/presentation/plan_providers.dart';
 import 'package:fittrack/core/theme/app_theme.dart';
@@ -376,13 +377,13 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
                                 color: AppColors.textTertiary, fontSize: 12)),
                         const SizedBox(width: 2),
                         IconButton(
-                          icon: const Icon(Icons.tune, size: 18),
+                          icon: const Icon(Icons.tune, size: AppIcon.sm),
                           visualDensity: VisualDensity.compact,
                           tooltip: '调整组数',
                           onPressed: () => _editDayExercise(context, de, idx),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.close, size: 18),
+                          icon: const Icon(Icons.close, size: AppIcon.sm),
                           visualDensity: VisualDensity.compact,
                           tooltip: '移除',
                           onPressed: () {
@@ -400,7 +401,7 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
                 width: double.infinity,
                 child: OutlinedButton.icon(
                   onPressed: () => _showExercisePicker(context),
-                  icon: const Icon(Icons.add, size: 18),
+                  icon: const Icon(Icons.add, size: AppIcon.sm),
                   label: Text('给${PlanDayEntity.dayLabels[_selectedDay]}添加动作'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.primaryText,
@@ -456,7 +457,7 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
                     color: color.withAlpha(32),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: Icon(icon, size: 14, color: color),
+                  child: Icon(icon, size: AppIcon.sm, color: color),
                 ),
                 const SizedBox(width: 10),
                 Text(title,

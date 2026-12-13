@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/workout/domain/entities/workout_entity.dart';
 import 'package:fittrack/features/workout/domain/workout_log_draft.dart';
@@ -85,7 +86,7 @@ class WorkoutRecordCard extends StatelessWidget {
                   color: green.withAlpha(30),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(Icons.fitness_center, size: 18, color: green),
+                child: const Icon(Icons.fitness_center, size: AppIcon.sm, color: green),
               ),
               const SizedBox(width: 12),
               Expanded(

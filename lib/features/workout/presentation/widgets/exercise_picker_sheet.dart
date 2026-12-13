@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/exercise/domain/entities/exercise.dart';
@@ -105,7 +106,7 @@ class _ExercisePickerSheetState extends ConsumerState<ExercisePickerSheet> {
                 suffixIcon: _searchCtrl.text.isEmpty
                     ? null
                     : IconButton(
-                        icon: const Icon(Icons.clear, size: 18),
+                        icon: const Icon(Icons.clear, size: AppIcon.sm),
                         onPressed: () {
                           _searchCtrl.clear();
                           _load('');

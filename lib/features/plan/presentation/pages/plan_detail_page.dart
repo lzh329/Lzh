@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/theme/app_theme.dart';
 import 'package:fittrack/features/exercise/domain/entities/exercise.dart';
@@ -83,7 +84,7 @@ class _PlanDetailPageState extends ConsumerState<PlanDetailPage> {
           ),
           TextButton.icon(
             onPressed: () => context.push('/plan/${widget.planId}/execute'),
-            icon: const Icon(Icons.play_arrow, size: 18),
+            icon: const Icon(Icons.play_arrow, size: AppIcon.sm),
             label: const Text('开始'),
           ),
         ],
@@ -124,7 +125,7 @@ class _PlanDetailPageState extends ConsumerState<PlanDetailPage> {
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: const Icon(Icons.calendar_month,
-                                size: 18, color: _brand),
+                                size: AppIcon.sm, color: _brand),
                           ),
                           const SizedBox(width: 12),
                           Expanded(

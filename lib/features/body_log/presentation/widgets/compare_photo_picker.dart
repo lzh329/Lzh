@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/database/database.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
@@ -85,7 +86,7 @@ Future<Photo?> showComparePhotoPicker(
                     ),
                     trailing: photo.id == currentId
                         ? const Icon(Icons.check,
-                            size: 18, color: AppColors.primary)
+                            size: AppIcon.sm, color: AppColors.primary)
                         : null,
                     onTap: () => Navigator.pop(ctx, photo),
                   );

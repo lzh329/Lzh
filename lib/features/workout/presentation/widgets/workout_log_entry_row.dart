@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/workout/domain/workout_log_draft.dart';
 
@@ -50,7 +51,7 @@ class WorkoutLogEntryRow extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.close, size: 18),
+                  icon: const Icon(Icons.close, size: AppIcon.sm),
                   tooltip: '删掉这个动作',
                   visualDensity: VisualDensity.compact,
                   color: AppColors.textTertiary,

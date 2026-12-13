@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
@@ -61,7 +62,7 @@ class TodayTrainingCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Icon(Icons.fitness_center,
-                      size: 15, color: _orange),
+                      size: AppIcon.sm, color: _orange),
                 ),
                 const SizedBox(width: 10),
                 Text('今日训练', style: theme.textTheme.titleSmall),

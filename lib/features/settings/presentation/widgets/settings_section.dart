@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
 /// 设置分组：小标题 + 圆角卡片容器
@@ -83,7 +84,7 @@ class SettingsTile extends StatelessWidget {
           color: color.withAlpha(32),
           borderRadius: BorderRadius.circular(10),
         ),
-        child: Icon(icon, size: 18, color: color),
+        child: Icon(icon, size: AppIcon.sm, color: color),
       ),
       title: Text(title, style: theme.textTheme.bodyLarge),
       subtitle: subtitle != null
@@ -98,7 +99,7 @@ class SettingsTile extends StatelessWidget {
       trailing: trailing ??
           (onTap != null
               ? const Icon(Icons.chevron_right,
-                  size: 18, color: AppColors.textTertiary)
+                  size: AppIcon.sm, color: AppColors.textTertiary)
               : null),
       onTap: onTap,
     );

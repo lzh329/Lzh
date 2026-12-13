@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/workout/domain/entities/workout_entity.dart';
@@ -56,7 +57,7 @@ class _WorkoutRepeatButtonState extends ConsumerState<WorkoutRepeatButton> {
           : '会把上次的动作和目标组数带过去，重量请重新填',
       child: OutlinedButton.icon(
         onPressed: _disabled ? null : _repeat,
-        icon: const Icon(Icons.replay, size: 18),
+        icon: const Icon(Icons.replay, size: AppIcon.sm),
         label: Text(_busy ? '准备中…' : '再练一次'),
         style: OutlinedButton.styleFrom(
           minimumSize: const Size.fromHeight(44),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 export 'package:fittrack/features/workout/presentation/widgets/selected_exercise.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/theme/app_theme.dart';
 import 'package:fittrack/features/exercise/domain/entities/exercise.dart';
@@ -107,7 +108,7 @@ class _CustomWorkoutPageState extends ConsumerState<CustomWorkoutPage> {
                                 child: Icon(
                                     AppTheme
                                         .categoryIcons[se.exercise.category],
-                                    size: 14,
+                                    size: AppIcon.sm,
                                     color: AppTheme
                                         .categoryColors[se.exercise.category]),
                               ),

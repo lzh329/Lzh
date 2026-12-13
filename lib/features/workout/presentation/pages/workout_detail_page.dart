@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/core/theme/app_theme.dart';
@@ -80,7 +81,7 @@ class WorkoutDetailPage extends ConsumerWidget {
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: const Icon(Icons.fitness_center,
-                                size: 18, color: _purple),
+                                size: AppIcon.sm, color: _purple),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
@@ -167,7 +168,7 @@ class WorkoutDetailPage extends ConsumerWidget {
                                   child: Icon(
                                     AppTheme.categoryIcons[category] ??
                                         Icons.fitness_center,
-                                    size: 15,
+                                    size: AppIcon.sm,
                                     color: AppTheme.categoryColors[category] ??
                                         AppColors.textTertiary,
                                   ),

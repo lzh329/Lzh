@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_spacing.dart';
@@ -370,7 +371,7 @@ class TemplateCover extends StatelessWidget {
                           onEdit != null
                               ? Icons.edit_note
                               : Icons.delete_outline,
-                          size: 18,
+                          size: AppIcon.sm,
                           color: Colors.white,
                         ),
                       ),
@@ -463,7 +464,7 @@ class EmptyMineCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(Icons.bookmark_add_outlined,
-                    size: 22, color: AppColors.textTertiary),
+                    size: AppIcon.md, color: AppColors.textTertiary),
               ),
               const SizedBox(width: 12),
               Expanded(
