@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:flutter/services.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
@@ -954,12 +955,12 @@ class _TimeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: AppRadius.rLg,
       child: Container(
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
         decoration: BoxDecoration(
           color: AppColors.surfaceAlt,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: AppRadius.rLg,
           border: Border.all(color: AppColors.border),
         ),
         child: Column(

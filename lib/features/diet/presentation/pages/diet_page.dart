@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/router/route_query.dart';
 import 'package:intl/intl.dart';
 import 'package:fittrack/core/providers.dart';
@@ -218,10 +219,10 @@ class _DietPageState extends ConsumerState<DietPage> {
           margin: const EdgeInsets.only(bottom: 10),
           child: InkWell(
             onTap: () => _showAddFoodDialog(context, ref),
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: AppRadius.rLg,
             child: Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: AppRadius.rLg,
                 border: Border.all(color: AppColors.borderStrong, width: 0.8),
               ),
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),

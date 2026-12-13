@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/features/ai/data/ai_prompt_builder.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
@@ -205,15 +206,15 @@ class _AiPersonaPageState extends ConsumerState<AiPersonaPage> {
                     fillColor: AppColors.surface,
                     contentPadding: const EdgeInsets.all(14),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: AppRadius.rLg,
                       borderSide: const BorderSide(color: AppColors.border),
                     ),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: AppRadius.rLg,
                       borderSide: const BorderSide(color: AppColors.border),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: AppRadius.rLg,
                       borderSide: const BorderSide(color: AppColors.primary),
                     ),
                   ),

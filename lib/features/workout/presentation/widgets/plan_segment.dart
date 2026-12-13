@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/features/plan/presentation/plan_providers.dart';
 
 import 'package:fittrack/core/theme/app_colors.dart';
@@ -76,7 +77,7 @@ class PlanSegment extends ConsumerWidget {
             return Card(
               margin: const EdgeInsets.only(bottom: 10),
               child: InkWell(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: AppRadius.rLg,
                 onTap: () => context.push('/plan/${plan.id}'),
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),

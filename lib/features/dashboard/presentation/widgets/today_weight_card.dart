@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
 /// 首页「体重」卡 —— 大字 + 变化 + 目标进度 + 记录入口
@@ -45,7 +46,7 @@ class TodayWeightCard extends StatelessWidget {
       margin: EdgeInsets.zero,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: AppRadius.rLg,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
           child: Column(

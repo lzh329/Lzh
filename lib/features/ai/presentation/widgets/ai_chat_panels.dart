@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/ai/presentation/widgets/ai_chat_bubbles.dart';
 
@@ -31,7 +32,7 @@ class AiEmptyHint extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
               color: AppColors.surfaceAlt,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: AppRadius.rLg,
               border: Border.all(color: AppColors.border, width: 0.6),
             ),
             child: const Text(
@@ -73,7 +74,7 @@ class ApiKeyCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: AppRadius.rLg,
         border: Border.all(color: AppColors.warning, width: 0.8),
       ),
       child: const Row(

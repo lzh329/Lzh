@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/database/database.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
@@ -83,9 +84,9 @@ class ComparePhotoPanel extends StatelessWidget {
                   right: 6,
                   child: Material(
                     color: Colors.black.withAlpha(130),
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: AppRadius.rLg,
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: AppRadius.rLg,
                       onTap: onChange,
                       child: const Padding(
                         padding: EdgeInsets.symmetric(

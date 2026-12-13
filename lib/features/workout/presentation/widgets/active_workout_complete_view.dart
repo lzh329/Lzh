@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'active_workout_style.dart';
 
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
 /// 训练执行页完成态视图（保留原有庆祝动画与保存入口，
@@ -96,9 +97,8 @@ class ActiveWorkoutCompleteView extends StatelessWidget {
                             elevation: 0,
                             padding: const EdgeInsets.symmetric(horizontal: 24),
                             shape: const RoundedRectangleBorder(
-                              borderRadius: BorderRadius.all(
-                                Radius.circular(14),
-                              ),
+                              // 按钮不是卡片：按令牌语义走 12（AppRadius.md）
+                              borderRadius: AppRadius.rMd,
                             ),
                             textStyle: const TextStyle(
                               fontSize: 16,

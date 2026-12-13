@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
 /// 首页「今日训练」卡 —— 训练优先：今天该练什么 + 一键开始
@@ -42,7 +43,7 @@ class TodayTrainingCard extends StatelessWidget {
     return Card(
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: AppRadius.rLg,
         side: BorderSide(color: _orange.withAlpha(80), width: 0.8),
       ),
       child: Padding(

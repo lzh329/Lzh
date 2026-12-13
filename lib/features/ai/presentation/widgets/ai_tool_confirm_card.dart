@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/ai/domain/ai_tool.dart';
 
@@ -57,7 +58,7 @@ class AiToolConfirmCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: accent.withAlpha(destructive ? 12 : 14),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: AppRadius.rLg,
         border: Border.all(color: accent, width: 1),
       ),
       child: Column(

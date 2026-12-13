@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:fittrack/features/ai/data/ai_service.dart' show AiMessage;
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/ai/domain/coach_chip.dart';
 import 'package:fittrack/features/ai/presentation/widgets/ai_chip_bar.dart';
@@ -92,10 +93,10 @@ class AiChatBubble extends StatelessWidget {
     final bg = isUser ? AppColors.primary : AppColors.surfaceAlt;
     final fg = isUser ? AppColors.onPrimary : AppColors.textPrimary;
     final radius = BorderRadius.only(
-      topLeft: const Radius.circular(14),
-      topRight: const Radius.circular(14),
-      bottomLeft: Radius.circular(isUser ? 14 : 4),
-      bottomRight: Radius.circular(isUser ? 4 : 14),
+      topLeft: const Radius.circular(AppRadius.md),
+      topRight: const Radius.circular(AppRadius.md),
+      bottomLeft: Radius.circular(isUser ? AppRadius.md : AppRadius.xs),
+      bottomRight: Radius.circular(isUser ? AppRadius.xs : AppRadius.md),
     );
 
     final showCopy = !isUser && canCopy && !pending && text.trim().isNotEmpty;

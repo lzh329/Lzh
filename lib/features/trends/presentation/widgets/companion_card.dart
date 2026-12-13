@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/services/character_catalog.dart';
 import 'package:fittrack/core/services/character_lines.dart';
 import 'package:fittrack/core/services/character_providers.dart';
@@ -32,7 +33,7 @@ class CompanionCard extends ConsumerWidget {
       margin: const EdgeInsets.only(bottom: 12),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: AppRadius.rLg,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 14, 16),
           child: Row(

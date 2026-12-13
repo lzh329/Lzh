@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/features/ai/data/web_tools_service.dart';
 import 'package:flutter/services.dart';
 
@@ -43,12 +44,12 @@ class AiCoachStyleCard extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: AppRadius.rLg,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(
             color: selected ? AppColors.primary.withAlpha(16) : AppColors.surface,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: AppRadius.rLg,
             border: Border.all(
               color: selected ? AppColors.primary : AppColors.border,
               width: selected ? 1.2 : 0.6,
@@ -130,7 +131,7 @@ class AiPersonaInfoCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.primary.withAlpha(14),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: AppRadius.rLg,
         border: Border.all(color: AppColors.primary.withAlpha(60), width: 0.8),
       ),
       child: const Row(
@@ -171,7 +172,7 @@ class AiPersonaDefaultCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(14, 10, 6, 14),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: AppRadius.rLg,
         border: Border.all(color: AppColors.border, width: 0.8),
       ),
       child: Column(
