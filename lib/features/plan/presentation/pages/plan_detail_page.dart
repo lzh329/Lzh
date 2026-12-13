@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fittrack/core/widgets/app_loading.dart';
 import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/theme/app_theme.dart';
@@ -93,7 +94,7 @@ class _PlanDetailPageState extends ConsumerState<PlanDetailPage> {
         future: _future,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
+            return const AppLoading();
           }
 
           final plan = snapshot.data;

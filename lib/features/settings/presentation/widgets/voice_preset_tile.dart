@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/widgets/app_loading.dart';
 import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/services/voice_presets.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
@@ -86,7 +87,7 @@ class VoicePresetTile extends StatelessWidget {
                       ? const SizedBox(
                           width: 14,
                           height: 14,
-                          child: CircularProgressIndicator(strokeWidth: 1.6))
+                          child: AppSpinner(size: 16, strokeWidth: 1.6))
                       : const Text('试听', style: TextStyle(fontSize: 12)),
                 ),
               ),

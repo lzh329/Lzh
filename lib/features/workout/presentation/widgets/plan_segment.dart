@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fittrack/core/widgets/app_loading.dart';
 import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/features/plan/presentation/plan_providers.dart';
@@ -23,7 +24,7 @@ class PlanSegment extends ConsumerWidget {
     final theme = Theme.of(context);
 
     return async.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => const AppLoading(),
       error: (_, __) => const Center(child: Text('加载失败')),
       data: (plans) {
         if (plans.isEmpty) {

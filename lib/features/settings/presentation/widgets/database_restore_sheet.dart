@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:fittrack/core/widgets/app_loading.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/services/backup_candidate_service.dart';
@@ -237,7 +238,7 @@ class _DataRestoreSourceSheetState extends ConsumerState<DataRestoreSourceSheet>
               child: SizedBox(
                 width: 18,
                 height: 18,
-                child: CircularProgressIndicator(strokeWidth: 2),
+                child: AppSpinner(size: 20, strokeWidth: 2),
               ),
             ),
           IconButton(
@@ -252,7 +253,7 @@ class _DataRestoreSourceSheetState extends ConsumerState<DataRestoreSourceSheet>
   Widget _buildBody() {
     final candidates = _candidates;
     if (candidates == null) {
-      return const Center(child: CircularProgressIndicator());
+      return const AppLoading();
     }
     if (candidates.isEmpty) {
       return const Padding(

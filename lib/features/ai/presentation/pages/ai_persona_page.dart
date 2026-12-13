@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:fittrack/core/widgets/app_loading.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/features/ai/data/ai_prompt_builder.dart';
@@ -159,7 +160,7 @@ class _AiPersonaPageState extends ConsumerState<AiPersonaPage> {
     return Scaffold(
       appBar: AppBar(title: const Text('人设文案'), centerTitle: false),
       body: !_loaded
-          ? const Center(child: CircularProgressIndicator())
+          ? const AppLoading()
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
               children: [

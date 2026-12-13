@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:fittrack/core/widgets/app_loading.dart';
 import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/database/database.dart';
 import 'package:fittrack/core/providers.dart';
@@ -181,7 +182,7 @@ class _BodyComparePageState extends ConsumerState<BodyComparePage> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return const Scaffold(body: AppLoading());
     }
     if (_photos.length < 2 || _left == null || _right == null) {
       return CompareEmptyState(onImport: _importFromGallery);

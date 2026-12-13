@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:fittrack/core/widgets/app_loading.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/features/ai/data/ai_service.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
@@ -110,7 +111,7 @@ class _AiCoachSettingsPageState extends ConsumerState<AiCoachSettingsPage> {
     return Scaffold(
       appBar: AppBar(title: const Text('教练设定'), centerTitle: false),
       body: !_loaded
-          ? const Center(child: CircularProgressIndicator())
+          ? const AppLoading()
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
               children: [

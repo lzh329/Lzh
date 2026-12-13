@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:fittrack/core/widgets/app_loading.dart';
 import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
@@ -39,7 +40,7 @@ class WeeklyReportPage extends ConsumerWidget {
         future: _loadData(bodyRepo, workoutRepo, dietRepo, monday, sunday),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
+            return const AppLoading();
           }
           final data = snapshot.data ?? const _WeeklyReportData();
           final us = userSettingsAsync.valueOrNull;

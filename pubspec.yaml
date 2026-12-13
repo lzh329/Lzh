@@ -1,7 +1,7 @@
 name: fittrack
 description: 简瘦 - 个人减肥锻炼记录 App
 publish_to: 'none'
-version: 2.8.1+2033
+version: 2.8.2+4041
 
 environment:
   sdk: '>=3.4.0 <4.0.0'

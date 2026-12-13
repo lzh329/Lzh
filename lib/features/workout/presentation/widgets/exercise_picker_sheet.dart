@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:fittrack/core/widgets/app_loading.dart';
 import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
@@ -146,7 +147,7 @@ class _ExercisePickerSheetState extends ConsumerState<ExercisePickerSheet> {
           const Divider(height: 1),
           Expanded(
             child: exercises == null
-                ? const Center(child: CircularProgressIndicator())
+                ? const AppLoading()
                 : _visible.isEmpty
                     ? Center(
                         child: Padding(

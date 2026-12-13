@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fittrack/core/widgets/app_loading.dart';
 import 'package:fittrack/core/router/route_query.dart';
 
 import 'package:fittrack/core/providers.dart';
@@ -81,7 +82,7 @@ class _BodyMetricPageState extends ConsumerState<BodyMetricPage> {
             if (dataAsync.isLoading && metrics.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 40),
-                child: Center(child: CircularProgressIndicator()),
+                child: AppLoading(),
               )
             else ...[
               // ① 关键指标高亮卡

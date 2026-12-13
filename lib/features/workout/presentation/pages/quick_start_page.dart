@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fittrack/core/widgets/app_loading.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/theme/app_spacing.dart';
 import 'package:fittrack/features/workout/domain/entities/workout_template_entity.dart';
@@ -145,7 +146,7 @@ class _QuickStartPageState extends ConsumerState<QuickStartPage> {
   /// 模板分段（原页面主体：分类 + 推荐模板 + 我的模板）
   Widget _buildTemplateView(AsyncValue<List<WorkoutTemplateEntity>> async) {
     return async.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => const AppLoading(),
       error: (e, _) => Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,

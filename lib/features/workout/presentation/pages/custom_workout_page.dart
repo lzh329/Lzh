@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 export 'package:fittrack/features/workout/presentation/widgets/selected_exercise.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fittrack/core/widgets/app_loading.dart';
 import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/theme/app_theme.dart';
@@ -167,7 +168,7 @@ class _CustomWorkoutPageState extends ConsumerState<CustomWorkoutPage> {
                   future: _cachedFuture ??= _getExercises(repo),
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.waiting) {
-                      return const Center(child: CircularProgressIndicator());
+                      return const AppLoading();
                     }
                     final exercises = snapshot.data ?? [];
                     if (exercises.isEmpty) {

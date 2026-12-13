@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/widgets/app_loading.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
@@ -250,7 +251,7 @@ class _BodyAlbumPageState extends ConsumerState<BodyAlbumPage> {
         onGuide: () => showAlbumShootGuide(context),
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const AppLoading()
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

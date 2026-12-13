@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:fittrack/core/widgets/app_loading.dart';
 import 'package:fittrack/core/providers/today_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:fittrack/core/providers.dart';
@@ -39,7 +40,7 @@ class DashboardPage extends ConsumerWidget {
 
     return Scaffold(
       body: dataAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const AppLoading(),
         error: (e, _) => Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,

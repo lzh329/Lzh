@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:fittrack/features/ai/data/ai_service.dart' show AiMessage;
+import 'package:fittrack/core/widgets/app_loading.dart';
 import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
@@ -109,7 +110,7 @@ class AiChatBubble extends StatelessWidget {
         ? const SizedBox(
             width: 18,
             height: 18,
-            child: CircularProgressIndicator(strokeWidth: 2),
+            child: AppSpinner(size: 16, strokeWidth: 2),
           )
         : Column(
             mainAxisSize: MainAxisSize.min,

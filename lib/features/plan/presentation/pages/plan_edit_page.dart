@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fittrack/core/widgets/app_loading.dart';
 import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/features/plan/presentation/plan_providers.dart';
@@ -813,7 +814,7 @@ class _ExercisePickerSheet extends ConsumerWidget {
               future: repo.getAll(),
               builder: (context, snapshot) {
                 if (!snapshot.hasData) {
-                  return const Center(child: CircularProgressIndicator());
+                  return const AppLoading();
                 }
                 return ListView.builder(
                   controller: scrollCtrl,

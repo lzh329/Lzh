@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
+import 'package:fittrack/core/widgets/app_loading.dart';
 import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/features/workout/domain/entities/workout_entity.dart';
@@ -104,7 +105,7 @@ class _WorkoutStatsPageState extends ConsumerState<WorkoutStatsPage>
 
   Widget _buildStatsTab(ThemeData theme) {
     return ref.watch(_statsPageDataProvider).when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const AppLoading(),
           error: (e, _) => Center(
               child: Text('加载失败: $e',
                   style: TextStyle(color: theme.colorScheme.error))),
@@ -158,7 +159,7 @@ class _WorkoutStatsPageState extends ConsumerState<WorkoutStatsPage>
 
   Widget _buildPrTab(ThemeData theme) {
     return ref.watch(_prListProvider).when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const AppLoading(),
           error: (_, __) => const Center(child: Text('加载失败')),
           data: (prs) {
             if (prs.isEmpty) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:fittrack/core/widgets/app_loading.dart';
 import 'package:fittrack/core/theme/app_icon.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/services/data_wipe_service.dart';
@@ -100,7 +101,7 @@ class _DataManagementDangerSectionState
               ? const SizedBox(
                   width: 18,
                   height: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2),
+                  child: AppSpinner(size: 20, strokeWidth: 2),
                 )
               : const Icon(Icons.chevron_right,
                   size: AppIcon.sm, color: AppColors.danger),

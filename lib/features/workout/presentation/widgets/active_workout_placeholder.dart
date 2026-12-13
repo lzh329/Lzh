@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/widgets/app_loading.dart';
+
 import 'active_workout_style.dart';
 
 /// 训练执行页加载态 / 空态占位视图（浅色背景 + 居中内容 + 左上关闭）。
@@ -50,15 +52,10 @@ class ActiveWorkoutPlaceholder extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (isLoading)
-                    const SizedBox(
-                      width: 28,
-                      height: 28,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2.5,
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                          ActiveWorkoutStyle.green,
-                        ),
-                      ),
+                    const AppSpinner(
+                      size: 28,
+                      strokeWidth: 2.5,
+                      color: ActiveWorkoutStyle.green,
                     )
                   else
                     Icon(icon, size: 44, color: ActiveWorkoutStyle.border),
