@@ -103,9 +103,14 @@ class WeightChartCard extends StatelessWidget {
     // 固定 4kg（8 斤）下限后，波动回归真实的平缓程度。
     final span = (maxW - minW).clamp(4.0, 999.0);
     final center = (maxW + minW) / 2;
-    final minY = center - span / 2 - 0.4;
-    final maxY = center + span / 2 + 0.4;
-    final interval = ((maxY - minY) / 4).clamp(0.5, 10.0).toDouble();
+    final rawMin = center - span / 2 - 0.4;
+    final rawMax = center + span / 2 + 0.4;
+    final interval = ((rawMax - rawMin) / 4).clamp(0.5, 10.0).toDouble();
+    // 上下界吸附到 interval 的整数倍：否则 fl_chart 会在轴的两端
+    // 额外画一条"边界标签"，与首/末刻度重叠成一团（真机上看是
+    // 两个数字叠在一起，例如 70.2 和 69.6）。
+    final minY = (rawMin / interval).floorToDouble() * interval;
+    final maxY = (rawMax / interval).ceilToDouble() * interval;
     final labelStep = (recent.length / 3).ceil();
 
     return LineChart(
