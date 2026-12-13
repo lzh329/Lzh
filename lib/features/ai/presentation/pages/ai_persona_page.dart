@@ -197,25 +197,25 @@ class _AiPersonaPageState extends ConsumerState<AiPersonaPage> {
                   keyboardType: TextInputType.multiline,
                   textAlignVertical: TextAlignVertical.top,
                   style: const TextStyle(fontSize: 13, height: 1.6),
-                  decoration: InputDecoration(
+                  decoration: const InputDecoration(
                     hintText: '留空则使用当前风格的默认人设。\n'
                         '比如：你是一位健身房里话不多但很靠谱的老哥……',
-                    hintStyle: const TextStyle(
-                        fontSize: 12, color: AppColors.textTertiary),
+                    hintStyle:
+                        TextStyle(fontSize: 12, color: AppColors.textTertiary),
                     filled: true,
                     fillColor: AppColors.surface,
-                    contentPadding: const EdgeInsets.all(14),
+                    contentPadding: EdgeInsets.all(14),
                     border: OutlineInputBorder(
                       borderRadius: AppRadius.rLg,
-                      borderSide: const BorderSide(color: AppColors.border),
+                      borderSide: BorderSide(color: AppColors.border),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: AppRadius.rLg,
-                      borderSide: const BorderSide(color: AppColors.border),
+                      borderSide: BorderSide(color: AppColors.border),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: AppRadius.rLg,
-                      borderSide: const BorderSide(color: AppColors.primary),
+                      borderSide: BorderSide(color: AppColors.primary),
                     ),
                   ),
                 ),
