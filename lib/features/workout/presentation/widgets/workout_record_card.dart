@@ -25,7 +25,7 @@ class _LogBadge extends StatelessWidget {
       child: const Text(
         '补记',
         style: TextStyle(
-          fontSize: 9.5,
+          fontSize: 12,
           height: 1.3,
           color: AppColors.infoStrong,
         ),

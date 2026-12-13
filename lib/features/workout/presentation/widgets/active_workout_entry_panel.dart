@@ -80,7 +80,7 @@ class ActiveWorkoutEntryPanel extends StatelessWidget {
                 Text(
                   '休息中 · 可以先填下一组',
                   style: TextStyle(
-                    fontSize: 10.5,
+                    fontSize: 12,
                     color: ActiveWorkoutStyle.green,
                   ),
                 ),
@@ -168,7 +168,7 @@ class ActiveWorkoutEntryPanel extends StatelessWidget {
           child: Text(
             label,
             style: const TextStyle(
-              fontSize: 10.5,
+              fontSize: 12,
               color: ActiveWorkoutStyle.textTertiary,
             ),
           ),
@@ -198,7 +198,7 @@ class ActiveWorkoutEntryPanel extends StatelessWidget {
               ),
               suffixText: suffix,
               suffixStyle: const TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 color: ActiveWorkoutStyle.textTertiary,
               ),
               contentPadding: const EdgeInsets.symmetric(

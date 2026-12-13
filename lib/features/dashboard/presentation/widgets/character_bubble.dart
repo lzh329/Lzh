@@ -39,7 +39,7 @@ class CharacterBubble extends StatelessWidget {
             child: Text(
               line,
               style: TextStyle(
-                fontSize: 10.5,
+                fontSize: 12,
                 color: isChatEntry
                     ? AppColors.primaryText
                     : AppColors.textSecondary,

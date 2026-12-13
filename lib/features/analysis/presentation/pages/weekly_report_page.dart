@@ -248,7 +248,7 @@ class WeeklyReportPage extends ConsumerWidget {
                         borderRadius: BorderRadius.circular(4)),
                     child: const Text('✓ 健康区间',
                         style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             color: AppColors.success,
                             fontWeight: FontWeight.w600)),
                   ),
@@ -604,7 +604,7 @@ class _TriCell extends StatelessWidget {
               Text(
                 label,
                 style: theme.textTheme.bodySmall
-                    ?.copyWith(color: AppColors.textTertiary, fontSize: 10),
+                    ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
               ),
               const SizedBox(height: 4),
               Row(
@@ -626,7 +626,7 @@ class _TriCell extends StatelessWidget {
                   Text(
                     ' $unit',
                     style: theme.textTheme.bodySmall
-                        ?.copyWith(color: AppColors.textTertiary, fontSize: 9),
+                        ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
                   ),
                 ],
               ),

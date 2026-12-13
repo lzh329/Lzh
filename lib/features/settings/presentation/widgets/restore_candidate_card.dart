@@ -101,7 +101,7 @@ class _KindChip extends StatelessWidget {
       ),
       child: Text(
         kind.label,
-        style: TextStyle(fontSize: 11, color: color, fontWeight: FontWeight.w600),
+        style: TextStyle(fontSize: 12, color: color, fontWeight: FontWeight.w600),
       ),
     );
   }

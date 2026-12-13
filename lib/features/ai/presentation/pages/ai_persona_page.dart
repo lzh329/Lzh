@@ -270,7 +270,7 @@ class _AiPersonaPageState extends ConsumerState<AiPersonaPage> {
                   '（不编造数据、不做医疗诊断、不承诺减重速度、劝阻极端节食）'
                   '不受人设影响，也不会被自定义文案覆盖。',
                   style: TextStyle(
-                      fontSize: 11, color: AppColors.textTertiary, height: 1.6),
+                      fontSize: 12, color: AppColors.textTertiary, height: 1.6),
                 ),
               ],
             ),

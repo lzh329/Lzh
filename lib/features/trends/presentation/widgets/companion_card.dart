@@ -80,7 +80,7 @@ class CompanionCard extends ConsumerWidget {
                           child: Text(
                             'Lv.${spec.form}',
                             style: const TextStyle(
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: AppColors.primaryText,
                             ),
@@ -126,7 +126,7 @@ class CompanionCard extends ConsumerWidget {
                       '累计减重 ${loss.currentLossJin.toStringAsFixed(1)} 斤',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: AppColors.textTertiary,
-                        fontSize: 10,
+                        fontSize: 12,
                       ),
                     ),
                   ],

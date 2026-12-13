@@ -218,7 +218,7 @@ class _MemoryRow extends ConsumerWidget {
       ),
       subtitle: Text(
         '${d.year}-${d.month}-${d.day}',
-        style: const TextStyle(fontSize: 11, color: AppColors.textTertiary),
+        style: const TextStyle(fontSize: 12, color: AppColors.textTertiary),
       ),
       trailing: IconButton(
         tooltip: '删除',

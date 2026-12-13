@@ -260,12 +260,12 @@ class _ProfileBodyInfoState extends ConsumerState<ProfileBodyInfo> {
                       Text(
                         '减脂建议 ${(tdee * 0.8).toInt()} kcal/天',
                         style: const TextStyle(
-                            fontSize: 11, color: AppColors.primaryText),
+                            fontSize: 12, color: AppColors.primaryText),
                       ),
                       const Spacer(),
                       Text(
                         '增肌建议 ${(tdee * 1.1).toInt()} kcal/天',
-                        style: const TextStyle(fontSize: 11, color: _amber),
+                        style: const TextStyle(fontSize: 12, color: _amber),
                       ),
                     ],
                   ),
@@ -367,7 +367,7 @@ class _CalcStat extends StatelessWidget {
         Text(
           label,
           style: theme.textTheme.bodySmall
-              ?.copyWith(color: AppColors.textTertiary, fontSize: 11),
+              ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
         ),
         const SizedBox(height: 4),
         Row(
@@ -383,7 +383,7 @@ class _CalcStat extends StatelessWidget {
             Text(
               unit,
               style: theme.textTheme.bodySmall
-                  ?.copyWith(color: AppColors.textTertiary, fontSize: 10),
+                  ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
             ),
           ],
         ),

@@ -210,7 +210,7 @@ class SettingsPage extends ConsumerWidget {
               AppInfo.tagline,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: AppColors.textTertiary,
-                fontSize: 11,
+                fontSize: 12,
               ),
             ),
           ),

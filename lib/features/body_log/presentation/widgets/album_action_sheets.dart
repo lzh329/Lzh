@@ -51,7 +51,7 @@ Future<String?> showAlbumCategorySheet(
             padding: EdgeInsets.fromLTRB(20, 0, 20, 8),
             child: Text('分类只用于筛选，之后随时可改',
                 style: TextStyle(
-                    fontSize: 11.5, color: AppColors.textTertiary)),
+                    fontSize: 12, color: AppColors.textTertiary)),
           ),
           _categoryRow(ctx, PhotoCategories.front, Icons.accessibility_new),
           _categoryRow(ctx, PhotoCategories.side, Icons.directions_walk),
@@ -156,7 +156,7 @@ Future<void> showAlbumShootGuide(BuildContext context) {
             const SizedBox(height: 4),
             const Text('三个角度任选，不必一次拍齐',
                 style: TextStyle(
-                    fontSize: 11.5, color: AppColors.textTertiary)),
+                    fontSize: 12, color: AppColors.textTertiary)),
             const SizedBox(height: 14),
             for (final (name, icon, tip) in tips) ...[
               Row(
@@ -183,7 +183,7 @@ Future<void> showAlbumShootGuide(BuildContext context) {
                         const SizedBox(height: 2),
                         Text(tip,
                             style: const TextStyle(
-                                fontSize: 11.5,
+                                fontSize: 12,
                                 height: 1.4,
                                 color: AppColors.textSecondary)),
                       ],

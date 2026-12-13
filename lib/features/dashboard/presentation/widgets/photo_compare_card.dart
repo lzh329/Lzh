@@ -50,7 +50,7 @@ class PhotoCompareCard extends StatelessWidget {
                     Text(
                       '已减 ${lossJin!.toStringAsFixed(1)} 斤',
                       style: const TextStyle(
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: _green),
                     ),
@@ -95,7 +95,7 @@ class PhotoCompareCard extends StatelessWidget {
                           Text(
                             hasBoth ? '看对比' : '去添加',
                             style: const TextStyle(
-                                fontSize: 9,
+                                fontSize: 12,
                                 color: _orange,
                                 fontWeight: FontWeight.w600),
                           ),
@@ -139,7 +139,7 @@ class PhotoCompareCard extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(label,
                       style: const TextStyle(
-                          fontSize: 9, color: AppColors.textTertiary)),
+                          fontSize: 12, color: AppColors.textTertiary)),
                 ],
               ),
             )
@@ -168,7 +168,7 @@ class PhotoCompareCard extends StatelessWidget {
                           : label,
                       textAlign: TextAlign.center,
                       style:
-                          const TextStyle(fontSize: 8.5, color: Colors.white),
+                          const TextStyle(fontSize: 12, color: Colors.white),
                     ),
                   ),
                 ),

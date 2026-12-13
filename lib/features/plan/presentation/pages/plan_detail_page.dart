@@ -165,7 +165,7 @@ class _PlanDetailPageState extends ConsumerState<PlanDetailPage> {
                                 ? '跟练 · ${plan.effectiveRounds} 轮 · 约 ${plan.estimatedMinutes} 分钟'
                                 : '跟练 · 约 ${plan.estimatedMinutes} 分钟 · 自动连播',
                             style: const TextStyle(
-                                fontSize: 10.5,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.primaryText),
                           ),
@@ -175,7 +175,7 @@ class _PlanDetailPageState extends ConsumerState<PlanDetailPage> {
                       Text(
                         '共 ${plan.days.length} 个动作',
                         style: theme.textTheme.bodySmall?.copyWith(
-                            color: AppColors.textTertiary, fontSize: 10),
+                            color: AppColors.textTertiary, fontSize: 12),
                       ),
                       const SizedBox(height: 12),
                       // 手动改：改名字、加/减动作、调组次都在这；不想自己动就去
@@ -264,7 +264,7 @@ class _PlanDetailPageState extends ConsumerState<PlanDetailPage> {
                                 child: Text(
                                   '今天',
                                   style: TextStyle(
-                                      fontSize: 10,
+                                      fontSize: 12,
                                       color: AppColors.primaryText),
                                 ),
                               ),
@@ -333,7 +333,7 @@ class _PlanDetailPageState extends ConsumerState<PlanDetailPage> {
                                                     ?.copyWith(
                                                         color: AppColors
                                                             .textTertiary,
-                                                        fontSize: 11)),
+                                                        fontSize: 12)),
                                           ],
                                         ),
                                       ),
@@ -341,7 +341,7 @@ class _PlanDetailPageState extends ConsumerState<PlanDetailPage> {
                                           style: theme.textTheme.bodySmall
                                               ?.copyWith(
                                                   color: AppColors.textTertiary,
-                                                  fontSize: 10)),
+                                                  fontSize: 12)),
                                       const SizedBox(width: 8),
                                     ],
                                   ),

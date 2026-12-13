@@ -165,7 +165,7 @@ class _Stepper extends StatelessWidget {
                     label,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                        fontSize: 9.5, color: AppColors.textTertiary),
+                        fontSize: 12, color: AppColors.textTertiary),
                   ),
                 ],
               ),

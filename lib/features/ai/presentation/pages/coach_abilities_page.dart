@@ -50,7 +50,7 @@ class CoachAbilitiesPage extends StatelessWidget {
           const Text(
             '写操作都会先弹确认卡，你点「确认」才真的动数据；删除类还会用红色提示。',
             style: TextStyle(
-                fontSize: 11, color: AppColors.textTertiary, height: 1.5),
+                fontSize: 12, color: AppColors.textTertiary, height: 1.5),
           ),
         ],
       ),
@@ -99,7 +99,7 @@ class _Section extends StatelessWidget {
         const SizedBox(height: 2),
         Text(hint,
             style: const TextStyle(
-                fontSize: 11, color: AppColors.textTertiary)),
+                fontSize: 12, color: AppColors.textTertiary)),
         const SizedBox(height: 10),
         Container(
           decoration: BoxDecoration(
@@ -146,7 +146,7 @@ class AbilityRow extends StatelessWidget {
                   ),
                   child: const Text('删除类',
                       style: TextStyle(
-                          fontSize: 9,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: AppColors.danger)),
                 ),
@@ -158,7 +158,7 @@ class AbilityRow extends StatelessWidget {
               padding: const EdgeInsets.only(top: 3),
               child: Text('「${text.example}」',
                   style: const TextStyle(
-                      fontSize: 11, color: AppColors.textSecondary)),
+                      fontSize: 12, color: AppColors.textSecondary)),
             ),
         ],
       ),

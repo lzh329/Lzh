@@ -78,7 +78,7 @@ class WeightHighlightCard extends StatelessWidget {
                   Text(
                     'BMI ${bmi.toStringAsFixed(1)} · $bmiLabel',
                     style: const TextStyle(
-                        fontSize: 10, color: AppColors.textTertiary),
+                        fontSize: 12, color: AppColors.textTertiary),
                   ),
                 ],
                 const Spacer(),
@@ -168,7 +168,7 @@ class WeightHighlightCard extends StatelessWidget {
         children: [
           Text(label,
               style: theme.textTheme.bodySmall
-                  ?.copyWith(color: AppColors.textTertiary, fontSize: 11)),
+                  ?.copyWith(color: AppColors.textTertiary, fontSize: 12)),
           const SizedBox(height: 2),
           Text(
             value,

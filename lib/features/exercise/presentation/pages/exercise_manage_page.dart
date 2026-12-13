@@ -303,7 +303,7 @@ class _ExerciseManagePageState extends ConsumerState<ExerciseManagePage> {
               const SizedBox(height: 10),
               const Text('改分类会影响已引用它的训练模板',
                   style: TextStyle(
-                      fontSize: 11, color: AppColors.textTertiary)),
+                      fontSize: 12, color: AppColors.textTertiary)),
             ],
           ),
           actions: [

@@ -95,7 +95,7 @@ class ActiveWorkoutHeader extends StatelessWidget {
             child: Text(
               roundText ?? '第 ${safeIndex + 1} 个动作 · 共 $safeTotal 个',
               style: const TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 color: ActiveWorkoutStyle.textTertiary,
               ),
             ),

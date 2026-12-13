@@ -305,7 +305,7 @@ class _DietPageState extends ConsumerState<DietPage> {
                       child: Text(
                         '${l.totalCalories.toInt()}',
                         style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: color),
                       ),
@@ -482,7 +482,7 @@ class _DietPageState extends ConsumerState<DietPage> {
                                           child: Text(
                                               '${food.caloriesPer100g.toInt()}',
                                               style: TextStyle(
-                                                  fontSize: 10,
+                                                  fontSize: 12,
                                                   color: Theme.of(ctx)
                                                       .colorScheme
                                                       .onSecondaryContainer)),
@@ -704,7 +704,7 @@ class _Nutrient extends StatelessWidget {
           Text(
             label,
             style: theme.textTheme.bodySmall
-                ?.copyWith(color: AppColors.textTertiary, fontSize: 11),
+                ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
           ),
           const SizedBox(height: 2),
           Row(
@@ -720,7 +720,7 @@ class _Nutrient extends StatelessWidget {
                 Text(
                   'g',
                   style: theme.textTheme.bodySmall
-                      ?.copyWith(color: AppColors.textTertiary, fontSize: 10),
+                      ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
                 ),
             ],
           ),
@@ -759,7 +759,7 @@ class _MacroHint extends StatelessWidget {
           child: Text(
             text,
             style: theme.textTheme.bodySmall
-                ?.copyWith(color: AppColors.textTertiary, fontSize: 11),
+                ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
           ),
         ),
       ],
@@ -816,7 +816,7 @@ class _WeeklyDeficitChart extends StatelessWidget {
                             children: [
                               Text('${d.deficit.abs().toInt()}',
                                   style: TextStyle(
-                                      fontSize: 9,
+                                      fontSize: 12,
                                       color: isDeficit
                                           ? AppColors.success
                                           : AppColors.danger)),
@@ -835,7 +835,7 @@ class _WeeklyDeficitChart extends StatelessWidget {
                               const SizedBox(height: 4),
                               Text(d.label,
                                   style: const TextStyle(
-                                      fontSize: 9,
+                                      fontSize: 12,
                                       color: AppColors.textTertiary)),
                             ],
                           ),

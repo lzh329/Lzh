@@ -562,7 +562,7 @@ class _PreviewBlock extends StatelessWidget {
                     Text(
                       expanded ? '收起' : '展开全部 ${items.length} 个动作',
                       style: const TextStyle(
-                          fontSize: 11, color: AppColors.textTertiary),
+                          fontSize: 12, color: AppColors.textTertiary),
                     ),
                     Icon(
                       expanded ? Icons.expand_less : Icons.expand_more,

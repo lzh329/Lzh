@@ -187,7 +187,7 @@ class _CopyButton extends StatelessWidget {
               const SizedBox(width: 3),
               Text('复制',
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     color: AppColors.textTertiary.withAlpha(160),
                   )),
             ],

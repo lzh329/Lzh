@@ -193,7 +193,7 @@ class ActiveWorkoutToolRow extends StatelessWidget {
             children: [
               Icon(icon, size: 13, color: color),
               const SizedBox(width: 4),
-              Text(label, style: TextStyle(fontSize: 11.5, color: color)),
+              Text(label, style: TextStyle(fontSize: 12, color: color)),
             ],
           ),
         ),

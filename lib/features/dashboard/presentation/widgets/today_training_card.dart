@@ -68,7 +68,7 @@ class TodayTrainingCard extends StatelessWidget {
                 Text(
                   dayLabel ?? '未安排',
                   style: const TextStyle(
-                      fontSize: 10,
+                      fontSize: 12,
                       color: _orange,
                       fontWeight: FontWeight.w600),
                 ),

@@ -42,7 +42,7 @@ Future<Photo?> showComparePhotoPicker(
               padding: EdgeInsets.fromLTRB(20, 0, 20, 8),
               child: Text('按日期或体型挑选，选中后立即替换',
                   style: TextStyle(
-                      fontSize: 11.5, color: AppColors.textTertiary)),
+                      fontSize: 12, color: AppColors.textTertiary)),
             ),
             Expanded(
               child: ListView.separated(
@@ -80,7 +80,7 @@ Future<Photo?> showComparePhotoPicker(
                         if (category == null && kg == null) '未记录体重',
                       ].join(' · '),
                       style: const TextStyle(
-                          fontSize: 11, color: AppColors.textTertiary),
+                          fontSize: 12, color: AppColors.textTertiary),
                     ),
                     trailing: photo.id == currentId
                         ? const Icon(Icons.check,

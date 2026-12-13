@@ -188,11 +188,11 @@ class _VoiceSourceCardState extends ConsumerState<VoiceSourceCard> {
               children: [
                 const Expanded(
                   child: Text('选一个听起来顺耳的（点卡片即切换）',
-                      style: TextStyle(fontSize: 11, color: AppColors.textTertiary)),
+                      style: TextStyle(fontSize: 12, color: AppColors.textTertiary)),
                 ),
                 if (config.isMinimax && _keyCtrl.text.trim().isEmpty)
                   const Text('未配置 Key 时用 Edge/系统',
-                      style: TextStyle(fontSize: 10.5, color: AppColors.danger)),
+                      style: TextStyle(fontSize: 12, color: AppColors.danger)),
               ],
             ),
             const SizedBox(height: 8),
@@ -229,7 +229,7 @@ class _VoiceSourceCardState extends ConsumerState<VoiceSourceCard> {
           child: TextButton(
             onPressed: () => setState(() => _advancedOpen = !_advancedOpen),
             child: Text(_advancedOpen ? '收起高级设置' : '高级设置（国际站 baseUrl）',
-                style: const TextStyle(fontSize: 11)),
+                style: const TextStyle(fontSize: 12)),
           ),
         ),
         if (_advancedOpen)
@@ -284,7 +284,7 @@ class _VoiceSourceCardState extends ConsumerState<VoiceSourceCard> {
                           ),
                           child: Text(badge,
                               style: const TextStyle(
-                                  fontSize: 9.5, color: AppColors.primaryText)),
+                                  fontSize: 12, color: AppColors.primaryText)),
                         ),
                       ],
                     ],
@@ -292,7 +292,7 @@ class _VoiceSourceCardState extends ConsumerState<VoiceSourceCard> {
                   const SizedBox(height: 2),
                   Text(subtitle,
                       style: const TextStyle(
-                          fontSize: 10.5,
+                          fontSize: 12,
                           height: 1.35,
                           color: AppColors.textTertiary)),
                 ],

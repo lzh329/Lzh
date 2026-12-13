@@ -98,7 +98,7 @@ class _Metric extends StatelessWidget {
             Text(
               unit,
               style: const TextStyle(
-                fontSize: 10,
+                fontSize: 12,
                 color: AppColors.textTertiary,
               ),
             ),
@@ -107,7 +107,7 @@ class _Metric extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           label,
-          style: const TextStyle(fontSize: 10.5, color: AppColors.textTertiary),
+          style: const TextStyle(fontSize: 12, color: AppColors.textTertiary),
         ),
       ],
     );

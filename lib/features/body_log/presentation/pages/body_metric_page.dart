@@ -112,7 +112,7 @@ class _BodyMetricPageState extends ConsumerState<BodyMetricPage> {
                           for (final e in _metricLabels.entries)
                             Chip(
                               label: Text(e.value,
-                                  style: const TextStyle(fontSize: 11)),
+                                  style: const TextStyle(fontSize: 12)),
                               visualDensity: VisualDensity.compact,
                               backgroundColor: e.key == 'weight'
                                   ? AppColors.primary.withAlpha(24)

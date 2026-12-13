@@ -134,7 +134,7 @@ class WeightChartCard extends StatelessWidget {
                   show: true,
                   alignment: Alignment.topRight,
                   style: const TextStyle(
-                      fontSize: 10,
+                      fontSize: 12,
                       color: AppColors.success,
                       fontWeight: FontWeight.w600),
                   labelResolver: (_) => '目标',
@@ -155,7 +155,7 @@ class WeightChartCard extends StatelessWidget {
               getTitlesWidget: (v, meta) => Text(
                 v.toStringAsFixed(1),
                 style: const TextStyle(
-                    fontSize: 10, color: AppColors.textTertiary),
+                    fontSize: 12, color: AppColors.textTertiary),
               ),
             ),
           ),
@@ -175,7 +175,7 @@ class WeightChartCard extends StatelessWidget {
                   child: Text(
                     '${recent[i].date.month}/${recent[i].date.day}',
                     style: const TextStyle(
-                        fontSize: 10, color: AppColors.textTertiary),
+                        fontSize: 12, color: AppColors.textTertiary),
                   ),
                 );
               },

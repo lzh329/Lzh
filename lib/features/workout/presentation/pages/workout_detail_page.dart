@@ -202,7 +202,7 @@ class WorkoutDetailPage extends ConsumerWidget {
                                   '${entry.value.length} 组',
                                   style: theme.textTheme.bodySmall?.copyWith(
                                       color: AppColors.textTertiary,
-                                      fontSize: 10),
+                                      fontSize: 12),
                                 ),
                               ],
                             ),
@@ -278,7 +278,7 @@ class WorkoutDetailPage extends ConsumerWidget {
                                     if (set.isWarmup)
                                       Chip(
                                           label: const Text('热身',
-                                              style: TextStyle(fontSize: 10)),
+                                              style: TextStyle(fontSize: 12)),
                                           visualDensity: VisualDensity.compact,
                                           padding: EdgeInsets.zero,
                                           backgroundColor:
@@ -289,7 +289,7 @@ class WorkoutDetailPage extends ConsumerWidget {
                                         child: Chip(
                                           label: Text('PR',
                                               style: TextStyle(
-                                                  fontSize: 10,
+                                                  fontSize: 12,
                                                   fontWeight: FontWeight.bold)),
                                           visualDensity: VisualDensity.compact,
                                           padding: EdgeInsets.zero,
@@ -496,7 +496,7 @@ class _Badge extends StatelessWidget {
       child: Text(
         text,
         style:
-            TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: color),
+            TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: color),
       ),
     );
   }

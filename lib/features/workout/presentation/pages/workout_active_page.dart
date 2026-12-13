@@ -334,7 +334,7 @@ class _WorkoutActivePageState extends ConsumerState<WorkoutActivePage>
                               Text(
                                 '倒计时自动开始 · 时长可在右上角 ⚙ 调整',
                                 style: TextStyle(
-                                  fontSize: 11,
+                                  fontSize: 12,
                                   color: ActiveWorkoutStyle.textTertiary
                                       .withAlpha(200),
                                 ),
@@ -393,7 +393,7 @@ class _WorkoutActivePageState extends ConsumerState<WorkoutActivePage>
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: const TextStyle(
-          fontSize: 11.5,
+          fontSize: 12,
           color: ActiveWorkoutStyle.textTertiary,
         ),
       ),
@@ -489,7 +489,7 @@ class _WorkoutActivePageState extends ConsumerState<WorkoutActivePage>
                   const Text(
                     '计时 · 休息 · 节拍 · 语音',
                     style: TextStyle(
-                      fontSize: 10.5,
+                      fontSize: 12,
                       color: AppColors.textSecondary,
                     ),
                   ),
@@ -911,7 +911,7 @@ class _CountdownVoiceCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(hint,
                     style: const TextStyle(
-                        fontSize: 10.5, color: AppColors.textSecondary)),
+                        fontSize: 12, color: AppColors.textSecondary)),
               ],
             ),
           ),
@@ -923,7 +923,7 @@ class _CountdownVoiceCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text('倒计时朗读',
-            style: TextStyle(fontSize: 10.5, color: AppColors.textSecondary)),
+            style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
         const SizedBox(height: 6),
         Row(children: [
           chip('every', '逐秒播报', '每秒播报剩余秒数'),
@@ -968,7 +968,7 @@ class _TimeCard extends StatelessWidget {
             Text(
               label,
               style: const TextStyle(
-                  fontSize: 10.5, color: AppColors.textSecondary),
+                  fontSize: 12, color: AppColors.textSecondary),
             ),
             const SizedBox(height: 6),
             Row(
@@ -984,7 +984,7 @@ class _TimeCard extends StatelessWidget {
                 Text(
                   unit,
                   style: const TextStyle(
-                      fontSize: 11, color: AppColors.textSecondary),
+                      fontSize: 12, color: AppColors.textSecondary),
                 ),
                 const Spacer(),
                 const Icon(Icons.edit, size: 14, color: _orange),

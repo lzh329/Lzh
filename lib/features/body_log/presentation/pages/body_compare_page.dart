@@ -301,7 +301,7 @@ class _BodyComparePageState extends ConsumerState<BodyComparePage> {
               children: [
                 const Text('时间跨度',
                     style:
-                        TextStyle(fontSize: 10, color: AppColors.textTertiary)),
+                        TextStyle(fontSize: 12, color: AppColors.textTertiary)),
                 const SizedBox(height: 4),
                 Text('$days 天',
                     style: const TextStyle(
@@ -321,7 +321,7 @@ class _BodyComparePageState extends ConsumerState<BodyComparePage> {
                 children: [
                   const Text('体重变化',
                       style: TextStyle(
-                          fontSize: 10, color: AppColors.textTertiary)),
+                          fontSize: 12, color: AppColors.textTertiary)),
                   const SizedBox(height: 4),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -339,7 +339,7 @@ class _BodyComparePageState extends ConsumerState<BodyComparePage> {
                       const SizedBox(width: 3),
                       const Text('斤',
                           style: TextStyle(
-                              fontSize: 11, color: AppColors.textTertiary)),
+                              fontSize: 12, color: AppColors.textTertiary)),
                     ],
                   ),
                 ],

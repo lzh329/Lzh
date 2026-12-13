@@ -65,7 +65,7 @@ class PhotoTile extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 3),
                 child: Text(DateFormat('M/d').format(photo.date),
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: Colors.white, fontSize: 9.5)),
+                    style: const TextStyle(color: Colors.white, fontSize: 12)),
               ),
             ),
             if (categoryLabel != null && !selecting)
@@ -82,7 +82,7 @@ class PhotoTile extends StatelessWidget {
                   child: Text(categoryLabel!,
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 9,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600)),
                 ),
               ),
@@ -105,7 +105,7 @@ class PhotoTile extends StatelessWidget {
                             : Text('$order',
                                 style: const TextStyle(
                                     color: AppColors.onPrimary,
-                                    fontSize: 11,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w700)),
                       )
                     : const Icon(Icons.radio_button_unchecked,

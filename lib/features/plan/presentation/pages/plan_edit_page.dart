@@ -212,7 +212,7 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
                 _timed
                     ? '每个动作只记时长，练完自动进下一个，不用点'
                     : '按组数 × 次数 / 重量记录，一组一停',
-                style: const TextStyle(fontSize: 11, color: AppColors.textTertiary),
+                style: const TextStyle(fontSize: 12, color: AppColors.textTertiary),
               ),
               if (_timed) ...[
                 const SizedBox(height: 12),
@@ -238,7 +238,7 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
                             const Text(
                               '一天把当天动作走完算一轮',
                               style: TextStyle(
-                                  fontSize: 10.5,
+                                  fontSize: 12,
                                   color: AppColors.textTertiary),
                             ),
                           ],
@@ -305,7 +305,7 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
                                   Text(
                                     entry.value,
                                     style: TextStyle(
-                                      fontSize: 11,
+                                      fontSize: 12,
                                       color: isSelected
                                           ? _brand
                                           : AppColors.textSecondary,
@@ -373,7 +373,7 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
                                 ? '${de.targetDurationSec ?? 0} 秒'
                                 : '× ${de.targetSets} 组',
                             style: theme.textTheme.bodySmall?.copyWith(
-                                color: AppColors.textTertiary, fontSize: 11)),
+                                color: AppColors.textTertiary, fontSize: 12)),
                         const SizedBox(width: 2),
                         IconButton(
                           icon: const Icon(Icons.tune, size: 18),
@@ -526,7 +526,7 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
                           for (final sec in [20, 30, 45, 60, 90])
                             ActionChip(
                               label: Text('$sec 秒',
-                                  style: const TextStyle(fontSize: 11)),
+                                  style: const TextStyle(fontSize: 12)),
                               onPressed: () => setDialogState(
                                   () => durationCtrl.text = '$sec'),
                             ),
@@ -556,7 +556,7 @@ class _PlanEditPageState extends ConsumerState<PlanEditPage> {
                       const Text(
                         '0 秒 = 练完这个动作自动开始下一个',
                         style: TextStyle(
-                            fontSize: 11, color: AppColors.textTertiary),
+                            fontSize: 12, color: AppColors.textTertiary),
                       ),
                     ]
                   : [

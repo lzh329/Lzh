@@ -73,7 +73,7 @@ class WorkoutWeekStrip extends StatelessWidget {
                     Text(
                       '选择日期查看当天训练',
                       style: theme.textTheme.bodySmall
-                          ?.copyWith(color: AppColors.textTertiary, fontSize: 11),
+                          ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
                     ),
                   ],
                 ),

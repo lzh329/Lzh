@@ -69,7 +69,7 @@ class ComparePhotoPanel extends StatelessWidget {
                   child: Text(
                     label,
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: label == '最新' ? Colors.black : Colors.white70,
                     ),
@@ -98,7 +98,7 @@ class ComparePhotoPanel extends StatelessWidget {
                             SizedBox(width: 3),
                             Text('换一张',
                                 style: TextStyle(
-                                    fontSize: 10.5, color: Colors.white)),
+                                    fontSize: 12, color: Colors.white)),
                           ],
                         ),
                       ),
@@ -128,7 +128,7 @@ class ComparePhotoPanel extends StatelessWidget {
                       Text(
                         DateFormat('yyyy.MM.dd').format(photo.date),
                         style: TextStyle(
-                          fontSize: 10.5,
+                          fontSize: 12,
                           color: Colors.white.withAlpha(200),
                         ),
                       ),

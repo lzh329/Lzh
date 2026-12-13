@@ -110,7 +110,7 @@ class CompareOverlay extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
         ),
         child: Text(text,
-            style: const TextStyle(color: Colors.white, fontSize: 10.5)),
+            style: const TextStyle(color: Colors.white, fontSize: 12)),
       );
 }
 

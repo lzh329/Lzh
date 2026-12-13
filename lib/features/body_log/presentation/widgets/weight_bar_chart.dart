@@ -65,7 +65,7 @@ class WeightBarChart extends StatelessWidget {
                     final name = rodIndex == 0 ? '平均' : '最低';
                     return BarTooltipItem(
                       '${b.label}\n$name ${rod.toY.toStringAsFixed(1)}kg',
-                      const TextStyle(fontSize: 11, color: Colors.white),
+                      const TextStyle(fontSize: 12, color: Colors.white),
                     );
                   },
                 ),
@@ -92,7 +92,7 @@ class WeightBarChart extends StatelessWidget {
                     getTitlesWidget: (v, _) => Text(
                       v.toStringAsFixed(0),
                       style: const TextStyle(
-                          fontSize: 9, color: AppColors.textTertiary),
+                          fontSize: 12, color: AppColors.textTertiary),
                     ),
                   ),
                 ),
@@ -110,7 +110,7 @@ class WeightBarChart extends StatelessWidget {
                         child: Text(
                           buckets[i].label,
                           style: const TextStyle(
-                              fontSize: 9, color: AppColors.textTertiary),
+                              fontSize: 12, color: AppColors.textTertiary),
                         ),
                       );
                     },
@@ -130,7 +130,7 @@ class WeightBarChart extends StatelessWidget {
                           show: true,
                           alignment: Alignment.topRight,
                           style: const TextStyle(
-                            fontSize: 9,
+                            fontSize: 12,
                             color: AppColors.success,
                             fontWeight: FontWeight.w600,
                           ),
@@ -194,7 +194,7 @@ class WeightBarChart extends StatelessWidget {
           const SizedBox(width: 4),
           Text(label,
               style:
-                  const TextStyle(fontSize: 10, color: AppColors.textTertiary)),
+                  const TextStyle(fontSize: 12, color: AppColors.textTertiary)),
         ],
       );
 }

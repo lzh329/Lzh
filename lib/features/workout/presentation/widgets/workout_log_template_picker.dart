@@ -52,7 +52,7 @@ class WorkoutLogTemplatePicker extends ConsumerWidget {
           children: [
             const Text(
               '照着模板记：选一套你练过的，下一步会自动带出动作。',
-              style: TextStyle(fontSize: 11.5, color: AppColors.textTertiary),
+              style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
             ),
             const SizedBox(height: 12),
             if (mine.isNotEmpty) ...[
@@ -112,7 +112,7 @@ class _TemplateTile extends StatelessWidget {
           '${template.minutes} 分钟 · ${template.previewText}',
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(fontSize: 10.5, color: AppColors.textTertiary),
+          style: const TextStyle(fontSize: 12, color: AppColors.textTertiary),
         ),
         trailing: const Icon(Icons.chevron_right,
             size: 18, color: AppColors.textTertiary),

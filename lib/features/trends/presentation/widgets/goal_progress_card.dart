@@ -120,7 +120,7 @@ class _Cell extends StatelessWidget {
           Text(
             label,
             style: theme.textTheme.bodySmall
-                ?.copyWith(color: AppColors.textTertiary, fontSize: 11),
+                ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
           ),
         ],
       ),

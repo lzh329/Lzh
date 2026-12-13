@@ -200,7 +200,7 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
                               child: const Text(
                                 '进行中',
                                 style: TextStyle(
-                                    fontSize: 9,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w600,
                                     color: _brand),
                               ),

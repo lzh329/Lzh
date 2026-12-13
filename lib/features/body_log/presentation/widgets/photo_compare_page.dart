@@ -63,7 +63,7 @@ class PhotoComparePage extends StatelessWidget {
               children: [
                 Text(label,
                     style: const TextStyle(
-                        color: AppColors.textSecondary, fontSize: 11)),
+                        color: AppColors.textSecondary, fontSize: 12)),
                 const SizedBox(height: 4),
                 Text(_caption(photo),
                     style: const TextStyle(

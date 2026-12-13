@@ -66,7 +66,7 @@ class VoicePresetTile extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(preset.desc,
                         style: const TextStyle(
-                            fontSize: 10.5,
+                            fontSize: 12,
                             height: 1.35,
                             color: AppColors.textTertiary)),
                   ],
@@ -86,7 +86,7 @@ class VoicePresetTile extends StatelessWidget {
                           width: 14,
                           height: 14,
                           child: CircularProgressIndicator(strokeWidth: 1.6))
-                      : const Text('试听', style: TextStyle(fontSize: 11.5)),
+                      : const Text('试听', style: TextStyle(fontSize: 12)),
                 ),
               ),
             ],

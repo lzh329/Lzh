@@ -44,7 +44,7 @@ class WorkoutDayCell extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 color: selected ? green : AppColors.textSecondary,
               ),
             ),
@@ -116,7 +116,7 @@ class WorkoutLegendDot extends StatelessWidget {
         Text(
           label,
           style: theme.textTheme.bodySmall
-              ?.copyWith(color: AppColors.textTertiary, fontSize: 11),
+              ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
         ),
       ],
     );

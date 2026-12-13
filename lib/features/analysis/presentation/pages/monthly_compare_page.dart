@@ -107,14 +107,14 @@ class MonthlyComparePage extends ConsumerWidget {
                                   '${DateFormat('M月').format(lastMonthStart)} vs ${DateFormat('M月').format(monthStart)}',
                                   style: theme.textTheme.bodySmall?.copyWith(
                                       color: AppColors.textTertiary,
-                                      fontSize: 10),
+                                      fontSize: 12),
                                 ),
                               ],
                             ),
                             const Spacer(),
                             const Text('减肥嘎',
                                 style: TextStyle(
-                                    fontSize: 10,
+                                    fontSize: 12,
                                     color: AppColors.textTertiary)),
                           ],
                         ),
@@ -366,7 +366,7 @@ class _CompareRow extends StatelessWidget {
               children: [
                 Text(label,
                     style: theme.textTheme.bodySmall?.copyWith(
-                        color: AppColors.textTertiary, fontSize: 10)),
+                        color: AppColors.textTertiary, fontSize: 12)),
                 const SizedBox(height: 3),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -379,7 +379,7 @@ class _CompareRow extends StatelessWidget {
                       padding: EdgeInsets.symmetric(horizontal: 5),
                       child: Text('→',
                           style: TextStyle(
-                              fontSize: 10, color: AppColors.textTertiary)),
+                              fontSize: 12, color: AppColors.textTertiary)),
                     ),
                     Flexible(
                       child: Text(thisValue,
@@ -405,7 +405,7 @@ class _CompareRow extends StatelessWidget {
               child: Text(
                 deltaText!,
                 style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: deltaColor ?? AppColors.textTertiary),
               ),

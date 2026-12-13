@@ -216,7 +216,7 @@ class _Metric extends StatelessWidget {
                 Text(
                   unit,
                   style: theme.textTheme.bodySmall
-                      ?.copyWith(color: AppColors.textTertiary, fontSize: 11),
+                      ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
                 ),
               ],
             ],
@@ -225,7 +225,7 @@ class _Metric extends StatelessWidget {
           Text(
             label,
             style: theme.textTheme.bodySmall
-                ?.copyWith(color: AppColors.textTertiary, fontSize: 11),
+                ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
           ),
         ],
       ),

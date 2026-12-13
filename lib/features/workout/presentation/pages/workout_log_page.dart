@@ -194,14 +194,14 @@ class _WorkoutLogPageState extends ConsumerState<WorkoutLogPage> {
             Text(
               '共 ${_draft.totalSets} 组',
               style: const TextStyle(
-                  fontSize: 11, color: AppColors.textTertiary),
+                  fontSize: 12, color: AppColors.textTertiary),
             ),
           ],
         ),
         const SizedBox(height: 4),
         const Text(
           '按实际做的填。没做的动作直接删掉，忘了重量就留自重。',
-          style: TextStyle(fontSize: 11, color: AppColors.textTertiary),
+          style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
         ),
         const SizedBox(height: 10),
         for (var i = 0; i < _draft.entries.length; i++)
@@ -224,7 +224,7 @@ class _WorkoutLogPageState extends ConsumerState<WorkoutLogPage> {
             child: Text(
               '这个模板没有动作？点上面「加动作」自己挑，或者回去换个模板。',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 11, color: AppColors.textTertiary),
+              style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
             ),
           ),
       ],

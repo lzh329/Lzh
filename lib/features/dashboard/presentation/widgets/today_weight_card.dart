@@ -60,7 +60,7 @@ class TodayWeightCard extends StatelessWidget {
                         ? '${DateFormat('M月d日 HH:mm').format(lastRecordedAt!)} 记录'
                         : '今天还没记录',
                     style: theme.textTheme.bodySmall
-                        ?.copyWith(color: AppColors.textTertiary, fontSize: 10),
+                        ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
                   ),
                 ],
               ),
@@ -94,7 +94,7 @@ class TodayWeightCard extends StatelessWidget {
                       child: Text(
                         '${change < 0 ? '' : '+'}${change.toStringAsFixed(1)}',
                         style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: changeColor),
                       ),
@@ -131,7 +131,7 @@ class TodayWeightCard extends StatelessWidget {
                     ? '离目标还差 ${remain.toStringAsFixed(1)} 斤'
                     : '还没有设置目标体重',
                 style: theme.textTheme.bodySmall
-                    ?.copyWith(color: AppColors.textTertiary, fontSize: 10),
+                    ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
               ),
             ],
           ),

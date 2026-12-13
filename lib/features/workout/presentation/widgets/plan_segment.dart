@@ -110,7 +110,7 @@ class PlanSegment extends ConsumerWidget {
                                 Text(
                                   '$dayCount 天训练 · ${plan.days.length} 个动作',
                                   style: const TextStyle(
-                                      fontSize: 10,
+                                      fontSize: 12,
                                       color: AppColors.textTertiary),
                                 ),
                               ],
@@ -127,7 +127,7 @@ class PlanSegment extends ConsumerWidget {
                               child: const Text(
                                 '进行中',
                                 style: TextStyle(
-                                    fontSize: 9,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.primaryText),
                               ),
@@ -147,7 +147,7 @@ class PlanSegment extends ConsumerWidget {
                               child: Text(
                                 '今天安排 ${todayItems.length} 个动作',
                                 style: const TextStyle(
-                                    fontSize: 10.5,
+                                    fontSize: 12,
                                     color: AppColors.primaryText,
                                     fontWeight: FontWeight.w500),
                                 maxLines: 1,

@@ -66,14 +66,14 @@ class SickDayBanner extends ConsumerWidget {
             const SizedBox(height: 6),
             Text(
               _effectText(override),
-              style: theme.textTheme.bodySmall?.copyWith(fontSize: 11.5),
+              style: theme.textTheme.bodySmall?.copyWith(fontSize: 12),
             ),
             const SizedBox(height: 2),
             Text(
               '仅今天有效，明天自动恢复',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: AppColors.textTertiary,
-                fontSize: 11,
+                fontSize: 12,
               ),
             ),
           ],

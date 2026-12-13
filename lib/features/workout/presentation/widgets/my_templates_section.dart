@@ -206,7 +206,7 @@ class _GroupHeader extends StatelessWidget {
             Text(
               '$count 个',
               style:
-                  const TextStyle(fontSize: 11, color: AppColors.textTertiary),
+                  const TextStyle(fontSize: 12, color: AppColors.textTertiary),
             ),
             const Spacer(),
             Icon(

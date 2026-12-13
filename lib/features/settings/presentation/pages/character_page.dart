@@ -66,7 +66,7 @@ class CharacterPage extends ConsumerWidget {
               child: Text(
                 '动效：程序化（本期无 .riv）· 选中的是角色，不是样子',
                 style: TextStyle(
-                  fontSize: 10,
+                  fontSize: 12,
                   color: AppColors.textTertiary.withAlpha(200),
                 ),
               ),
@@ -173,7 +173,7 @@ class _CharacterCardState extends State<_CharacterCard> {
                               nextFormName: spec.nextFormName,
                             ),
                       style: const TextStyle(
-                          fontSize: 11.5, color: AppColors.textTertiary),
+                          fontSize: 12, color: AppColors.textTertiary),
                     ),
                     const SizedBox(height: 10),
                     Text(
@@ -191,7 +191,7 @@ class _CharacterCardState extends State<_CharacterCard> {
                       const Text(
                         kMissingAssetPlaceholder,
                         style: TextStyle(
-                          fontSize: 11.5,
+                          fontSize: 12,
                           color: AppColors.danger,
                           height: 1.4,
                         ),
@@ -204,7 +204,7 @@ class _CharacterCardState extends State<_CharacterCard> {
                           spec.nextFormName ?? '',
                         ),
                         style: const TextStyle(
-                          fontSize: 11.5,
+                          fontSize: 12,
                           color: AppColors.textSecondary,
                           height: 1.4,
                         ),
@@ -239,7 +239,7 @@ class _Portrait extends StatelessWidget {
     if (asset == null) {
       return const Center(
         child: Text(kMissingAssetShort,
-            style: TextStyle(fontSize: 10, color: AppColors.textTertiary)),
+            style: TextStyle(fontSize: 12, color: AppColors.textTertiary)),
       );
     }
     return Image.asset(
@@ -256,7 +256,7 @@ class _Portrait extends StatelessWidget {
             child: Text(
               kMissingAssetShort,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 10, color: AppColors.textTertiary),
+              style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
             ),
           ),
         );
@@ -288,7 +288,7 @@ class _Badge extends StatelessWidget {
           const SizedBox(width: 3),
           Text(label,
               style: TextStyle(
-                  fontSize: 10, fontWeight: FontWeight.w600, color: color)),
+                  fontSize: 12, fontWeight: FontWeight.w600, color: color)),
         ],
       ),
     );

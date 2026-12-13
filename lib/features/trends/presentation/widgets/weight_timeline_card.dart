@@ -146,7 +146,7 @@ class _Node extends StatelessWidget {
           Text(
             date,
             style: theme.textTheme.bodySmall
-                ?.copyWith(color: AppColors.textTertiary, fontSize: 11),
+                ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
           ),
         ],
       ),
@@ -194,7 +194,7 @@ class _Summary extends StatelessWidget {
         Text(
           label,
           style: theme.textTheme.bodySmall
-              ?.copyWith(color: AppColors.textTertiary, fontSize: 11),
+              ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
         ),
       ],
     );

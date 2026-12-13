@@ -183,7 +183,7 @@ class CoachWeeklyCard extends ConsumerWidget {
                   Text(
                     '${d.month} 月 ${d.day} 日',
                     style: const TextStyle(
-                        fontSize: 11, color: AppColors.textTertiary),
+                        fontSize: 12, color: AppColors.textTertiary),
                   ),
                 ],
               ),

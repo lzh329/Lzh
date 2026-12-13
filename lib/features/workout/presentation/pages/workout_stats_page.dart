@@ -348,7 +348,7 @@ class _WorkoutStatsPageState extends ConsumerState<WorkoutStatsPage>
                             reservedSize: 24,
                             getTitlesWidget: (v, _) => Text('${v.toInt()}',
                                 style: const TextStyle(
-                                    fontSize: 10,
+                                    fontSize: 12,
                                     color: AppColors.textTertiary)))),
                     bottomTitles: AxisTitles(
                         sideTitles: SideTitles(
@@ -356,7 +356,7 @@ class _WorkoutStatsPageState extends ConsumerState<WorkoutStatsPage>
                             getTitlesWidget: (v, _) => Text(
                                 ['一', '二', '三', '四', '五', '六', '日'][v.toInt()],
                                 style: const TextStyle(
-                                    fontSize: 10,
+                                    fontSize: 12,
                                     color: AppColors.textTertiary)))),
                     topTitles: const AxisTitles(
                         sideTitles: SideTitles(showTitles: false)),
@@ -399,7 +399,7 @@ class _WorkoutStatsPageState extends ConsumerState<WorkoutStatsPage>
                             reservedSize: 36,
                             getTitlesWidget: (v, _) => Text('${v.toInt()}',
                                 style: const TextStyle(
-                                    fontSize: 10,
+                                    fontSize: 12,
                                     color: AppColors.textTertiary)))),
                     bottomTitles: AxisTitles(
                         sideTitles: SideTitles(
@@ -413,7 +413,7 @@ class _WorkoutStatsPageState extends ConsumerState<WorkoutStatsPage>
                               return Text(
                                   DateFormat('M/dd').format(metrics[idx].date),
                                   style: const TextStyle(
-                                      fontSize: 9,
+                                      fontSize: 12,
                                       color: AppColors.textTertiary));
                             })),
                     topTitles: const AxisTitles(
@@ -532,7 +532,7 @@ class _StatItem extends StatelessWidget {
         const SizedBox(height: 2),
         Text(label,
             style: theme.textTheme.bodySmall
-                ?.copyWith(color: AppColors.textTertiary, fontSize: 10)),
+                ?.copyWith(color: AppColors.textTertiary, fontSize: 12)),
       ],
     );
   }

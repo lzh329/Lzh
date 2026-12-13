@@ -231,7 +231,7 @@ class AiPromptPreviewDialog extends StatelessWidget {
             child: SelectableText(
               prompt,
               style: const TextStyle(
-                  fontSize: 11.5, height: 1.6, color: AppColors.textSecondary),
+                  fontSize: 12, height: 1.6, color: AppColors.textSecondary),
             ),
           ),
         ),
@@ -292,7 +292,7 @@ class AiCoachGroupTitle extends StatelessWidget {
               const SizedBox(height: 1),
               Text(subtitle,
                   style: const TextStyle(
-                      fontSize: 11, color: AppColors.textTertiary)),
+                      fontSize: 12, color: AppColors.textTertiary)),
             ],
           ),
         ),
@@ -342,7 +342,7 @@ class AiCoachNavTile extends StatelessWidget {
                   const SizedBox(height: 1),
                   Text(subtitle,
                       style: const TextStyle(
-                          fontSize: 11, color: AppColors.textTertiary)),
+                          fontSize: 12, color: AppColors.textTertiary)),
                 ],
               ),
             ),
@@ -362,7 +362,7 @@ class AiCoachSettingsFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const style =
-        TextStyle(fontSize: 11, color: AppColors.textTertiary, height: 1.5);
+        TextStyle(fontSize: 12, color: AppColors.textTertiary, height: 1.5);
     return const Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

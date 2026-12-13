@@ -70,7 +70,7 @@ class WaterPage extends ConsumerWidget {
                           child: const Text(
                             '已完成',
                             style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w600,
                                 color: _blue),
                           ),

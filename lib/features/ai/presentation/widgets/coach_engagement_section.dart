@@ -45,7 +45,7 @@ class CoachEngagementSection extends ConsumerWidget {
                 title: const Text('记住我说过的事'),
                 subtitle: const Text(
                   '伤病、忌口、作息这些长期情况会自动记住，每次对话一起发给模型',
-                  style: TextStyle(fontSize: 11.5, color: AppColors.textTertiary),
+                  style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
                 ),
                 value: memoryEnabled,
                 onChanged: (v) =>
@@ -68,7 +68,7 @@ class CoachEngagementSection extends ConsumerWidget {
                 title: const Text('每周主动说话'),
                 subtitle: const Text(
                   '周一早上一条上周总结，只在这台手机上生成',
-                  style: TextStyle(fontSize: 11.5, color: AppColors.textTertiary),
+                  style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
                 ),
                 value: proactiveEnabled,
                 onChanged: (v) => _toggleProactive(context, ref, v),

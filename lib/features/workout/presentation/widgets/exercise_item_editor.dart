@@ -55,7 +55,7 @@ Future<EditItem?> showExerciseItemEditor(
                   Padding(
                     padding: const EdgeInsets.only(right: 6),
                     child: ChoiceChip(
-                      label: Text(unit, style: const TextStyle(fontSize: 11)),
+                      label: Text(unit, style: const TextStyle(fontSize: 12)),
                       selected: (unit == '秒') == useSeconds,
                       visualDensity: VisualDensity.compact,
                       onSelected: (_) => setLocal(() {

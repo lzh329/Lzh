@@ -31,7 +31,7 @@ class BodyMiniStatCard extends StatelessWidget {
               Text(
                 label,
                 style: theme.textTheme.bodySmall
-                    ?.copyWith(color: AppColors.textTertiary, fontSize: 10),
+                    ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
               ),
               const SizedBox(height: 4),
               Row(
@@ -49,7 +49,7 @@ class BodyMiniStatCard extends StatelessWidget {
                   Text(
                     ' 斤',
                     style: theme.textTheme.bodySmall
-                        ?.copyWith(color: AppColors.textTertiary, fontSize: 9),
+                        ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
                   ),
                 ],
               ),
@@ -96,7 +96,7 @@ class BodyHistoryRow extends StatelessWidget {
               Text(
                 '斤',
                 style: theme.textTheme.bodySmall
-                    ?.copyWith(color: AppColors.textTertiary, fontSize: 10),
+                    ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
               ),
               const Spacer(),
               IconButton(
