@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/services/backup_candidate_service.dart';
 import 'package:fittrack/core/services/restore_service.dart';
@@ -29,7 +30,7 @@ Future<void> showDatabaseRestoreSheet(
     isScrollControlled: true,
     backgroundColor: AppColors.surface,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
     ),
     builder: (_) => degraded
         ? const ProviderScope(child: DataRestoreSourceSheet(degraded: true))

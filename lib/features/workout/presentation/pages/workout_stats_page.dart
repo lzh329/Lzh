@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/features/workout/domain/entities/workout_entity.dart';
 import 'package:fittrack/features/body_log/domain/entities/body_metric_entity.dart';
@@ -121,7 +122,7 @@ class _WorkoutStatsPageState extends ConsumerState<WorkoutStatsPage>
                       height: 84,
                       decoration: BoxDecoration(
                         color: _brand.withAlpha(26),
-                        borderRadius: BorderRadius.circular(26),
+                        borderRadius: AppRadius.rPill,
                       ),
                       child:
                           const Icon(Icons.bar_chart, size: 38, color: _brand),
@@ -170,7 +171,7 @@ class _WorkoutStatsPageState extends ConsumerState<WorkoutStatsPage>
                       height: 84,
                       decoration: BoxDecoration(
                         color: _amber.withAlpha(26),
-                        borderRadius: BorderRadius.circular(26),
+                        borderRadius: AppRadius.rPill,
                       ),
                       child: const Icon(Icons.emoji_events,
                           size: 38, color: _amber),

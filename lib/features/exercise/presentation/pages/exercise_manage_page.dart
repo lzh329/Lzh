@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/widgets/shimmer.dart';
 import 'package:fittrack/core/theme/app_theme.dart';
@@ -88,7 +89,7 @@ class _ExerciseManagePageState extends ConsumerState<ExerciseManagePage> {
                           height: 72,
                           decoration: BoxDecoration(
                             color: AppColors.primary.withAlpha(22),
-                            borderRadius: BorderRadius.circular(22),
+                            borderRadius: AppRadius.rPill,
                           ),
                           child: const Icon(Icons.fitness_center,
                               size: 30, color: AppColors.primary),

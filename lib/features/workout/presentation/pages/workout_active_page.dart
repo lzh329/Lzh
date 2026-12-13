@@ -448,7 +448,7 @@ class _WorkoutActivePageState extends ConsumerState<WorkoutActivePage>
       context: context,
       backgroundColor: AppColors.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
       ),
       builder: (ctx) => Consumer(
         builder: (ctx, ref, _) {

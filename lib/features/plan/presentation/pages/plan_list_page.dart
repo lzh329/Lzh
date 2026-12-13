@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/core/widgets/shimmer.dart';
 import 'package:fittrack/features/plan/domain/entities/plan_entity.dart';
@@ -106,7 +107,7 @@ class _PlanListPageState extends ConsumerState<PlanListPage> {
                         height: 84,
                         decoration: BoxDecoration(
                           color: _brand.withAlpha(26),
-                          borderRadius: BorderRadius.circular(26),
+                          borderRadius: AppRadius.rPill,
                         ),
                         child: const Icon(Icons.calendar_month,
                             size: 38, color: _brand),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/providers.dart';
 import 'package:fittrack/features/workout/domain/repositories/workout_template_repository.dart';
 import 'package:fittrack/features/workout/presentation/widgets/exercise_item_editor.dart';
@@ -161,7 +162,7 @@ class _TemplateEditPageState extends ConsumerState<TemplateEditPage> {
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
       ),
       builder: (ctx) => ExercisePickerSheet(
         onPick: (ex) {

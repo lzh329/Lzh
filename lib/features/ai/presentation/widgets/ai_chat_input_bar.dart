@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 import 'package:fittrack/features/ai/presentation/widgets/ai_chat_panels.dart';
 
@@ -102,8 +103,8 @@ class AiInputBar extends StatelessWidget {
   }
 
   /// 输入框圆角描边（聚焦 / 非聚焦同一套，避免切换时边框跳变）
-  OutlineInputBorder _roundedBorder() => OutlineInputBorder(
-        borderRadius: BorderRadius.circular(22),
-        borderSide: const BorderSide(color: AppColors.border),
+  OutlineInputBorder _roundedBorder() => const OutlineInputBorder(
+        borderRadius: AppRadius.rPill,
+        borderSide: BorderSide(color: AppColors.border),
       );
 }

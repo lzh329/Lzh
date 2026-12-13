@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:fittrack/core/theme/app_radius.dart';
 import 'package:fittrack/core/database/database.dart';
 import 'package:fittrack/core/theme/app_colors.dart';
 
@@ -26,7 +27,7 @@ class AlbumEmptyState extends StatelessWidget {
               height: 84,
               decoration: BoxDecoration(
                 color: AppColors.primary.withAlpha(26),
-                borderRadius: BorderRadius.circular(26),
+                borderRadius: AppRadius.rPill,
               ),
               child: const Icon(Icons.photo_library,
                   size: 36, color: AppColors.primary),

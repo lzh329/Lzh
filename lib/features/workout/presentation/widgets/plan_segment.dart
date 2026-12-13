@@ -35,7 +35,7 @@ class PlanSegment extends ConsumerWidget {
                   height: 84,
                   decoration: BoxDecoration(
                     color: _orange.withAlpha(26),
-                    borderRadius: BorderRadius.circular(26),
+                    borderRadius: AppRadius.rPill,
                   ),
                   child: const Icon(Icons.calendar_month,
                       size: 38, color: _orange),
