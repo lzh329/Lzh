@@ -792,6 +792,10 @@ class WorkoutSessionNotifier extends StateNotifier<WorkoutSessionState> {
   }
 
   /// 离开训练页：彻底停掉计时与语音（不保留恢复点）
+  ///
+  /// 除了 cancel 定时器，还必须**复位状态标志** —— 否则 `isTraining`
+  /// 会一直是 true，任何读这个状态的界面（以及通知的 post 判断）
+  /// 都会以为"还在训练"，用户看到的就是"退出了还在倒计时"。
   void stopAllTimersAndVoice() {
     _paused = false;
     _pausedRestSec = 0;
@@ -801,6 +805,21 @@ class WorkoutSessionNotifier extends StateNotifier<WorkoutSessionState> {
     _coach.stopPace();
     _coach.stop();
     NotificationService().hideWorkoutOngoing();
+    if (state.isTraining ||
+        state.isResting ||
+        state.isAutoMode ||
+        state.isTimerPaused ||
+        state.isRestPaused) {
+      state = state.copyWith(
+        isAutoMode: false,
+        isTraining: false,
+        isTimerPaused: false,
+        isResting: false,
+        isRestPaused: false,
+        trainingSeconds: 0,
+        restSeconds: 0,
+      );
+    }
   }
 
   // ── 自动模式控制 ──

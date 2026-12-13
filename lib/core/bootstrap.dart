@@ -44,7 +44,12 @@ typedef DatabaseOpener = Future<void> Function();
 /// 数据库版本探测器（可注入，便于单测）
 typedef UserVersionProbe = Future<int?> Function();
 
-Future<void> _defaultInitNotifications() => NotificationService().init();
+Future<void> _defaultInitNotifications() async {
+  await NotificationService().init();
+  // 进程被杀时，ongoing 通知会留在通知栏（系统不清）。启动时兜底撤掉，
+  // 否则用户"退出了训练"回到桌面，还能看到一条不会自己消失的倒计时通知。
+  await NotificationService().hideWorkoutOngoing();
+}
 
 /// 用真实 `AppDatabase` 打开一次库（会触发迁移）。
 ///
