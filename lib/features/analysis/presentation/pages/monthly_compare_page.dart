@@ -119,17 +119,17 @@ class MonthlyComparePage extends ConsumerWidget {
                           ],
                         ),
                         const SizedBox(height: 14),
-                        Container(height: 1, color: AppColors.border),
+                        const Divider(height: 1, thickness: 1, color: AppColors.border),
                         const SizedBox(height: 8),
                         if (data.lastMonthAvg != null &&
                             data.thisMonthAvg != null) ...[
                           _buildWeightCompare(theme, data),
-                          Container(height: 1, color: AppColors.border),
+                          const Divider(height: 1, thickness: 1, color: AppColors.border),
                         ],
                         _buildTrainingCompare(theme, data),
                         if (data.lastMonthAvgCal != null &&
                             data.thisMonthAvgCal != null) ...[
-                          Container(height: 1, color: AppColors.border),
+                          const Divider(height: 1, thickness: 1, color: AppColors.border),
                           _buildDietCompare(theme, data, us),
                         ],
                       ],

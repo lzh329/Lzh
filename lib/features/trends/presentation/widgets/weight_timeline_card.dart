@@ -66,7 +66,7 @@ class WeightTimelineCard extends StatelessWidget {
             ),
 
             const SizedBox(height: 16),
-            Container(height: 1, color: AppColors.border),
+            const Divider(height: 1, thickness: 1, color: AppColors.border),
             const SizedBox(height: 12),
 
             // ── 两栏摘要 ──
