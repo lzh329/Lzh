@@ -551,7 +551,7 @@ Future<void> shareWorkoutCard(BuildContext context, WorkoutEntity workout,
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder, const Rect.fromLTWH(0, 0, 400, 200));
 
-    final bgPaint = Paint()..color = const Color(0xFF1A1A2E);
+    final bgPaint = Paint()..color = AppColors.shareCardBackground;
     canvas.drawRect(const Rect.fromLTWH(0, 0, 400, 200), bgPaint);
 
     _drawText(canvas, '🔥 FitTrack 训练记录', 20, 30, 22, Colors.white, bold: true);

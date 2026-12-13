@@ -6,6 +6,8 @@ import 'package:fittrack/core/theme/app_spacing.dart';
 import 'package:fittrack/core/theme/app_typography.dart';
 import 'package:fittrack/features/workout/domain/entities/workout_template_entity.dart';
 
+import 'template_palette.dart';
+
 /// 模板卡的配色 —— 由「类型（力量/有氧）× 难度（入门/中阶/高阶）」决定。
 ///
 /// 为什么不再用模板自带的 `accentKey`：accentKey 是种子随机派的（green/orange/
@@ -36,36 +38,42 @@ List<Color> templateGradient(WorkoutTemplateEntity t) => templatePalette(t).$2;
     switch (t.difficulty) {
       case '入门':
         return (
-          const Color(0xFF0284C7),
-          const [Color(0xFF7DD3F8), Color(0xFF0284C7)]
+          TemplatePalette.cardioEntry,
+          const [
+            TemplatePalette.cardioEntryLight,
+            TemplatePalette.cardioEntry,
+          ]
         );
       case '中阶':
         return (
-          const Color(0xFF0369A1),
-          const [Color(0xFF38BDF8), Color(0xFF0369A1)]
+          TemplatePalette.cardioMid,
+          const [TemplatePalette.cardioMidLight, TemplatePalette.cardioMid]
         );
       default:
         return (
-          const Color(0xFF075985),
-          const [Color(0xFF0284C7), Color(0xFF075985)]
+          TemplatePalette.cardioAdvanced,
+          const [TemplatePalette.cardioEntry, TemplatePalette.cardioAdvanced]
         );
     }
   }
   switch (t.difficulty) {
     case '入门':
       return (
-        const Color(0xFFFF8A00),
-        const [Color(0xFFFFC46B), Color(0xFFFF8A00)]
+        TemplatePalette.strengthEntry,
+        const [TemplatePalette.strengthEntryLight, TemplatePalette.strengthEntry]
       );
     case '中阶':
       return (
-        const Color(0xFFE07400),
-        const [Color(0xFFFF8A00), Color(0xFFD96A00)]
+        TemplatePalette.strengthMid,
+        const [TemplatePalette.strengthEntry, TemplatePalette.strengthMidLight]
       );
     default:
       return (
-        const Color(0xFFA63C05),
-        const [Color(0xFFD96A00), Color(0xFF8F3204)]
+        TemplatePalette.strengthAdvanced,
+        const [
+          TemplatePalette.strengthMidLight,
+          TemplatePalette.strengthAdvancedEnd
+        ]
       );
   }
 }
@@ -74,11 +82,11 @@ List<Color> templateGradient(WorkoutTemplateEntity t) => templatePalette(t).$2;
 Color difficultyColor(String difficulty) {
   switch (difficulty) {
     case '入门':
-      return const Color(0xFF16A34A);
+      return TemplatePalette.difficultyEntry;
     case '中阶':
-      return const Color(0xFFEA580C);
+      return TemplatePalette.difficultyMid;
     case '高阶':
-      return const Color(0xFFDC2626);
+      return TemplatePalette.difficultyAdvanced;
     default:
       return AppColors.textTertiary;
   }

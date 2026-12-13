@@ -29,7 +29,7 @@ class TemplateMetaChips extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label,
-              style: const TextStyle(fontSize: 12, color: Color(0xFF8A8F98))),
+              style: const TextStyle(fontSize: 12, color: AppColors.textTertiary)),
           const SizedBox(height: 6),
           Wrap(
             spacing: 8,

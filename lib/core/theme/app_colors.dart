@@ -90,4 +90,13 @@ abstract final class AppColors {
 
   /// 危险 / 删除淡底
   static const Color dangerSoft = Color(0xFFFDECEC);
+
+  /// 分隔线 / 进度条轨道 / 网格线（统一 3 处硬编码 #EFE7DE）
+  static const Color divider = Color(0xFFEFE7DE);
+
+  /// 主色容器态（chip 选中底、强调块）
+  static const Color primaryContainer = Color(0xFFFFE7C2);
+
+  /// 分享卡片深色底（生成图片时画布底色，不是页面背景）
+  static const Color shareCardBackground = Color(0xFF1A1A2E);
 }
